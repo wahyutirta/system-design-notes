@@ -42,7 +42,23 @@ All notes use ASD-STE100 Simplified Technical English (STE). These are the most 
 |---|---|---|
 | `patterns/` | One design pattern that solves one type of problem | [templates/pattern.md](templates/pattern.md) |
 | `concepts/` | A general topic that many patterns use | [templates/concept.md](templates/concept.md) |
+| `technologies/` | A deep dive into one tool or product, for example Temporal or Kafka | [templates/technology.md](templates/technology.md) |
 | `problems/` | A sample interview problem | [templates/problem.md](templates/problem.md) |
+
+## Generic or tool-specific
+
+Keep general knowledge separate from the knowledge of one tool. Then the notes do not depend on one tool, and you can compare tools.
+
+| Folder | Content | Rules |
+|---|---|---|
+| `patterns/`, `concepts/` | Generic knowledge | Explain the idea without a specific tool. Use tools only as examples. Give two or more examples when possible. Do not write tool settings or default values here. |
+| `technologies/` | Knowledge of one tool | Start with the table "Generic concepts and how TOOL implements them". Link to the generic note for each idea. Do not explain the generic idea again. |
+| `problems/` | A sample design | You can select a tool. Tell why, and give an alternative. |
+
+**Test for each fact:** "Is this fact also true for a different tool?"
+
+- If yes, it goes in `patterns/` or `concepts/`.
+- If no (a setting name, a default value, a limit, a behavior of one tool), it goes in `technologies/`, with a source.
 
 ## File names
 

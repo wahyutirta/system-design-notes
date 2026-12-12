@@ -9,8 +9,9 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 1. For a quick revision, read the [cheatsheet](cheatsheet.md).
 2. To learn a pattern, read the files in `patterns/` in sequence.
 3. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
-4. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
-5. If a term is not clear, look in the [glossary](glossary.md).
+4. For a deep dive into one tool (for example, Temporal), read `technologies/`.
+5. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
+6. If a term is not clear, look in the [glossary](glossary.md).
 
 ## Contents
 
@@ -36,6 +37,16 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Caching patterns](concepts/caching-patterns.md) | 01 |
 | [Redis expiration and eviction](concepts/redis-eviction.md) | 01 |
 | [Idempotency](concepts/idempotency.md) | 05, 07 |
+| [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |
+| [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
+
+### Technologies
+
+Patterns and concepts hold generic knowledge. Technology files show how one tool implements that knowledge. Each technology file starts with a table that links each tool feature to its generic note.
+
+| Technology | Used by |
+|---|---|
+| [Temporal](technologies/temporal.md) | 07 |
 
 ### Sample problems
 
@@ -59,6 +70,7 @@ system-design-notes/
 ├── CLAUDE.md            Instructions for Claude when it adds notes
 ├── patterns/            One file for each design pattern
 ├── concepts/            General topics that many patterns use
+├── technologies/        Deep dives into one tool, for example Temporal
 ├── problems/            Sample interview problems
 └── templates/           Start files for new notes
 ```
@@ -78,3 +90,6 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 |---|---|
 | Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA) | All patterns, YouTube problem |
 | [Redis documentation: Key eviction](https://redis.io/docs/latest/develop/reference/eviction/) | Redis expiration and eviction |
+| Video: [Temporal In System Design Interviews](https://www.youtube.com/watch?v=xKgx4XykUp0) | Temporal, 07 |
+| [Temporal documentation](https://docs.temporal.io/) | Temporal |
+| [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests) | Temporal, Idempotency |

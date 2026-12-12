@@ -50,6 +50,8 @@ First, tell why the task cannot be synchronous (it takes too long). Then draw th
 - [06. Real-time updates](06-real-time-updates.md): send the job status to the client.
 - [07. Multi-step processes](07-multi-step-processes.md): jobs with many steps.
 - [Idempotency](../concepts/idempotency.md)
+- [Threads and workers](../concepts/threads-and-workers.md): how many slots each worker needs.
+- [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md)
 
 ## Sources
 

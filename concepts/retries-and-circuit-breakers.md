@@ -1,0 +1,77 @@
+# Retries and circuit breakers
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## What it is
+
+A retry sends a failed request again. A circuit breaker stops all requests to a service that fails again and again. Retries help with short failures. Circuit breakers help with long outages.
+
+## Which errors to retry
+
+| Error type | Examples | Retry? |
+|---|---|---|
+| Temporary | Timeout, HTTP `503`, HTTP `429`, connection reset | Yes, with backoff |
+| Permanent | HTTP `400` (validation), `401`, `403`, `404`, card declined | No. Fail immediately. |
+| Unknown result | A timeout after the server got the request. The operation can be complete. | Only with an [idempotency key](idempotency.md), or after you examine the status. |
+
+## How long to wait between retries
+
+- **Exponential backoff:** Each wait is longer than the previous wait. Example: 1 s, 2 s, 4 s, 8 s.
+- **Maximum interval:** Set a limit for the wait, for example 60 seconds.
+- **Jitter:** Add a random part to each wait. Then many clients do not retry at the same time.
+- **Retry-After:** If the server sends a `Retry-After` header (with `429` or `503`), wait that time.
+
+## When to stop
+
+- Stop after a maximum number of attempts, or after a total time limit.
+- After the last attempt, do one of these:
+  - Move the job to a dead-letter queue (DLQ).
+  - Run compensation steps (saga).
+  - Send an alert to a person.
+
+## Retry storm
+
+**Problem:** A service becomes slow. All clients retry at the same time. The extra requests make the service slower, and it cannot recover.
+
+**Fix:** Use backoff, jitter, a retry budget (for example, retries can be maximum 10% of all requests) and a circuit breaker.
+
+## Circuit breaker
+
+| State | What occurs | Next state |
+|---|---|---|
+| Closed | Requests go to the service. The breaker counts the failures. | Open, when the failures are more than a limit |
+| Open | The breaker rejects all requests immediately. It does not call the service. | Half-open, after a wait time |
+| Half-open | The breaker lets a small number of test requests go to the service. | Closed, if the tests are successful. Open, if they fail. |
+
+**Retries and circuit breakers together:**
+
+- A retry handles a short failure of one request.
+- A circuit breaker handles a long outage of the full service.
+- When the breaker is open, the retry logic must stop. It must not retry immediately.
+
+## How tools do this
+
+Each tool has its own names and settings for these ideas.
+
+| Tool | Retries | Circuit breaker |
+|---|---|---|
+| Message queue (for example, Amazon SQS) | The queue delivers the message again after its visibility timeout. After a maximum number of deliveries, it moves the message to a DLQ. | Not built in |
+| AWS Step Functions | `Retry` and `Catch` fields on each state | Not built in |
+| Temporal | A retry policy on each activity. See [Temporal: Retries](../technologies/temporal.md#retries). | Not built in |
+| Libraries (for example, Resilience4j for Java, Polly for .NET) | Retry with backoff | Built in |
+
+## Interview tip
+
+When you add a retry, tell the interviewer three things: which errors you retry, how long you wait, and when you stop.
+
+## Related
+
+- [Idempotency](idempotency.md)
+- [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
+- [07. Multi-step processes](../patterns/07-multi-step-processes.md)
+- Tool: [Temporal](../technologies/temporal.md)
+
+## Sources
+
+- [Microsoft Azure Architecture Center: Circuit Breaker pattern](https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker)
+- [AWS Prescriptive Guidance: Circuit breaker pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html)

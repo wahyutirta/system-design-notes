@@ -19,6 +19,27 @@ Retries are necessary in distributed systems, and retries cause duplicate operat
 
 Without idempotency, a retry can charge a card two times or send two emails.
 
+## The crash window
+
+Each system that retries a step has a short time when the side effect is complete, but the system does not know it.
+
+```mermaid
+sequenceDiagram
+    participant O as Orchestrator
+    participant W as Worker
+    participant P as Payment provider
+    O->>W: Job ChargeCard
+    W->>P: Charge the card
+    P-->>W: Charge successful
+    Note over W: Worker crashes before it reports the result
+    Note over O: Timeout without a result
+    O->>W: Give the job to a different worker
+    W->>P: Charge the card again
+    Note over P: Without an idempotency key, the customer pays two times
+```
+
+The orchestrator can be a queue, a workflow engine or an HTTP client that retries. This problem occurs with all of them.
+
 ## How to make an operation idempotent
 
 | Method | How it works | Example |
@@ -28,12 +49,42 @@ Without idempotency, a retry can charge a card two times or send two emails.
 | Conditional write | The write occurs only if the data is in the expected state. | `UPDATE orders SET status = 'paid' WHERE id = 7 AND status = 'pending'` |
 | Absolute values | Write the final value, not a change to the value. | `SET count = 42`, not `count = count + 1` |
 
+## Make the key stable
+
+An idempotency key works only if each retry sends the same key.
+
+- Make the key from a business ID, for example `order_id`.
+- Do not make a new random key for each attempt. Each retry then looks like a new request.
+- Know how long the server keeps a key. If your retries continue after the server removes the key, a retry becomes a new request. Thus, keep the total retry time shorter than the key lifetime.
+- Send the same parameters with the same key.
+
+## Example: the rules of one provider (Stripe API v1)
+
+Each provider has its own rules. Read them before you design the retries. Stripe API v1 is one example:
+
+- If you send the same key with different parameters, Stripe returns an error.
+- Stripe can remove a key after 24 hours or more. A request with that key after its removal is a new request.
+- Stripe saves the first response for a key, also a `500` error. A retry with the same key gets the same error. After a `500`, look up the payment status before you decide the next step.
+
+## How tools apply this
+
+| Tool | What causes the retry | What to use as the key |
+|---|---|---|
+| Message queue (for example, Amazon SQS) | The queue delivers the message again after its visibility timeout. | A business ID in the message, for example `order_id` |
+| Workflow engine (for example, Temporal) | The engine retries the step after a timeout. | A business ID, or the workflow ID and the step ID. See [Temporal: The payment window](../technologies/temporal.md#the-payment-window-in-temporal). |
+| HTTP client | The client sends the request again after a timeout. | A key that the client makes one time for each operation, and sends in a header |
+
 ## Interview tip
 
-When you add a retry, a queue or a workflow, tell the interviewer how each step stays idempotent.
+When you add a retry, a queue or a workflow, tell how each step stays idempotent. Also tell where the key comes from.
 
 ## Related
 
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
 - [07. Multi-step processes](../patterns/07-multi-step-processes.md)
 - [03. Deal with contention](../patterns/03-contention.md): conditional writes.
+- [Retries and circuit breakers](retries-and-circuit-breakers.md)
+
+## Sources
+
+- [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests)

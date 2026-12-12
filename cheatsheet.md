@@ -22,7 +22,8 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Start with the simplest solution. Add complexity only when a number shows that you need it.
 - Calculate first: reads per second, writes per second, data size.
 - Select consistency or availability for each feature, not for the full system.
-- Each retry needs an idempotent operation.
+- Each retry needs an idempotent operation, with a key that stays the same for each retry.
+- Retry only temporary errors. Fail immediately on permanent errors.
 - Keep contended data on one shard.
 - Do not put blobs in the database.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
@@ -43,3 +44,9 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Caching patterns](concepts/caching-patterns.md)
 - [Redis expiration and eviction](concepts/redis-eviction.md)
 - [Idempotency](concepts/idempotency.md)
+- [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md)
+- [Threads and workers](concepts/threads-and-workers.md)
+
+## Technologies
+
+- [Temporal](technologies/temporal.md)
