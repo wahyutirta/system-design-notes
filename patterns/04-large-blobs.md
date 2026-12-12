@@ -16,7 +16,7 @@ Let the client send the file directly to object storage (for example, S3). The a
 2. The API writes a metadata row with `status = pending`.
 3. The API returns a presigned URL. The URL expires after a short time and allows one operation on one object.
 4. The client uploads the file directly to object storage.
-5. Object storage sends an event notification (for example, to SQS, SNS or Lambda) when the upload is complete.
+5. Object storage sends an event notification (for example, to [SQS](../technologies/sqs.md), SNS or Lambda) when the upload is complete.
 6. A worker sets `status = uploaded` and starts the next processing step.
 
 ```mermaid

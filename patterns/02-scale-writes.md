@@ -68,6 +68,7 @@ Calculate the writes per second, and compare the result with what one server can
 - [01. Scale reads](01-scale-reads.md)
 - [03. Deal with contention](03-contention.md): shard so that contended data stays on one shard.
 - [05. Manage long-running tasks](05-long-running-tasks.md): queues and workers.
+- [Message queues](../concepts/message-queues.md): partitions, hot partitions and backpressure.
 
 ## Sources
 

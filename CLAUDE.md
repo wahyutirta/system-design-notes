@@ -20,7 +20,7 @@ This repo holds system design study notes. The owner sends short, rough notes. Y
    - `README.md`: the "Contents" tables and the "Sources" table.
    - `cheatsheet.md`: only for a new pattern.
    - `glossary.md`: each new technical name.
-10. Make sure that all relative links work.
+10. Link terms to their notes. Follow "Links to other notes" in CONTRIBUTING.md. When you add a new note, also add links to it from the existing notes that mention its term. Then run `python3 scripts/check-links.py`. It must report 0 broken links.
 11. Commit with a short message, for example `Add note: consistent hashing`. Push only when the owner asks.
 
 ## Do not

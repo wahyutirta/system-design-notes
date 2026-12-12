@@ -1,0 +1,94 @@
+# Amazon SQS
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## What it is
+
+Amazon Simple Queue Service (SQS) is a message queue that AWS operates for you. You do not manage brokers or partitions. Consumers poll the queue through an API.
+
+> **Scope:** This file explains how Amazon SQS operates. The general ideas are in [Message queues](../concepts/message-queues.md). Read the generic note first, and then the SQS section.
+
+## Generic concepts and how SQS implements them
+
+| Generic concept | Generic note | In SQS |
+|---|---|---|
+| Ack | [Message queues](../concepts/message-queues.md#acknowledgement) | The consumer deletes the message after the work. |
+| Redelivery after a crash | [Message queues](../concepts/message-queues.md#acknowledgement) | Visibility timeout |
+| Delivery guarantees | [Message queues](../concepts/message-queues.md#delivery-guarantees) | Standard queues: at-least-once. FIFO queues: deduplication. |
+| Competing consumers | [Message queues](../concepts/message-queues.md#multiple-consumers) | Many consumers poll one queue. |
+| Pub/sub | [Message queues](../concepts/message-queues.md#multiple-consumers) | An SNS topic that sends to many SQS queues |
+| Ordering | [Message queues](../concepts/message-queues.md#partitions-and-ordering) | FIFO queues, in each message group |
+| Dead-letter queue | [Message queues](../concepts/message-queues.md#dead-letter-queue-dlq) | Redrive policy with `maxReceiveCount` |
+| Retention | [Message queues](../concepts/message-queues.md#durability-replication-and-retention) | Only for messages that are not deleted yet. No replay. |
+
+## Standard and FIFO queues
+
+| Property | Standard queue | FIFO queue |
+|---|---|---|
+| Delivery | [At-least-once](../concepts/message-queues.md#delivery-guarantees). Duplicates can occur. | Deduplication in a 5-minute interval |
+| Order | Best effort | In each message group (`MessageGroupId`) |
+| Throughput | Very high | Limited (see below) |
+
+**FIFO throughput:**
+
+- Without high throughput mode, each partition of a FIFO queue allows 300 transactions each second for each API action.
+- With batches of 10 messages, that is up to 3,000 messages each second.
+- High throughput mode allows more.
+
+**Message group:** Messages with the same `MessageGroupId` stay in sequence. This is the SQS form of a partition key. Use a key like `user_id`.
+
+## Visibility timeout (the ack)
+
+1. A consumer receives a message. SQS hides the message from other consumers for the visibility timeout.
+2. The consumer does the work, and then deletes the message. The delete is the ack.
+3. If the consumer does not delete the message before the timeout ends, the message becomes visible again. Another consumer gets it.
+
+- The default visibility timeout is 30 seconds. The maximum is 12 hours.
+- For a long job, extend the timeout while the work continues (`ChangeMessageVisibility`).
+- Set the timeout longer than the usual processing time. If it is too short, two consumers process the same message.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Maximum message size | 1 MiB. For larger data, the Extended Client Library stores the payload in S3 (up to 2 GB). |
+| Retention | Default 4 days. Minimum 60 seconds. Maximum 14 days. |
+| Batch | Maximum 10 messages in one request |
+| Delay | 0 to 15 minutes for each message |
+| Long polling | A receive request can wait up to 20 seconds for messages. This decreases empty responses. |
+
+## Dead-letter queue
+
+- A redrive policy on the source queue sets `maxReceiveCount`.
+- When a message is received more times than this number without a delete, SQS moves it to the [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq).
+- After you fix the cause, you can move the messages from the DLQ back to the source queue (DLQ redrive).
+- Set the DLQ retention longer than the source queue retention.
+
+## When to use SQS in an interview
+
+**Use it when:**
+
+- The system runs on AWS.
+- You need a simple job queue with no servers to operate.
+- Each message is a separate job.
+
+**Do not use it when:**
+
+- You need replay or a history of messages. Use [Kafka](kafka.md).
+- You need very high throughput with strict order. FIFO queues have throughput limits.
+
+## Interview tip
+
+Tell the visibility timeout and how it compares with the processing time. Then tell the `maxReceiveCount` for the [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq), and how the consumer stays [idempotent](../concepts/idempotency.md).
+
+## Related
+
+- [Message queues](../concepts/message-queues.md)
+- [Kafka](kafka.md)
+- [RabbitMQ](rabbitmq.md)
+- [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
+
+## Sources
+
+- [Amazon SQS message quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html)
+- [Amazon SQS quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/limits-queues.html)

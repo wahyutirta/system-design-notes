@@ -11,7 +11,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 3. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
 4. For a deep dive into one tool (for example, Temporal), read `technologies/`.
 5. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
-6. If a term is not clear, look in the [glossary](glossary.md).
+6. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
 
 ## Contents
 
@@ -39,6 +39,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Idempotency](concepts/idempotency.md) | 05, 07 |
 | [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
+| [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
 
 ### Technologies
 
@@ -47,6 +48,9 @@ Patterns and concepts hold generic knowledge. Technology files show how one tool
 | Technology | Used by |
 |---|---|
 | [Temporal](technologies/temporal.md) | 07 |
+| [Kafka](technologies/kafka.md) | Message queues, 06 |
+| [RabbitMQ](technologies/rabbitmq.md) | Message queues |
+| [Amazon SQS](technologies/sqs.md) | Message queues, 05 |
 
 ### Sample problems
 
@@ -72,7 +76,8 @@ system-design-notes/
 ├── concepts/            General topics that many patterns use
 ├── technologies/        Deep dives into one tool, for example Temporal
 ├── problems/            Sample interview problems
-└── templates/           Start files for new notes
+├── templates/           Start files for new notes
+└── scripts/             Checks, for example check-links.py
 ```
 
 ## Add a new note
@@ -93,3 +98,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | Video: [Temporal In System Design Interviews](https://www.youtube.com/watch?v=xKgx4XykUp0) | Temporal, 07 |
 | [Temporal documentation](https://docs.temporal.io/) | Temporal |
 | [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests) | Temporal, Idempotency |
+| Video: [Message Queues in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=1ISRd0bS714) | Message queues |
+| [Apache Kafka documentation and KIPs](https://kafka.apache.org/) | Kafka |
+| [RabbitMQ documentation](https://www.rabbitmq.com/docs) | RabbitMQ |
+| [Amazon SQS quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html) | Amazon SQS |

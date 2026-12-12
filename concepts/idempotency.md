@@ -14,8 +14,8 @@ An operation is idempotent when two or more runs give the same result as one run
 Retries are necessary in distributed systems, and retries cause duplicate operations:
 
 - A client sends a request again after a timeout, but the first request was successful.
-- A queue delivers a message again after a worker stops. Most queues give "at-least-once" delivery.
-- A workflow engine runs a step again after a crash.
+- A queue delivers a message again after a worker stops. Most queues give "[at-least-once](message-queues.md#delivery-guarantees)" delivery.
+- A [workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) runs a step again after a crash.
 
 Without idempotency, a retry can charge a card two times or send two emails.
 
@@ -38,7 +38,7 @@ sequenceDiagram
     Note over P: Without an idempotency key, the customer pays two times
 ```
 
-The orchestrator can be a queue, a workflow engine or an HTTP client that retries. This problem occurs with all of them.
+The orchestrator can be a queue, a [workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) or an HTTP client that retries. This problem occurs with all of them.
 
 ## How to make an operation idempotent
 
@@ -70,8 +70,8 @@ Each provider has its own rules. Read them before you design the retries. Stripe
 
 | Tool | What causes the retry | What to use as the key |
 |---|---|---|
-| Message queue (for example, Amazon SQS) | The queue delivers the message again after its visibility timeout. | A business ID in the message, for example `order_id` |
-| Workflow engine (for example, Temporal) | The engine retries the step after a timeout. | A business ID, or the workflow ID and the step ID. See [Temporal: The payment window](../technologies/temporal.md#the-payment-window-in-temporal). |
+| [Message queue](message-queues.md) (for example, [Amazon SQS](../technologies/sqs.md)) | The queue delivers the message again after its visibility timeout. | A business ID in the message, for example `order_id` |
+| [Workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) (for example, Temporal) | The engine retries the step after a timeout. | A business ID, or the workflow ID and the step ID. See [Temporal: The payment window](../technologies/temporal.md#the-payment-window-in-temporal). |
 | HTTP client | The client sends the request again after a timeout. | A key that the client makes one time for each operation, and sends in a header |
 
 ## Interview tip

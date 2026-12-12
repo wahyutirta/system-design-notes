@@ -26,7 +26,7 @@ Ask the interviewer for the scale: daily active users, uploads each day, average
 |---|---|---|
 | Upload a large video | [04. Large blobs](../patterns/04-large-blobs.md) | Presigned multipart upload directly to S3 |
 | Transcode the video to many resolutions | [05. Long-running tasks](../patterns/05-long-running-tasks.md) | S3 event, then a queue, then transcoding workers |
-| Upload, transcode, thumbnail, publish | [07. Multi-step processes](../patterns/07-multi-step-processes.md) | Temporal or AWS Step Functions |
+| Upload, transcode, thumbnail, publish | [07. Multi-step processes](../patterns/07-multi-step-processes.md) | [Temporal](../technologies/temporal.md) or AWS Step Functions |
 | Watch a video | [01. Scale reads](../patterns/01-scale-reads.md) and [04. Large blobs](../patterns/04-large-blobs.md) | A CDN serves the video segments. A cache and replicas serve the metadata. |
 | View counts and likes | [02. Scale writes](../patterns/02-scale-writes.md) | A queue and batched count updates |
 | Show the upload and processing status | [06. Real-time updates](../patterns/06-real-time-updates.md) | Polling or SSE |
@@ -69,7 +69,7 @@ flowchart LR
 
 ## Data model
 
-| Table | Columns | Shard key |
+| Table | Columns | [Shard key](../patterns/02-scale-writes.md#step-1-shard-the-data) |
 |---|---|---|
 | `videos` | `video_id`, `owner_id`, `title`, `status`, `manifest_url`, `created_at` | `video_id` |
 | `video_stats` | `video_id`, `view_count`, `like_count` | `video_id` |
@@ -85,10 +85,11 @@ Keep `video_stats` separate from `videos`. The stats change very frequently, but
 ## Possible follow-up questions
 
 - How does the client resume an upload after a network failure? (Multipart upload: send only the missing parts.)
-- What occurs if a transcode worker stops? (The queue or workflow engine gives the segment to another worker. Each segment job is idempotent.)
+- What occurs if a transcode worker stops? (The queue or [workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) gives the segment to another worker. Each segment job is [idempotent](../concepts/idempotency.md).)
 - How do you serve old videos that nobody watches? (The CDN does not hold them. The CDN gets them from S3 when a user requests them.)
 - How do you prevent count fraud? (Remove duplicate views from the same user in a short time.)
 
 ## Related
 
 - [Cheatsheet](../cheatsheet.md)
+- [Message queues](../concepts/message-queues.md): the queue between S3 and the transcode workers.

@@ -32,13 +32,13 @@ Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 
 
 - A thread pool makes a fixed number of threads one time, and uses them again for each job.
 - New jobs wait in a bounded queue.
-- When the queue is full, the pool rejects the job or blocks the caller. This is backpressure. It prevents an overload.
+- When the queue is full, the pool rejects the job or blocks the caller. This is [backpressure](message-queues.md#backpressure-producers-faster-than-consumers). It prevents an overload.
 
 ## Worker pool (system level)
 
 - Each worker process has N slots (threads or coroutines).
 - Total capacity = number of workers × slots for each worker.
-- **Pull, not push:** A worker takes a new job only when it has a free slot. This gives backpressure automatically.
+- **Pull, not push:** A worker takes a new job only when it has a free slot. This gives [backpressure](message-queues.md#backpressure-producers-faster-than-consumers) automatically.
 - Scale on queue depth, or on the time that jobs wait in the queue.
 - Use different queues and worker pools for different work types. Example: CPU-heavy jobs on large servers, and email jobs on small servers.
 
@@ -49,16 +49,25 @@ Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 
 | Race condition | Two threads change the same data at the same time. | A lock, an atomic operation, or one owner for each piece of data |
 | Deadlock | Two threads wait for locks that the other thread holds. | Always get locks in the same sequence. Use a lock timeout. |
 | Starvation | Some jobs never get a thread, because other jobs use all threads. | Separate pools for different job types. Fair queues. |
-| Thread pool exhaustion | All threads wait for a slow downstream service. | Timeouts on each call. A circuit breaker. A separate pool for each downstream service (bulkhead). |
+| Thread pool exhaustion | All threads wait for a slow downstream service. | Timeouts on each call. A [circuit breaker](retries-and-circuit-breakers.md#circuit-breaker). A separate pool for each downstream service (bulkhead). |
 
 ## Worker failures
 
 - **Worker crash during a job:** The queue gives the job to a different worker after a timeout (a lease or a visibility timeout). Thus, each job must be [idempotent](idempotency.md).
 - **Graceful shutdown:** Stop taking new jobs. Complete the current jobs. Then stop the process. Use this for deployments.
 
+## Workers that read from a message queue
+
+These topics are in [Message queues](message-queues.md):
+
+- When the worker sends the ack: [Acknowledgement](message-queues.md#acknowledgement)
+- Order when many workers read one queue: [Partitions and ordering](message-queues.md#partitions-and-ordering)
+- Messages that always fail: [Dead-letter queue](message-queues.md#dead-letter-queue-dlq)
+- When to add workers, and when to slow down producers: [Backpressure](message-queues.md#backpressure-producers-faster-than-consumers)
+
 ## How tools name these ideas
 
-| Generic idea | Message queue (for example, Amazon SQS) | Temporal |
+| Generic idea | [Message queue](message-queues.md) (for example, [Amazon SQS](../technologies/sqs.md)) | Temporal |
 |---|---|---|
 | Worker takes a job | The consumer receives a message. | A poller gets a task. |
 | Capacity of one worker | The number of consumer threads or processes that you run | Slots |
@@ -73,7 +82,7 @@ When you add workers, tell the interviewer:
 
 1. Is the work CPU-bound or I/O-bound? This decides the slots for each worker.
 2. How do you scale the workers? (Queue depth.)
-3. What occurs if a worker crashes during a job? (Timeout, retry, idempotency.)
+3. What occurs if a worker crashes during a job? (Timeout, retry, [idempotency](idempotency.md).)
 
 ## Related
 

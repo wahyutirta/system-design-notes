@@ -34,7 +34,18 @@ All notes use ASD-STE100 Simplified Technical English (STE). These are the most 
 
 - You can use the technical names of system design: load balancer, cache, shard, replica, queue.
 - If a name is not clear, give its meaning when you first use it. Also add it to the [glossary](glossary.md).
-- **Shard** means a part of the data on one server. **Network partition** means a network failure between nodes. Do not write "partition" alone, because it has two meanings.
+- "Partition" has three meanings. Use the full term:
+  - **Shard:** a part of the data in a database, on one server.
+  - **Network partition:** a network failure between nodes.
+  - **Topic partition:** a part of a topic in a message queue. In message queue notes, you can write "partition" after you say this one time.
+
+## Links to other notes
+
+- In each `##` section, link the first mention of a term that has its own note. Example: the first "idempotent" in a section links to `concepts/idempotency.md`.
+- Do not link each mention. One link in each section is sufficient.
+- Link tool names (Kafka, Temporal) to their `technologies/` file.
+- Do not add links in headings, in code, or in the "Related" and "Sources" sections.
+- In the glossary, link the term to the note that explains it.
 
 ## File types
 
@@ -86,4 +97,5 @@ Use Mermaid diagrams in a `mermaid` code block. GitLab shows them as pictures.
 - [ ] Facts that can change have a source.
 - [ ] `README.md` has a link to the note.
 - [ ] `glossary.md` has each new technical name.
-- [ ] All relative links work.
+- [ ] Important terms link to their notes (first mention in each section).
+- [ ] All relative links work. Run `python3 scripts/check-links.py`.

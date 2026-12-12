@@ -25,8 +25,8 @@ A retry sends a failed request again. A circuit breaker stops all requests to a 
 
 - Stop after a maximum number of attempts, or after a total time limit.
 - After the last attempt, do one of these:
-  - Move the job to a dead-letter queue (DLQ).
-  - Run compensation steps (saga).
+  - Move the job to a [dead-letter queue](message-queues.md#dead-letter-queue-dlq) (DLQ).
+  - Run compensation steps ([saga](../patterns/03-contention.md#saga)).
   - Send an alert to a person.
 
 ## Retry storm
@@ -55,7 +55,9 @@ Each tool has its own names and settings for these ideas.
 
 | Tool | Retries | Circuit breaker |
 |---|---|---|
-| Message queue (for example, Amazon SQS) | The queue delivers the message again after its visibility timeout. After a maximum number of deliveries, it moves the message to a DLQ. | Not built in |
+| Message queue (for example, [Amazon SQS](../technologies/sqs.md)) | The queue delivers the message again after its visibility timeout. After a maximum number of deliveries, it moves the message to a [DLQ](message-queues.md#dead-letter-queue-dlq). | Not built in |
+| [Kafka](../technologies/kafka.md) (consumer group) | No retry for each message. The consumer retries in code, or writes the message to a retry topic. | Not built in |
+| [RabbitMQ](../technologies/rabbitmq.md) (quorum queue) | The broker redelivers messages that are rejected or not acked. After a delivery limit, it dead-letters them. | Not built in |
 | AWS Step Functions | `Retry` and `Catch` fields on each state | Not built in |
 | Temporal | A retry policy on each activity. See [Temporal: Retries](../technologies/temporal.md#retries). | Not built in |
 | Libraries (for example, Resilience4j for Java, Polly for .NET) | Retry with backoff | Built in |

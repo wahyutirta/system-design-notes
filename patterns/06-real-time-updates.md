@@ -19,7 +19,7 @@ The client must see new data soon after it changes on the server. Examples: chat
 
 The server that holds the user's connection is frequently not the server that gets the data update.
 
-**Fix: pub/sub** (for example, Redis Pub/Sub or Kafka).
+**Fix: pub/sub** (for example, Redis Pub/Sub or [Kafka](../technologies/kafka.md)).
 
 1. When a user connects, the connection server subscribes to the channel for that user.
 2. When the data changes, the service publishes a message to that channel.

@@ -8,7 +8,7 @@ Temporal is a workflow engine for durable execution. It records each step of a w
 
 Use it for [07. Multi-step processes](../patterns/07-multi-step-processes.md): processes with many steps that must continue after a crash.
 
-> **Scope:** This file explains how Temporal operates. The general ideas (idempotency, retries, workers) are in the generic notes. Read the generic note first, and then the Temporal section.
+> **Scope:** This file explains how Temporal operates. The general ideas ([idempotency](../concepts/idempotency.md), retries, workers) are in the generic notes. Read the generic note first, and then the Temporal section.
 
 ## Generic concepts and how Temporal implements them
 
@@ -130,7 +130,7 @@ You must set `StartToClose` or `ScheduleToClose` on each activity.
 The generic rule is in [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md#which-errors-to-retry). In Temporal:
 
 - Throw a non-retryable application error from the activity. Or, add the error type to `NonRetryableErrorTypes` in the retry policy.
-- The workflow code then gets the error. It can run compensation activities (saga), or tell the user.
+- The workflow code then gets the error. It can run compensation activities ([saga](../patterns/03-contention.md#saga)), or tell the user.
 
 ### Long outages
 
@@ -196,7 +196,7 @@ The general concepts (processes, threads, CPU-bound and I/O-bound work, worker p
 
 - The process has many steps across services.
 - The process must continue after a crash.
-- Some steps need compensation (saga).
+- Some steps need compensation ([saga](../patterns/03-contention.md#saga)).
 - The process waits for a long time (hours or days), for example for a user action.
 
 **Do not use it when:** The job has one step. A queue and workers are sufficient.
@@ -208,7 +208,7 @@ The general concepts (processes, threads, CPU-bound and I/O-bound work, worker p
 Say these points in this sequence:
 
 1. Workflows decide, and activities do the work.
-2. Each activity is idempotent, and has a retry policy and timeouts.
+2. Each activity is [idempotent](../concepts/idempotency.md), and has a retry policy and timeouts.
 3. Permanent errors are non-retryable, and they start compensation.
 4. Workflow code is deterministic. Code changes use versioning.
 5. Task queues let you scale the workers separately.

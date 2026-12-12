@@ -22,7 +22,7 @@ A network partition can always occur, so you must accept P. During a partition, 
 
 ## PACELC: a better model for replication lag
 
-CAP applies only during a network partition. But replication lag occurs all the time, also when the network is good. PACELC adds this case:
+CAP applies only during a network partition. But [replication lag](replication.md) occurs all the time, also when the network is good. PACELC adds this case:
 
 - If a **P**artition occurs, select **A**vailability or **C**onsistency.
 - **E**lse (the network is good), select **L**atency or **C**onsistency.

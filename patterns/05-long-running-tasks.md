@@ -36,8 +36,8 @@ If the task is complete in less than approximately 1 second, keep it synchronous
 
 | Failure | What occurs | What you must do |
 |---|---|---|
-| A worker stops during a job | The queue makes the message visible again after a timeout (for example, the SQS visibility timeout). Another worker then takes it. | Make each job [idempotent](../concepts/idempotency.md). Two runs must give the same result as one run. |
-| A job fails again and again | The job uses worker time and blocks other jobs. | After N failures, move the message to a dead-letter queue (DLQ). Examine it later. |
+| A worker stops during a job | The queue makes the message visible again after a timeout (for example, the [SQS](../technologies/sqs.md) visibility timeout). Another worker then takes it. | Make each job [idempotent](../concepts/idempotency.md). Two runs must give the same result as one run. |
+| A job fails again and again | The job uses worker time and blocks other jobs. | After N failures, move the message to a [dead-letter queue](../concepts/message-queues.md#dead-letter-queue-dlq) (DLQ). Examine it later. |
 | A job takes longer than the queue timeout | A second worker takes the same job. | Extend the timeout while the worker operates (a heartbeat). |
 
 ## Interview tip
@@ -50,6 +50,7 @@ First, tell why the task cannot be synchronous (it takes too long). Then draw th
 - [06. Real-time updates](06-real-time-updates.md): send the job status to the client.
 - [07. Multi-step processes](07-multi-step-processes.md): jobs with many steps.
 - [Idempotency](../concepts/idempotency.md)
+- [Message queues](../concepts/message-queues.md): acks, delivery guarantees, ordering, backpressure and DLQs.
 - [Threads and workers](../concepts/threads-and-workers.md): how many slots each worker needs.
 - [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md)
 

@@ -22,10 +22,10 @@ You need these 4 parts:
 
 | Part | Function |
 |---|---|
-| Retry logic | Retries a failed step with exponential backoff. Each step must be [idempotent](../concepts/idempotency.md). |
+| Retry logic | Retries a failed step with [exponential backoff](../concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries). Each step must be [idempotent](../concepts/idempotency.md). |
 | Stalled-job poller | Finds jobs that show no progress for N minutes, and starts them again. |
 | Work-claim lock | Makes sure that only one worker processes a job at a time. The lock has a TTL, so it is released if the worker stops. |
-| Compensation handler | Undoes the completed steps when a later step fails (saga pattern). |
+| Compensation handler | Undoes the completed steps when a later step fails ([saga pattern](03-contention.md#saga)). |
 
 **Problem:** This logic spreads across many services. It is difficult to test, monitor and change.
 
@@ -69,7 +69,7 @@ A process can run for days. During that time, a business rule or the code can ch
 
 ## Interview tip
 
-First, tell the failure cases. Then tell how your design handles each one: idempotency, retries, permanent errors, crash detection and compensation.
+First, tell the failure cases. Then tell how your design handles each one: [idempotency](../concepts/idempotency.md), retries, permanent errors, crash detection and compensation.
 
 ## Related
 
