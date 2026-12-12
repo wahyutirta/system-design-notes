@@ -1,0 +1,87 @@
+# 01. Scale reads
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## Problem
+
+Most systems get many more reads than writes, frequently 10 reads or more for each write. One database server cannot serve all these reads quickly.
+
+## Solution
+
+Do these steps in this sequence. Go to the next step only when the previous step is not sufficient.
+
+### Step 1. Index the columns that your queries use
+
+- Without an index, the database scans all rows.
+- A B-tree index finds a row in O(log n) time.
+- Add an index to each column that your queries filter, join or sort on.
+- Do this step before you add infrastructure.
+
+**Trade-off:** Each index makes writes slower and uses more storage.
+
+### Step 2. Denormalize hot data
+
+- Store the data in the shape that the read needs.
+- Example: store `comment_count` in the `posts` table. Then a read does not count all the comments each time.
+
+**Trade-off:** Reads need no joins, but each write must update more than one place.
+
+### Step 3. Add read replicas
+
+- One primary gets all writes.
+- The replicas copy the data from the primary and serve reads.
+- The usual setup is 1 primary and N replicas. N depends on the read load.
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Replication lag | A replica can be milliseconds to seconds behind the primary. | **Read-your-writes:** After a user writes, send the reads from that user to the primary for a short time. |
+| A user sees new data, and then old data | Two reads go to two replicas with different lag. | **Monotonic reads:** Send all reads from one user to the same replica. |
+
+Replicas cause a trade-off between consistency and speed:
+
+- **CAP:** During a network partition, a replica must give an error (consistency) or stale data (availability).
+- **PACELC:** When the network is good, asynchronous replicas give fast responses, but the data can be stale (latency). Synchronous replicas give the latest data, but writes are slower (consistency).
+
+More information:
+
+- [Replication](../concepts/replication.md): replication modes, lag and failover.
+- [CAP and PACELC](../concepts/cap-and-pacelc.md): how to select consistency or availability for each feature.
+
+### Step 4. Add a cache
+
+- Put a cache, for example Redis, in front of the database.
+- The usual setup is cache-aside for reads, a TTL on each key, and a delete of the key when the data changes.
+
+| Problem | Fix |
+|---|---|
+| **Stale cache:** The cache holds old data. | Set a TTL on each key. Delete the key when the data changes. |
+| **Cache stampede:** A hot key expires, and many requests go to the database at the same time. | Let only one request rebuild the key. Or, refresh hot keys before they expire. |
+| **Hot key:** One key gets too many requests for one cache node. | Copy the key to many cache nodes. Or, keep a small local cache in each app server. |
+| **Memory full:** The cache has no more space. | Set `maxmemory` and an eviction policy. |
+
+More information:
+
+- [Caching patterns](../concepts/caching-patterns.md): cache-aside, read-through, write-through, write-behind, write-around and refresh-ahead.
+- [Redis eviction](../concepts/redis-eviction.md): eviction policies, and how to select one.
+
+### Step 5. Add a CDN
+
+- Use a CDN for static and public content, for example images, video and public pages.
+- The CDN serves the content from a server near the user.
+
+## Interview tip
+
+Give the read/write ratio first. Then tell which step you need, and why.
+
+## Related
+
+- [02. Scale writes](02-scale-writes.md)
+- [04. Handle large blobs](04-large-blobs.md): a CDN for large files.
+
+## Sources
+
+- Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+
+---
+
+Next: [02. Scale writes](02-scale-writes.md) →

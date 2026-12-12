@@ -1,0 +1,63 @@
+# Redis expiration and eviction
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## Two different mechanisms
+
+- **Expiration:** Redis removes a key when its TTL is complete. Redis finds expired keys when a client reads them, and also with a periodic random sample.
+- **Eviction:** Redis removes keys because memory is full. Each command that adds data makes Redis compare its memory use with `maxmemory`. Above that limit, the selected policy (`maxmemory-policy`) decides which keys Redis removes.
+
+## Eviction policies
+
+Each policy name has two parts:
+
+1. Which keys Redis can remove: `allkeys` (all keys) or `volatile` (only keys with a TTL).
+2. How Redis selects them: LRU, LFU, LRM, random or TTL.
+
+| Policy | What Redis removes | Use it when |
+|---|---|---|
+| `noeviction` | Nothing. Commands that add data get an error. Reads continue to operate. | Redis holds data that you must not lose, not cache data. |
+| `allkeys-lru` | The key that users read or wrote longest ago (least recently used) | A small part of the keys gets most of the requests. The Redis documentation recommends this policy when you have no reason to select a different one. |
+| `allkeys-lfu` | The key with the fewest requests (least frequently used) | The popular keys stay the same for a long time. |
+| `allkeys-lrm` | The key that users wrote longest ago (least recently modified) | You want to keep data that users read frequently, but remove data that nobody updates. |
+| `allkeys-random` | A random key | All keys get approximately the same number of requests. |
+| `volatile-lru`, `volatile-lfu`, `volatile-lrm`, `volatile-random` | The same as the `allkeys` version, but only keys with a TTL | One Redis instance holds cache keys and permanent keys together. Redis recommends two separate instances for this case. |
+| `volatile-ttl` | The key with the shortest remaining TTL | Your app gives short TTLs to the keys that it can lose. |
+
+## Important facts
+
+- Without keys that have a TTL, Redis has nothing to remove under a `volatile` policy. It then rejects writes, the same as `noeviction`.
+- On a 64-bit system, open-source Redis has no memory limit until you set `maxmemory`. Its default policy is `noeviction`. Thus, when you use open-source Redis as a cache, set `maxmemory` and a policy yourself.
+- Managed services, for example Amazon ElastiCache and Google Memorystore, start with `volatile-lru`.
+- Redis 8.6 added the two LRM policies. LRM counts only writes, but LRU counts reads and writes.
+
+## How LRU and LFU operate in Redis
+
+- **LRU is approximate.** Each eviction check looks at a small random sample of keys, and removes the key with the oldest access. You can set `maxmemory-samples` to 10 for a result that is almost true LRU. This uses more CPU.
+- **LFU uses a counter in each key.** LFU keeps a small probabilistic counter (a Morris counter) for each key. The counter decreases over time, so LFU adapts when different keys become popular.
+
+**LRU compared with LFU:** A batch job reads one million keys one time.
+
+- With LRU, these new keys push out your popular keys.
+- With LFU, the popular keys stay, because their counts are higher.
+
+## Monitor
+
+- Monitor the cache hit ratio.
+- Monitor the `evicted_keys` count in `INFO stats`.
+- If `evicted_keys` increases quickly, the cache is too small, or the policy is wrong.
+
+## Interview tip
+
+For a usual cache, say "`allkeys-lru` and a TTL on each key." Then say LFU if a scan or many one-time reads can push out popular keys.
+
+## Related
+
+- [Caching patterns](caching-patterns.md)
+- [01. Scale reads](../patterns/01-scale-reads.md)
+
+## Sources
+
+- [Redis documentation: Key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
+- [AWS: Database caching strategies using Redis, Evictions](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/evictions.html)
+- [Google Cloud: Memorystore for Redis Cluster, supported instance configurations](https://docs.cloud.google.com/memorystore/docs/cluster/supported-instance-configurations)

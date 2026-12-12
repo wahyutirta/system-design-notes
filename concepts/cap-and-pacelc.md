@@ -1,0 +1,60 @@
+# CAP and PACELC
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## CAP theorem
+
+A distributed system has three properties:
+
+- **Consistency (C):** Each read gets the most recent write, or an error.
+- **Availability (A):** Each request to a node that operates gets a response that is not an error. The response can be stale.
+- **Partition tolerance (P):** The system continues to operate when the network between nodes fails.
+
+A network partition can always occur, so you must accept P. During a partition, you must select C or A:
+
+- **CP:** The system rejects some requests, so that it does not give stale data. Example: a replica that cannot reach the primary returns an error.
+- **AP:** The system answers all requests, but some answers can be stale. Example: a replica that cannot reach the primary continues to serve its old data.
+
+**Note:** The C in CAP is not the C in ACID.
+
+- CAP consistency means that all nodes show the same latest data (linearizability).
+- ACID consistency means that the data agrees with the database rules (constraints).
+
+## PACELC: a better model for replication lag
+
+CAP applies only during a network partition. But replication lag occurs all the time, also when the network is good. PACELC adds this case:
+
+- If a **P**artition occurs, select **A**vailability or **C**onsistency.
+- **E**lse (the network is good), select **L**atency or **C**onsistency.
+
+Asynchronous replicas select L: reads and writes are fast, but stale reads are possible.
+Synchronous replicas select C: there are no stale reads, but writes are slower.
+
+## Consistency levels
+
+From strongest to weakest:
+
+| Level | What the user sees |
+|---|---|
+| Strong (linearizable) | Each read shows the latest write. |
+| Read-your-writes | A user always sees their own changes. Other users can see them later. |
+| Monotonic reads | A user never sees older data after newer data. |
+| Eventual | All nodes show the same data after some time, if no new writes occur. |
+
+## Select for each feature
+
+| Feature | Select | Why |
+|---|---|---|
+| Ticket booking, bank balance, inventory | Consistency | Stale data can cause a double sale or a negative balance. |
+| Social feed, likes, view count | Availability and low latency | Data that is some seconds old is acceptable. |
+| User profile after an edit | Read-your-writes | The user must see the change immediately. Other users can see it some seconds later. |
+
+## Interview tip
+
+Do not say "my system is CP" for the full system. Select C or A for each feature, and tell why.
+
+## Related
+
+- [01. Scale reads](../patterns/01-scale-reads.md)
+- [03. Deal with contention](../patterns/03-contention.md)
+- [Replication](replication.md)

@@ -1,0 +1,80 @@
+# System design notes
+
+Study notes for system design interviews. Each note starts as a short, rough note, and then gets complete explanations, trade-offs and interview tips.
+
+All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the writing rules.
+
+## How to use these notes
+
+1. For a quick revision, read the [cheatsheet](cheatsheet.md).
+2. To learn a pattern, read the files in `patterns/` in sequence.
+3. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
+4. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
+5. If a term is not clear, look in the [glossary](glossary.md).
+
+## Contents
+
+### Patterns
+
+| # | Pattern | Use it when |
+|---|---|---|
+| 01 | [Scale reads](patterns/01-scale-reads.md) | There are many more reads than writes. |
+| 02 | [Scale writes](patterns/02-scale-writes.md) | One database server cannot accept all writes. |
+| 03 | [Deal with contention](patterns/03-contention.md) | Many users change the same data at the same time. |
+| 04 | [Handle large blobs](patterns/04-large-blobs.md) | Users upload or download large files. |
+| 05 | [Manage long-running tasks](patterns/05-long-running-tasks.md) | A task takes longer than approximately 1 second. |
+| 06 | [Real-time updates](patterns/06-real-time-updates.md) | Users must see changes immediately. |
+| 07 | [Multi-step processes](patterns/07-multi-step-processes.md) | A process has many steps across services, and each step can fail. |
+| 08 | [Proximity search](patterns/08-proximity-search.md) | Users search for objects near a location. |
+
+### Concepts
+
+| Concept | Used by |
+|---|---|
+| [Replication](concepts/replication.md) | 01 |
+| [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
+| [Caching patterns](concepts/caching-patterns.md) | 01 |
+| [Redis expiration and eviction](concepts/redis-eviction.md) | 01 |
+| [Idempotency](concepts/idempotency.md) | 05, 07 |
+
+### Sample problems
+
+| Problem | Patterns |
+|---|---|
+| [YouTube](problems/youtube.md) | 01, 02, 04, 05, 06, 07 |
+
+### Reference
+
+- [Cheatsheet](cheatsheet.md): all patterns on one page.
+- [Glossary](glossary.md): the meaning of each technical name.
+
+## Folder structure
+
+```text
+system-design-notes/
+├── README.md            This file: the index
+├── cheatsheet.md        All patterns on one page
+├── glossary.md          Technical names and their meanings
+├── CONTRIBUTING.md      Writing rules and file structure
+├── CLAUDE.md            Instructions for Claude when it adds notes
+├── patterns/            One file for each design pattern
+├── concepts/            General topics that many patterns use
+├── problems/            Sample interview problems
+└── templates/           Start files for new notes
+```
+
+## Add a new note
+
+1. Copy a file from `templates/`.
+2. Write the note. Follow the rules in [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Add a link to the note in the "Contents" section of this file.
+4. Add new technical names to the [glossary](glossary.md).
+
+If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.md) and does these steps for you.
+
+## Sources
+
+| Source | Notes that use it |
+|---|---|
+| Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA) | All patterns, YouTube problem |
+| [Redis documentation: Key eviction](https://redis.io/docs/latest/develop/reference/eviction/) | Redis expiration and eviction |

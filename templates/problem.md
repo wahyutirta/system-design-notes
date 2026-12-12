@@ -1,0 +1,48 @@
+# Sample problem: design PRODUCT
+
+[Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
+
+## Requirements
+
+**Functional:**
+
+- A user does X.
+
+**Non-functional:**
+
+- Speed, scale, availability, consistency.
+
+Ask the interviewer for the scale.
+
+## Patterns that this problem uses
+
+| Requirement | Pattern | Design |
+|---|---|---|
+| Requirement | [NN. Pattern](../patterns/NN-pattern-name.md) | Short design |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    C[Client] --> API[API servers]
+    API --> DB[(Database)]
+```
+
+## Main flows
+
+1. First step.
+2. Next step.
+
+## Data model
+
+| Table | Columns | Shard key |
+|---|---|---|
+| `table_name` | `id`, ... | `id` |
+
+## Possible follow-up questions
+
+- Question? (Short answer.)
+
+## Related
+
+- [Cheatsheet](../cheatsheet.md)
