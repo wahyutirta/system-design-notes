@@ -42,7 +42,7 @@ flowchart LR
 
 - **Connections are stateful.** If a connection server stops, its clients must reconnect to a different server. The new server must then subscribe to the channels again.
 - **Missed messages.** Pub/sub does not keep messages for a client that is not connected. When the client reconnects, it must get the missed data from the database. SSE can send the last event ID to help with this.
-- **Load balancer.** The load balancer must support long-lived connections.
+- **[Load balancer](../concepts/load-balancing.md).** The load balancer must support long-lived connections.
 
 ## Interview tip
 

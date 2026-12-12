@@ -9,8 +9,18 @@ Most systems get many more reads than writes, frequently 10 reads or more for ea
 ## Why?
 
 - **Without it:** All reads go to one database server. When traffic increases, reads become slow, and the server cannot do its writes on time.
-- **With it:** Indexes, replicas, caches and CDNs serve most reads. The database does less work, and users get fast responses.
+- **With it:** A [load balancer](../concepts/load-balancing.md) spreads requests across app servers. Indexes, replicas, caches and CDNs serve most reads. The database does less work, and users get fast responses.
 - **Simple idea:** Most data is read many more times than it is written. Thus, keep copies of the data near the reader.
+
+## Before the database: the app tier
+
+Each read first goes to an app server, and then to the database. Scale the app servers first, because it is easy.
+
+- Run many identical app servers behind a [load balancer](../concepts/load-balancing.md).
+- Make the app servers stateless (no sessions in their memory). Then any server can serve any request.
+- A load balancer or a database proxy can also spread reads across read replicas (step 3), because each replica holds the same data.
+
+**Important:** The load balancer scales the app tier, not the database. If the database is the bottleneck, more app servers make it worse. The steps below decrease the load on the database.
 
 ## Solution
 
@@ -37,6 +47,7 @@ Do these steps in this sequence. Go to the next step only when the previous step
 - One primary gets all writes.
 - The replicas copy the data from the primary and serve reads.
 - The usual setup is 1 primary and N replicas. N depends on the read load.
+- To spread the reads across the replicas, use a load balancer or a database proxy, for example with least connections. See [Load balancing: Reads, writes and the database](../concepts/load-balancing.md#reads-writes-and-the-database).
 
 | Problem | Cause | Fix |
 |---|---|---|
@@ -81,6 +92,7 @@ Give the read/write ratio first. Then tell which step you need, and why.
 
 ## Related
 
+- [Load balancing](../concepts/load-balancing.md): the app tier, and reads across replicas.
 - [02. Scale writes](02-scale-writes.md)
 - [04. Handle large blobs](04-large-blobs.md): a CDN for large files.
 

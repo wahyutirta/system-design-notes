@@ -30,6 +30,7 @@ Ask the interviewer for the scale: daily active users, uploads each day, average
 
 | Requirement | Pattern | Design |
 |---|---|---|
+| Serve many API requests | [Load balancing](../concepts/load-balancing.md) | A load balancer in front of stateless API servers |
 | Upload a large video | [04. Large blobs](../patterns/04-large-blobs.md) | Presigned multipart upload directly to S3 |
 | Transcode the video to many resolutions | [05. Long-running tasks](../patterns/05-long-running-tasks.md) | S3 event, then a queue, then transcoding workers |
 | Upload, transcode, thumbnail, publish | [07. Multi-step processes](../patterns/07-multi-step-processes.md) | [Temporal](../technologies/temporal.md) or AWS Step Functions |
@@ -43,7 +44,8 @@ This design does not use [03. Contention](../patterns/03-contention.md) or [08. 
 
 ```mermaid
 flowchart LR
-    C[Uploader] -->|get upload URL| API[API servers]
+    C[Uploader] -->|get upload URL| LB[Load balancer]
+    LB --> API[API servers]
     API --> MDB[(Metadata DB)]
     API --> CACHE[(Redis cache)]
     C -->|multipart upload| RAW[(S3 raw videos)]
@@ -54,7 +56,7 @@ flowchart LR
     WF -->|update status| MDB
     OUT --> CDN[CDN]
     V[Viewer] -->|video segments| CDN
-    V -->|metadata| API
+    V -->|metadata| LB
 ```
 
 ## Upload and processing flow

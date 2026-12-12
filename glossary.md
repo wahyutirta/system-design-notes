@@ -27,8 +27,9 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Circuit breaker](concepts/retries-and-circuit-breakers.md#circuit-breaker) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
+| [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
 | Consistency (CAP) | Each read gets the most recent write, or an error. Also called linearizability. |
-| Consistent hashing | A hash method that moves only a small part of the data when you add or remove a shard. |
+| [Consistent hashing](concepts/load-balancing.md#consistent-hashing) | A hash method that moves only a small part of the data when you add or remove a shard. |
 | Consumer | A process that reads messages from a queue or a topic and processes them. |
 | [Consumer group (Kafka)](technologies/kafka.md#how-consumers-read) | A set of consumers that share the partitions of a topic. Each partition goes to one consumer in the group. |
 | [Consumer lag](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | The number of messages that are in the queue but not processed yet. Also called queue depth. |
@@ -56,6 +57,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number that increases with each new lock. The database rejects writes with an older number. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
+| [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
 | Hot key | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
@@ -63,8 +65,12 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
 | [In-sync replicas (Kafka)](technologies/kafka.md#producer-durability) | The replicas of a partition that have all the latest messages. |
 | [Jitter](concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
+| [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
+| [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
 | Latency | The time between a request and its response. |
+| [Least connections](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends the new request to the server with the fewest active connections. |
 | [LFU (least frequently used)](concepts/redis-eviction.md) | An eviction method that removes the key with the fewest requests. |
+| [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
 | [Load shedding](patterns/02-scale-writes.md#step-3-use-load-shedding) | The system drops the least important requests when it is overloaded. |
 | Long polling | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
@@ -84,6 +90,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Poison message](concepts/message-queues.md#dead-letter-queue-dlq) | A message that always fails, for example because of a bad format. |
 | Poller | A connection that asks a queue for new tasks. In Temporal, pollers use long polling. |
 | Polling | The client sends a request at a fixed interval to get new data. |
+| [Power of two choices](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that selects 2 servers at random and uses the one with fewer active requests. |
 | [Prefetch (RabbitMQ)](technologies/rabbitmq.md#prefetch-backpressure) | The maximum number of unacked messages that a consumer can hold. |
 | [Presigned URL](patterns/04-large-blobs.md) | A URL that gives temporary permission for one operation on one object in object storage. |
 | Primary | The database node that accepts writes. |
@@ -102,15 +109,19 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
 | [Retry policy](technologies/temporal.md#retries) | The rules for retries: the wait time, the backoff, the maximum attempts and the errors not to retry. |
+| [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
 | [Scatter-gather](patterns/02-scale-writes.md#step-1-shard-the-data) | The system sends a query to all shards and merges the results. |
 | [Shard](patterns/02-scale-writes.md#step-1-shard-the-data) | A part of the data that one server holds. |
 | [Shard key](patterns/02-scale-writes.md#step-1-shard-the-data) | The column that decides which shard holds a row. |
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
+| [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
 | [SSE (server-sent events)](patterns/06-real-time-updates.md) | The server sends events to the client on one HTTP connection, in one direction. |
 | Stale data | Data that is older than the latest write. |
+| [Stateless server](concepts/load-balancing.md#sticky-sessions) | A server that keeps no user data in its memory between requests, so any server can serve any request. |
 | [Sticky execution](technologies/temporal.md#sticky-execution-and-the-workflow-cache) | Temporal sends the next tasks of a workflow to the same worker, which has the workflow state in its cache. |
+| [Sticky session](concepts/load-balancing.md#sticky-sessions) | The load balancer sends all requests from one user to the same server. Also called session affinity. |
 | Synchronous | The caller waits for the result. |
 | [Task queue](technologies/temporal.md#task-queues) | A queue in the Temporal Service. Workers poll it for workflow tasks and activity tasks. |
 | [Thread](concepts/threads-and-workers.md#process-thread-and-coroutine) | A unit of execution inside a process. Threads of one process share its memory. |
@@ -120,6 +131,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
+| [Virtual node](concepts/load-balancing.md#consistent-hashing) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
 | [WebSocket](patterns/06-real-time-updates.md) | A persistent, two-way connection between a client and a server. |
 | [Worker](concepts/threads-and-workers.md) | A process that takes jobs or tasks from a queue and runs them. |

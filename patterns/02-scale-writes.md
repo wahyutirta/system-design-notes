@@ -18,6 +18,17 @@ One database server has a maximum write rate. Read replicas do not help, because
 - One database server can usually do thousands of simple writes each second.
 - First, try a larger server (vertical scaling). Shard only when your estimate is more than one server can do.
 
+## A load balancer does not scale database writes
+
+- A [load balancer](../concepts/load-balancing.md) spreads write requests across many stateless app servers. This scales the app tier.
+- But all those app servers still write to one primary database. The load balancer cannot send a write to any database node, because each key belongs to one primary or one shard.
+- To spread the database writes, route each write by its shard key: hash routing or [consistent hashing](../concepts/load-balancing.md#consistent-hashing). This is step 1 below.
+
+| Tier | How to spread the writes |
+|---|---|
+| App servers | Load balancer (any algorithm, for example least connections) |
+| Database | Shards. Each write goes to the shard that owns its key. |
+
 ## Solution
 
 ### Step 1. Shard the data
@@ -35,7 +46,7 @@ Each shard holds one part of the data. Each shard is on a different server.
 
 - Select the shard key from your most frequent query. Example: if most queries find data by `user_id`, shard by `user_id`.
 - If a query needs data from many shards, the system must query all of them and merge the results (scatter-gather). Scatter-gather is slow.
-- Use consistent hashing. When you add a shard, you then move only a small part of the data, not all of it.
+- Use [consistent hashing](../concepts/load-balancing.md#consistent-hashing). When you add a shard, you then move only a small part of the data, not all of it.
 
 **Problem: hot key.** One very popular user can overload one shard.
 Fix: add a suffix to the hot key (for example, `user42_0` to `user42_9`). This spreads its data across 10 shards. A read must then get all 10 parts and merge them.
@@ -63,7 +74,7 @@ Fix: add a suffix to the hot key (for example, `user42_0` to `user42_9`). This s
 ## Also know
 
 - **Write-optimized databases:** Databases with an LSM tree, for example Cassandra, can accept more writes than a usual relational database.
-- **Resharding:** When you add shards, you must move data. Consistent hashing decreases the quantity of data that moves.
+- **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/load-balancing.md#consistent-hashing) decreases the quantity of data that moves.
 
 ## Interview tip
 
@@ -71,6 +82,7 @@ Calculate the writes per second, and compare the result with what one server can
 
 ## Related
 
+- [Load balancing](../concepts/load-balancing.md): why it scales the app tier but not database writes.
 - [01. Scale reads](01-scale-reads.md)
 - [03. Deal with contention](03-contention.md): shard so that contended data stays on one shard.
 - [05. Manage long-running tasks](05-long-running-tasks.md): queues and workers.

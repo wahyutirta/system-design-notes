@@ -40,6 +40,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - With a queue, say: at-least-once delivery, an idempotent consumer, a partition key for order, and a [DLQ](concepts/message-queues.md#dead-letter-queue-dlq) for poison messages.
 - A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.
 - Keep contended data on one shard.
+- A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
 - Do not put blobs in the database.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 
@@ -61,6 +62,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Idempotency](concepts/idempotency.md): Two runs must give the same result as one run. This is what makes retries safe.
 - [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md): Retry what can recover, stop what cannot, and give a failing service time to recover.
 - [Threads and workers](concepts/threads-and-workers.md): Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
+- [Load balancing](concepts/load-balancing.md): Put one front door in front of many identical servers, and send each request to a server that can handle it.
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
 
 ## Technologies

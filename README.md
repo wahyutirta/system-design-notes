@@ -41,6 +41,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
+| [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
 
 ### Technologies
 
