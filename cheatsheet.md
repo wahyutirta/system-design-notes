@@ -41,6 +41,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.
 - Keep contended data on one shard.
 - A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
+- Use an L7 load balancer for HTTP APIs (routing by path, balance for each request). Use L4 for non-HTTP traffic, TLS passthrough or extreme throughput.
 - Do not put blobs in the database.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 

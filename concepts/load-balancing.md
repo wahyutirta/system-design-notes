@@ -48,13 +48,104 @@ A request can pass through many levels of load balancing.
 
 ## L4 and L7 load balancers
 
-| Property | L4 (transport layer) | L7 (application layer) |
+### What "L4" and "L7" mean
+
+Network communication is described in layers (the OSI model). Each layer adds information to the data. "L4" and "L7" are the layer numbers where the load balancer reads the traffic and makes its decision.
+
+| Layer | Name | What it holds | Examples |
+|---|---|---|---|
+| L3 | Network | The IP address of each machine | IP |
+| L4 | Transport | A connection between two programs: IP address and port | TCP, UDP |
+| L7 | Application | The content of the message | HTTP, gRPC, WebSocket |
+
+**Simple picture:** A letter in an envelope.
+
+- An **L4 load balancer** reads only the address on the envelope (IP address and port). It does not open the envelope.
+- An **L7 load balancer** opens the envelope and reads the letter (the HTTP request: path, headers, cookies). Then it decides where to send it.
+
+### How each one operates
+
+**L4 load balancer:**
+
+1. A client opens a TCP connection.
+2. The load balancer selects one server for that connection.
+3. All data on that connection goes to the same server, until the connection closes.
+
+The load balancer balances **connections**, not requests. It does not know what is inside the connection.
+
+**L7 load balancer:**
+
+1. The client connects to the load balancer. The load balancer ends the client connection (and the TLS encryption).
+2. The load balancer reads each HTTP request.
+3. It selects a server for each request, and sends the request on its own connection to that server.
+
+The load balancer balances **requests**. Two requests on the same client connection can go to two different servers.
+
+### What each one can do
+
+| Capability | L4 | L7 |
 |---|---|---|
-| What it sees | IP addresses and ports (TCP, UDP) | The full HTTP request: path, headers, cookies |
-| Routing | By connection | By request content, for example `/api` to one group and `/images` to another |
-| Speed | Faster. It does not read the content. | Slower. It reads each request. |
-| TLS | Usually passes the encrypted traffic through | Usually ends TLS, and can then read the request |
-| Use it for | Very high throughput, non-HTTP traffic, long-lived connections | HTTP APIs and web apps, routing by path, rate limits |
+| Spread traffic across servers | Yes | Yes |
+| Route by path or host (`/api` to one group, `/images` to another) | No | Yes |
+| Route by header or cookie (sticky sessions by cookie, canary by header) | No | Yes |
+| Balance each request on a long-lived HTTP/2 or gRPC connection | No. All requests on the connection go to one server. | Yes |
+| Rate limits, authentication, retries for each request | No | Yes |
+| Metrics for each request (status codes, latency for each path) | No. Only connection counts and bytes. | Yes |
+| Any TCP or UDP protocol (databases, MQTT, games, custom protocols) | Yes | Only the protocols that it understands |
+| Keep TLS encrypted until the server (passthrough) | Yes | No. It must decrypt to read the request. |
+| Speed and cost for each connection | Very fast. Little CPU. | Slower. It must parse each request. |
+
+### Why the HTTP/2 and gRPC point is important
+
+HTTP/2 and gRPC send many requests on one long-lived connection. An L4 load balancer selects a server only when the connection opens. Thus, all requests from that client go to one server for a long time. Some servers become overloaded, and others stay idle. An L7 load balancer selects a server for each request, so the load stays equal.
+
+### Do you need to choose? How to choose
+
+Yes. Each load balancer operates at L4 or at L7, and the choice changes what it can do. Answer these questions in sequence:
+
+1. **Is the traffic HTTP, HTTPS, gRPC or WebSocket?** If not (for example, a database protocol, MQTT or a UDP game), use L4.
+2. **Do you need routing by path, host, header or cookie, or a feature for each request (authentication, rate limits, retries)?** If yes, use L7.
+3. **Do you use HTTP/2 or gRPC between services?** If yes, use L7, so that each request is balanced.
+4. **Must the traffic stay encrypted until the server, so that the load balancer never sees the content?** If yes, use L4 with TLS passthrough.
+5. **Do you need extreme throughput or millions of connections, and only simple spreading?** If yes, use L4.
+6. **None of the above?** For a web app or an HTTP API, use L7. It is the usual default.
+
+```mermaid
+flowchart TD
+    Q1{HTTP, gRPC or WebSocket?} -->|No| L4A[L4]
+    Q1 -->|Yes| Q2{Routing by path, header or cookie, or a feature for each request?}
+    Q2 -->|Yes| L7A[L7]
+    Q2 -->|No| Q3{HTTP/2 or gRPC?}
+    Q3 -->|Yes| L7B[L7]
+    Q3 -->|No| Q4{TLS must stay encrypted until the server?}
+    Q4 -->|Yes| L4B[L4 with TLS passthrough]
+    Q4 -->|No| Q5{Extreme throughput and only simple spreading?}
+    Q5 -->|Yes| L4C[L4]
+    Q5 -->|No| L7C[L7, the usual default]
+```
+
+### Use both together
+
+Large systems frequently use both:
+
+```mermaid
+flowchart LR
+    C[Clients] --> L4[L4 load balancer]
+    L4 --> P1[L7 proxy 1]
+    L4 --> P2[L7 proxy 2]
+    P1 -->|/api| API[API servers]
+    P1 -->|/images| IMG[Image servers]
+    P2 -->|/api| API
+    P2 -->|/images| IMG
+```
+
+- The L4 load balancer is the fast entry point. It spreads connections across a group of L7 proxies.
+- The L7 proxies read each request and route it by path, header or cookie.
+- If one L7 proxy fails, the L4 load balancer sends its connections to the others.
+
+### Interview line
+
+"For the HTTP API, I use an L7 load balancer, because I route by path and I balance each request. For the non-HTTP traffic, or if the TLS must stay encrypted until the server, I use L4."
 
 ## Balancing algorithms
 
@@ -137,7 +228,7 @@ A load balancer can send a request to any server only when all the servers are t
 
 | Tool | Level | Notes |
 |---|---|---|
-| NGINX, HAProxy, Envoy | L4 and L7 software load balancers | You run them yourself. |
+| NGINX, HAProxy, Envoy | L4 (TCP mode) or L7 (HTTP mode) | Software that you run yourself |
 | AWS Application Load Balancer | L7 | Managed |
 | AWS Network Load Balancer | L4 | Managed |
 | Kubernetes Service and Ingress (or Gateway API) | Service: L4 inside the cluster. Ingress or Gateway: L7. | |
@@ -151,7 +242,7 @@ Algorithm names differ between tools. Examples:
 ## Interview tip
 
 1. Draw a load balancer in front of stateless app servers early in the design.
-2. Say L4 or L7, and the algorithm (least connections for most APIs).
+2. Say L4 or L7, and why (see [How to choose](#do-you-need-to-choose-how-to-choose)). Then say the algorithm (least connections for most APIs).
 3. Tell how health checks remove failed servers, and how the load balancer itself is not a single point of failure.
 4. Then say clearly: "The load balancer scales the app tier. For the database, I use replicas, a cache or shards."
 

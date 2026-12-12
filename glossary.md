@@ -87,6 +87,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Non-retryable error](concepts/retries-and-circuit-breakers.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
+| [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
 | [Patching (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | A code branch that lets running workflows keep the old code path while new workflows take the new code path. |
@@ -133,6 +134,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Thread](concepts/threads-and-workers.md#process-thread-and-coroutine) | A unit of execution inside a process. Threads of one process share its memory. |
 | [Thread pool](concepts/threads-and-workers.md#thread-pool) | A fixed set of threads that a program uses again and again for many jobs. |
 | Throughput | The number of operations that a system does each second. |
+| [TLS passthrough](concepts/load-balancing.md#what-each-one-can-do) | A load balancer sends the encrypted traffic to the server without decrypting it. |
+| [TLS termination](concepts/load-balancing.md#what-each-one-can-do) | A load balancer decrypts the TLS traffic, so that it can read the requests. |
 | Topic | A named stream of messages that producers write to and consumers read from. |
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
 | TTL (time to live) | The time after which a key or a lock expires. |
