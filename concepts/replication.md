@@ -6,6 +6,12 @@
 
 Replication keeps a copy of the same data on more than one node. It gives more read capacity, and it keeps the data available when one node fails.
 
+## Why?
+
+- **Without it:** One server holds all the data. If it fails, the data is not available or is lost, and all reads go to that one server.
+- **With it:** Copies on other servers serve reads, and one of them takes over when the primary fails.
+- **Simple idea:** Never keep only one copy of important data. The cost is that a copy can be behind the primary.
+
 ## Replication modes
 
 | Mode | How it works | Trade-off |

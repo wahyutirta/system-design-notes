@@ -8,6 +8,12 @@
 
 A usual B-tree index can filter a range on one column efficiently, but not on two columns (latitude and longitude) together.
 
+## Why?
+
+- **Without it:** The database compares the location of the user with each row. With millions of places, this is too slow.
+- **With it:** A geospatial index examines only the places in the cells near the user.
+- **Simple idea:** Divide the map into cells, and search only the cells near the user.
+
 ## Start simple
 
 If the dataset is small, a simple query with a latitude/longitude bounding box can be sufficient. Tell this first, and then scale up.

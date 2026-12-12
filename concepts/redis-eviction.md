@@ -2,6 +2,21 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+## What it is
+
+A Redis cache has a memory limit. Redis removes keys in two ways:
+
+- **Expiration** removes a key when its TTL is complete.
+- **Eviction** removes keys when the memory is full. The eviction policy decides which keys.
+
+This note explains both, and how to select a policy. For the general idea of caching, see [Caching and caching patterns](caching-patterns.md).
+
+## Why?
+
+- **Without it:** When the cache memory is full, Redis rejects writes, or it removes keys that you still need. The hit ratio decreases.
+- **With it:** Redis removes the keys that you need least, and keeps the hot keys.
+- **Simple idea:** Memory is limited. Decide in advance what to remove when it is full.
+
 ## Two different mechanisms
 
 - **Expiration:** Redis removes a key when its TTL is complete. Redis finds expired keys when a client reads them, and also with a periodic random sample.
@@ -53,7 +68,7 @@ For a usual cache, say "`allkeys-lru` and a TTL on each key." Then say LFU if a 
 
 ## Related
 
-- [Caching patterns](caching-patterns.md)
+- [Caching and caching patterns](caching-patterns.md)
 - [01. Scale reads](../patterns/01-scale-reads.md)
 
 ## Sources

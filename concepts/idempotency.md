@@ -9,7 +9,13 @@ An operation is idempotent when two or more runs give the same result as one run
 - `SET balance = 100` is idempotent. Each run gives the same result.
 - `balance = balance + 10` is not idempotent. Each run adds 10 again.
 
-## Why you need it
+## Why?
+
+- **Without it:** A retry charges a card two times, or sends two emails. Each retry becomes dangerous.
+- **With it:** You can retry each operation safely, as many times as necessary.
+- **Simple idea:** Two runs must give the same result as one run. This is what makes retries safe.
+
+## Where duplicates come from
 
 Retries are necessary in distributed systems, and retries cause duplicate operations:
 

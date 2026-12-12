@@ -16,6 +16,12 @@ Example: an online order.
 | 4. Ship the item | (No undo. This is the last step.) |
 | 5. Send the confirmation email | (No undo necessary.) |
 
+## Why?
+
+- **Without it:** A crash between "charge the card" and "reserve the item" leaves a customer who paid but has no order. Nobody knows about it.
+- **With it:** The system records each step. After a failure, it retries the step or undoes the completed steps.
+- **Simple idea:** Record the progress of each step, so a crash never leaves a process half complete.
+
 ## Option 1: build it yourself
 
 You need these 4 parts:

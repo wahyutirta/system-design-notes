@@ -17,6 +17,19 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 | 07 | [Multi-step processes](patterns/07-multi-step-processes.md) | Many steps across services | Queue with retries | Workflow engine ([Temporal](technologies/temporal.md), Step Functions) | A new system to operate |
 | 08 | [Proximity search](patterns/08-proximity-search.md) | "Near me" | Bounding box query | Geospatial index (PostGIS, Redis GEO, Elasticsearch) | Edge cases at cell borders |
 
+## Why each pattern exists
+
+| Pattern | Simple idea |
+|---|---|
+| [01. Scale reads](patterns/01-scale-reads.md) | Most data is read many more times than it is written. Thus, keep copies of the data near the reader. |
+| [02. Scale writes](patterns/02-scale-writes.md) | If one server cannot do all the writes, divide them, delay them or combine them. |
+| [03. Contention](patterns/03-contention.md) | When many users change the same item, make the check and the change one atomic step. |
+| [04. Large blobs](patterns/04-large-blobs.md) | Keep file data away from your servers. Your servers give permission, and the storage moves the data. |
+| [05. Long-running tasks](patterns/05-long-running-tasks.md) | Accept the work now, do it later, and tell the user when it is complete. |
+| [06. Real-time updates](patterns/06-real-time-updates.md) | Let the server tell the client about a change, so the client does not need to ask again and again. |
+| [07. Multi-step processes](patterns/07-multi-step-processes.md) | Record the progress of each step, so a crash never leaves a process half complete. |
+| [08. Proximity search](patterns/08-proximity-search.md) | Divide the map into cells, and search only the cells near the user. |
+
 ## Rules to remember
 
 - Start with the simplest solution. Add complexity only when a number shows that you need it.
@@ -24,7 +37,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Select consistency or availability for each feature, not for the full system.
 - Each retry needs an [idempotent](concepts/idempotency.md) operation, with a key that stays the same for each retry.
 - Retry only temporary errors. Fail immediately on permanent errors.
-- With a queue, say: at-least-once delivery, an idempotent consumer, a partition key for order, and a DLQ for poison messages.
+- With a queue, say: at-least-once delivery, an idempotent consumer, a partition key for order, and a [DLQ](concepts/message-queues.md#dead-letter-queue-dlq) for poison messages.
 - A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.
 - Keep contended data on one shard.
 - Do not put blobs in the database.
@@ -41,18 +54,18 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 
 ## Concepts
 
-- [Replication](concepts/replication.md)
-- [CAP and PACELC](concepts/cap-and-pacelc.md)
-- [Caching patterns](concepts/caching-patterns.md)
-- [Redis expiration and eviction](concepts/redis-eviction.md)
-- [Idempotency](concepts/idempotency.md)
-- [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md)
-- [Threads and workers](concepts/threads-and-workers.md)
-- [Message queues](concepts/message-queues.md)
+- [Replication](concepts/replication.md): Never keep only one copy of important data. The cost is that a copy can be behind the primary.
+- [CAP and PACELC](concepts/cap-and-pacelc.md): When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
+- [Caching and caching patterns](concepts/caching-patterns.md): Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.
+- [Redis expiration and eviction](concepts/redis-eviction.md): Memory is limited. Decide in advance what to remove when it is full.
+- [Idempotency](concepts/idempotency.md): Two runs must give the same result as one run. This is what makes retries safe.
+- [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md): Retry what can recover, stop what cannot, and give a failing service time to recover.
+- [Threads and workers](concepts/threads-and-workers.md): Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
+- [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
 
 ## Technologies
 
-- [Temporal](technologies/temporal.md)
-- [Kafka](technologies/kafka.md)
-- [RabbitMQ](technologies/rabbitmq.md)
-- [Amazon SQS](technologies/sqs.md)
+- [Temporal](technologies/temporal.md): Write the workflow as usual code, and let the engine remember where it stopped.
+- [Kafka](technologies/kafka.md): A durable, ordered log that many readers can read, and read again.
+- [RabbitMQ](technologies/rabbitmq.md): A post office for messages: it routes each message to the correct queues and tracks its delivery.
+- [Amazon SQS](technologies/sqs.md): A job queue with no servers to operate.

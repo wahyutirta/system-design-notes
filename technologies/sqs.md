@@ -8,6 +8,12 @@ Amazon Simple Queue Service (SQS) is a message queue that AWS operates for you. 
 
 > **Scope:** This file explains how Amazon SQS operates. The general ideas are in [Message queues](../concepts/message-queues.md). Read the generic note first, and then the SQS section.
 
+## Why?
+
+- **Without it:** You install, operate and scale your own broker, only to get a job queue.
+- **With it:** AWS operates the queue. You send, receive and delete messages through an API, and the queue scales automatically.
+- **Simple idea:** A job queue with no servers to operate.
+
 ## Generic concepts and how SQS implements them
 
 | Generic concept | Generic note | In SQS |

@@ -12,6 +12,12 @@ Examples:
 - Large report generation
 - Email to many users. One job creates many small jobs (fan-out).
 
+## Why?
+
+- **Without it:** The user waits until the request times out. If a server crashes, the work is lost.
+- **With it:** The API answers immediately with a job ID. Workers do the work at their own speed, and you scale them separately.
+- **Simple idea:** Accept the work now, do it later, and tell the user when it is complete.
+
 ## Rule: stay synchronous when you can
 
 If the task is complete in less than approximately 1 second, keep it synchronous. An async design adds a queue, workers, status storage and more failure modes.

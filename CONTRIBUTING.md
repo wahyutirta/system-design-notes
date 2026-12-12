@@ -56,6 +56,20 @@ All notes use ASD-STE100 Simplified Technical English (STE). These are the most 
 | `technologies/` | A deep dive into one tool or product, for example Temporal or Kafka | [templates/technology.md](templates/technology.md) |
 | `problems/` | A sample interview problem | [templates/problem.md](templates/problem.md) |
 
+## Note structure: what, then why, then how
+
+Each note starts with the same two sections, in this sequence:
+
+1. **What it is** (or **Problem** for a pattern): Explain the idea before the details. Do not start with a list of options.
+2. **Why?**: Tell why we use it. Use these three bullets:
+   - **Without it:** What goes wrong without it. Give a concrete example.
+   - **With it:** What you get with it.
+   - **Simple idea:** The core idea in one sentence that a beginner understands.
+
+Then write the details (how it works, options, trade-offs). A sample problem uses different bullets: "Why interviewers ask it", "What it tests" and "Simple idea".
+
+Copy each new "Simple idea" to [cheatsheet.md](cheatsheet.md).
+
 ## Generic or tool-specific
 
 Keep general knowledge separate from the knowledge of one tool. Then the notes do not depend on one tool, and you can compare tools.
@@ -78,7 +92,7 @@ Keep general knowledge separate from the knowledge of one tool. Then the notes d
 
 ## Links
 
-- Use relative links, for example `[Caching patterns](../concepts/caching-patterns.md)`.
+- Use relative links, for example `[Caching and caching patterns](../concepts/caching-patterns.md)`.
 - Each file starts with a navigation line to Home, Cheatsheet and Glossary.
 - Each pattern file ends with links to the previous and next pattern.
 
@@ -93,6 +107,7 @@ Use Mermaid diagrams in a `mermaid` code block. GitLab shows them as pictures.
 ## Checklist before you commit
 
 - [ ] The note follows the writing rules.
+- [ ] The note starts with "What it is" (or "Problem"), and then "Why?".
 - [ ] The note has an interview tip and related links.
 - [ ] Facts that can change have a source.
 - [ ] `README.md` has a link to the note.

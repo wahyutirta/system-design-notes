@@ -2,6 +2,19 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+## What it is
+
+CAP and PACELC are two models for a distributed database that keeps copies of the data on many nodes. They tell you what you must give up when the copies cannot agree immediately.
+
+- **CAP:** What occurs during a network failure between nodes.
+- **PACELC:** What occurs during a network failure, and also during normal operation.
+
+## Why?
+
+- **Without it:** You promise data that is always correct and always available. The design then fails when the network fails or a replica is behind.
+- **With it:** For each feature, you decide in advance what occurs when nodes do not agree: show an error, or show old data.
+- **Simple idea:** When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
+
 ## CAP theorem
 
 A distributed system has three properties:

@@ -6,6 +6,12 @@
 
 Most systems get many more reads than writes, frequently 10 reads or more for each write. One database server cannot serve all these reads quickly.
 
+## Why?
+
+- **Without it:** All reads go to one database server. When traffic increases, reads become slow, and the server cannot do its writes on time.
+- **With it:** Indexes, replicas, caches and CDNs serve most reads. The database does less work, and users get fast responses.
+- **Simple idea:** Most data is read many more times than it is written. Thus, keep copies of the data near the reader.
+
 ## Solution
 
 Do these steps in this sequence. Go to the next step only when the previous step is not sufficient.
@@ -61,7 +67,7 @@ More information:
 
 More information:
 
-- [Caching patterns](../concepts/caching-patterns.md): cache-aside, read-through, write-through, write-behind, write-around and refresh-ahead.
+- [Caching and caching patterns](../concepts/caching-patterns.md): cache-aside, read-through, write-through, write-behind, write-around and refresh-ahead.
 - [Redis eviction](../concepts/redis-eviction.md): eviction policies, and how to select one.
 
 ### Step 5. Add a CDN

@@ -1,8 +1,83 @@
-# Caching patterns
+# Caching and caching patterns
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+## What it is
+
+Caching keeps a copy of data in fast storage, so that the next read does not go to the slow source. The fast storage is the cache, and it is usually in memory. The slow source can be a database, another service or a disk.
+
+- **Cache hit:** The data is in the cache. The app gets it quickly.
+- **Cache miss:** The data is not in the cache. The app reads the slow source, and usually puts a copy in the cache for the next read.
+- **Hit ratio:** The number of hits divided by all reads. A higher hit ratio means fewer requests to the source.
+- **TTL (time to live):** The time after which a cached copy expires.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>C: Get user 42
+    alt Cache hit
+        C-->>A: Value
+    else Cache miss
+        C-->>A: Not found
+        A->>D: Read user 42
+        D-->>A: Value
+        A->>C: Set user 42 with a TTL
+    end
+```
+
+### Where caches are
+
+A request can pass through many cache layers. Each layer that has the data stops the request early.
+
+| Layer | Example | What it holds |
+|---|---|---|
+| Client | Browser cache, mobile app memory | Images, scripts, recent API responses |
+| CDN | Servers near the user | Static files, video, public pages |
+| App server memory (local cache) | A map in the memory of each app process | Very hot data. Each server has its own copy. |
+| Distributed cache | Redis, Memcached | Data that all app servers share: sessions, profiles, query results |
+| Database | The buffer cache of the database | Disk pages that the database read recently |
+
+### What to cache
+
+| Cache it | Do not cache it |
+|---|---|
+| Data that users read frequently and that changes rarely (profiles, product pages) | Data that must always be exact, for example a balance at payment time |
+| Results that are expensive to compute (rankings, totals) | Data that users read only one time |
+| Data where a short delay of updates is acceptable | Data that changes on each read |
+
+## Why?
+
+### Why we need caching
+
+- **Without it:** Each read goes to the database, also for data that did not change.
+- **With it:** Most reads come from memory very quickly, and the database gets fewer requests.
+- **Simple idea:** Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.
+
+| Benefit | How the cache gives it |
+|---|---|
+| Lower latency | A read from memory is much faster than a database query. A distributed cache in the same data center usually answers in less than 1 millisecond. |
+| Less database load | Each cache hit is one request that the database does not get. You need fewer replicas, and the cost is lower. |
+| Absorb read peaks | When many users read the same popular item at the same time, the cache serves them. |
+| Protection | If the database is slow for a short time, cached data can still serve users. |
+
+### Why we need caching patterns
+
+A cache is a second copy of the data. When the source changes, the copy can become wrong (stale). A caching pattern is the rule that answers three questions:
+
+1. Who puts data into the cache, and when?
+2. What does a write do to the cache?
+3. What occurs when the cache fails?
+
+Different answers give different trade-offs between fast reads, fast writes, fresh data and safety against data loss. Thus, no single pattern is the best for all data.
+
+- **Simple idea:** A caching pattern is the rule that keeps the copy and the source in agreement.
+
 ## Patterns
+
+- **Read patterns** decide how data goes into the cache: cache-aside, read-through and refresh-ahead.
+- **Write patterns** decide what a write does to the cache: write-through, write-behind and write-around.
 
 | Pattern | How it works | Advantage | Disadvantage | Use it when |
 |---|---|---|---|---|

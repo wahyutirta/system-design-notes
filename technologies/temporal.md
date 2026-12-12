@@ -10,6 +10,12 @@ Use it for [07. Multi-step processes](../patterns/07-multi-step-processes.md): p
 
 > **Scope:** This file explains how Temporal operates. The general ideas ([idempotency](../concepts/idempotency.md), retries, workers) are in the generic notes. Read the generic note first, and then the Temporal section.
 
+## Why?
+
+- **Without it:** You build retries, a stalled-job poller, a work-claim lock and compensation yourself. This logic spreads across many services.
+- **With it:** You write the full process as one piece of code. Temporal records each step and continues after a crash.
+- **Simple idea:** Write the workflow as usual code, and let the engine remember where it stopped.
+
 ## Generic concepts and how Temporal implements them
 
 | Generic concept | Generic note | In Temporal |

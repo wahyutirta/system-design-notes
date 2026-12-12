@@ -8,6 +8,12 @@ Tell what the technology does in 1 or 2 sentences. Tell which pattern it helps w
 
 > **Scope:** This file explains how TOOL operates. The general ideas are in the generic notes. Read the generic note first, and then the TOOL section.
 
+## Why?
+
+- **Without it:** What goes wrong without this. Give a concrete example.
+- **With it:** What you get with it.
+- **Simple idea:** The core idea in one sentence that a beginner understands.
+
 ## Generic concepts and how TOOL implements them
 
 | Generic concept | Generic note | In TOOL |

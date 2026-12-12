@@ -8,6 +8,12 @@ RabbitMQ is a message broker. Producers send messages to an exchange. The exchan
 
 > **Scope:** This file explains how RabbitMQ operates. The general ideas are in [Message queues](../concepts/message-queues.md). Read the generic note first, and then the RabbitMQ section.
 
+## Why?
+
+- **Without it:** You write your own logic to send each message to the correct worker queues, and to track which messages failed.
+- **With it:** Exchanges route the messages by rules. Each message gets its own ack, retries and dead lettering.
+- **Simple idea:** A post office for messages: it routes each message to the correct queues and tracks its delivery.
+
 ## Generic concepts and how RabbitMQ implements them
 
 | Generic concept | Generic note | In RabbitMQ |

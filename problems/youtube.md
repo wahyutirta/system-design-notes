@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+## Why?
+
+- **Why interviewers ask it:** It uses 6 of the 8 patterns in one system: large uploads, long processing, many steps, very many reads, counts with many writes, and status updates.
+- **What it tests:** Can you keep large files away from your servers? Can you serve many more viewers than uploaders?
+- **Simple idea:** Upload one time, process one time, and serve many times from a CDN.
+
 ## Requirements
 
 **Functional:**

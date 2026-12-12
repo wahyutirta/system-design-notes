@@ -27,6 +27,12 @@ flowchart LR
 
 The API server stays small and fast. It only writes a message to the queue. The workers do the slow work at their own speed.
 
+## Why?
+
+- **Without it:** Services call each other directly. If the receiver is slow or stopped, the sender fails too, and a peak of traffic overloads all services.
+- **With it:** The sender writes a message and continues. The receiver processes it at its own speed, and the queue keeps the message if the receiver fails.
+- **Simple idea:** Put a buffer between the service that makes the work and the service that does the work.
+
 ## When to use a queue
 
 | Reason | What the queue does | Examples |

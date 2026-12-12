@@ -8,6 +8,12 @@ Apache Kafka is a distributed log. Producers append messages to topics. Consumer
 
 > **Scope:** This file explains how Kafka operates. The general ideas are in [Message queues](../concepts/message-queues.md). Read the generic note first, and then the Kafka section.
 
+## Why?
+
+- **Without it:** Each service that needs an event must get its own copy from the sender. Very high throughput and replay of old events are difficult.
+- **With it:** Producers write each event one time. Many consumer groups read it at their own speed, and can read it again later.
+- **Simple idea:** A durable, ordered log that many readers can read, and read again.
+
 ## Generic concepts and how Kafka implements them
 
 | Generic concept | Generic note | In Kafka |

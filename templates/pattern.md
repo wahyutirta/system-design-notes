@@ -6,6 +6,12 @@
 
 Tell the problem in 1 or 2 sentences. Give examples.
 
+## Why?
+
+- **Without it:** What goes wrong without this. Give a concrete example.
+- **With it:** What you get with it.
+- **Simple idea:** The core idea in one sentence that a beginner understands.
+
 ## Solution
 
 ### Step 1. First thing to do

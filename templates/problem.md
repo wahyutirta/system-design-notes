@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+## Why?
+
+- **Why interviewers ask it:** Which patterns the problem uses.
+- **What it tests:** The main difficulty of the problem.
+- **Simple idea:** The core of the design in one sentence.
+
 ## Requirements
 
 **Functional:**

@@ -10,6 +10,7 @@ This repo holds system design study notes. The owner sends short, rough notes. Y
 4. For a new file, start from the correct file in `templates/`.
 5. Separate the generic knowledge from the tool-specific knowledge. Follow "Generic or tool-specific" in CONTRIBUTING.md. A note from a video about one tool usually needs changes in two places: the generic note and the `technologies/` file.
 6. Fill the gaps:
+   - Start each note with "What it is" (or "Problem"), and then "Why?". Explain the idea before the details. Follow "Note structure" in CONTRIBUTING.md.
    - Complete the shorthand.
    - Add the reason for each choice.
    - Add the trade-offs, an interview tip and the related notes.
@@ -18,7 +19,7 @@ This repo holds system design study notes. The owner sends short, rough notes. Y
 8. Before you write a fact that can change (a software version, a product limit, a default value), look it up. Add the source to the "Sources" section of the file.
 9. Update these files:
    - `README.md`: the "Contents" tables and the "Sources" table.
-   - `cheatsheet.md`: only for a new pattern.
+   - `cheatsheet.md`: the "Simple idea" of each new note. For a new pattern, also the patterns table.
    - `glossary.md`: each new technical name.
 10. Link terms to their notes. Follow "Links to other notes" in CONTRIBUTING.md. When you add a new note, also add links to it from the existing notes that mention its term. Then run `python3 scripts/check-links.py`. It must report 0 broken links.
 11. Commit with a short message, for example `Add note: consistent hashing`. Push only when the owner asks.

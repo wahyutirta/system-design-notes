@@ -6,6 +6,12 @@
 
 A retry sends a failed request again. A circuit breaker stops all requests to a service that fails again and again. Retries help with short failures. Circuit breakers help with long outages.
 
+## Why?
+
+- **Without it:** One short network error fails the user request. Or, retries without a limit overload a service that is already slow.
+- **With it:** Short failures recover automatically, and a long outage of one service does not cause failures in all services.
+- **Simple idea:** Retry what can recover, stop what cannot, and give a failing service time to recover.
+
 ## Which errors to retry
 
 | Error type | Examples | Retry? |

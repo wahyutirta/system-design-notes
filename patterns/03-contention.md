@@ -13,6 +13,12 @@ Examples:
 - A seat on a flight
 - The stock count of a product
 
+## Why?
+
+- **Without it:** Two users buy the last ticket, and the system sells it two times. Or, the stock count becomes negative.
+- **With it:** Only one of the two changes is successful. The other user gets a clear "sold out" message.
+- **Simple idea:** When many users change the same item, make the check and the change one atomic step.
+
 ## Solution in one database
 
 Start here. Use a distributed solution only when the data must be on different nodes.

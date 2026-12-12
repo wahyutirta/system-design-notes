@@ -6,6 +6,12 @@
 
 Large files (video, images, backups) that go through your app servers use bandwidth and memory, and block threads.
 
+## Why?
+
+- **Without it:** Each upload goes through your app servers. They use their bandwidth and memory on file data, and become slow for all other requests.
+- **With it:** The client sends files directly to object storage, and a CDN serves them. Your servers handle only small metadata requests.
+- **Simple idea:** Keep file data away from your servers. Your servers give permission, and the storage moves the data.
+
 ## Solution
 
 Let the client send the file directly to object storage (for example, S3). The app server sends only a URL and stores only metadata.

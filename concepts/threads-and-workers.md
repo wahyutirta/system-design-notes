@@ -6,6 +6,12 @@
 
 A worker is a process that takes jobs from a queue and runs them. Inside a worker, threads or coroutines run the jobs at the same time. To design and tune workers, you must know how processes, threads and coroutines operate.
 
+## Why?
+
+- **Without it:** You guess the number of workers and threads. Too few wastes capacity. Too many overloads the CPU, the memory or the database.
+- **With it:** You size the workers for the type of work, and you know what occurs when a worker crashes.
+- **Simple idea:** Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
+
 ## Process, thread and coroutine
 
 | Unit | Memory | Cost | If it crashes |

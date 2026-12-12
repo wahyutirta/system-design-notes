@@ -6,6 +6,12 @@
 
 The client must see new data soon after it changes on the server. Examples: chat messages, notifications, live scores, job status.
 
+## Why?
+
+- **Without it:** Users must refresh the page to see new data. Or, clients poll so frequently that they overload the server.
+- **With it:** The server sends each change to the user soon after it occurs.
+- **Simple idea:** Let the server tell the client about a change, so the client does not need to ask again and again.
+
 ## Solution: select a method
 
 | Method | How it works | Use it when |

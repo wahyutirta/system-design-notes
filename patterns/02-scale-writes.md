@@ -6,6 +6,12 @@
 
 One database server has a maximum write rate. Read replicas do not help, because each replica must also apply all writes.
 
+## Why?
+
+- **Without it:** One server must accept all writes. At the peak, writes become slow, time out or get lost.
+- **With it:** Shards divide the writes across servers. Queues and batches make the peaks smaller.
+- **Simple idea:** If one server cannot do all the writes, divide them, delay them or combine them.
+
 ## Before you start
 
 - Calculate the writes per second first.

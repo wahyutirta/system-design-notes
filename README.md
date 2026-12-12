@@ -6,12 +6,13 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 
 ## How to use these notes
 
-1. For a quick revision, read the [cheatsheet](cheatsheet.md).
-2. To learn a pattern, read the files in `patterns/` in sequence.
-3. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
-4. For a deep dive into one tool (for example, Temporal), read `technologies/`.
-5. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
-6. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
+1. For a quick revision, read the [cheatsheet](cheatsheet.md). It has the simple idea of each note in one line.
+2. In each note, read "What it is" and "Why?" first. They tell you what the idea is and why we use it. The details come after.
+3. To learn a pattern, read the files in `patterns/` in sequence.
+4. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
+5. For a deep dive into one tool (for example, Temporal), read `technologies/`.
+6. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
+7. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
 
 ## Contents
 
@@ -34,7 +35,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 |---|---|
 | [Replication](concepts/replication.md) | 01 |
 | [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
-| [Caching patterns](concepts/caching-patterns.md) | 01 |
+| [Caching and caching patterns](concepts/caching-patterns.md) | 01 |
 | [Redis expiration and eviction](concepts/redis-eviction.md) | 01 |
 | [Idempotency](concepts/idempotency.md) | 05, 07 |
 | [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |
