@@ -20,6 +20,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Broker | The server that holds message queues or topics. |
 | [Bulkhead](concepts/threads-and-workers.md#concurrency-problems) | A separate pool of threads or connections for each downstream service, so that one slow service cannot use all resources. |
 | Cache | Fast storage, usually in memory, that holds a copy of data that users read frequently. |
+| [Cache hit](concepts/caching-patterns.md#what-it-is) | The data is in the cache, so the app does not read the slow source. |
+| [Cache miss](concepts/caching-patterns.md#what-it-is) | The data is not in the cache. The app reads the slow source, and usually puts a copy in the cache. |
 | [Cache stampede](concepts/caching-patterns.md#problems-and-fixes) | A hot key expires, and many requests go to the database at the same time. |
 | [Cache-aside](concepts/caching-patterns.md) | The app reads the cache first. If the data is not there, the app reads the database and fills the cache. |
 | [CAP theorem](concepts/cap-and-pacelc.md) | During a network partition, a distributed system must select consistency or availability. |
@@ -59,6 +61,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
+| [Hit ratio](concepts/caching-patterns.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
 | Hot key | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
@@ -72,6 +75,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [LFU (least frequently used)](concepts/redis-eviction.md) | An eviction method that removes the key with the fewest requests. |
 | [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
 | [Load shedding](patterns/02-scale-writes.md#step-3-use-load-shedding) | The system drops the least important requests when it is overloaded. |
+| [Local cache](concepts/caching-patterns.md#where-caches-are) | A cache in the memory of each app process. Each server has its own copy. |
 | Long polling | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
 | [LRU (least recently used)](concepts/redis-eviction.md) | An eviction method that removes the key that users read or wrote longest ago. |
@@ -103,8 +107,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | R-tree | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
 | [Read replica](concepts/replication.md) | A copy of the database that serves reads. |
+| [Read-through](concepts/caching-patterns.md#patterns) | The app reads only from the cache. If the key is not there, the cache loads it from the database. |
 | [Read-your-writes](concepts/replication.md#problems-from-replication-lag) | A user always sees their own changes immediately. |
 | [Redrive](concepts/message-queues.md#dead-letter-queue-dlq) | Move messages from a dead-letter queue back to the main queue after a fix. |
+| [Refresh-ahead](concepts/caching-patterns.md#patterns) | The cache refreshes hot keys before their TTL expires. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
@@ -138,5 +144,6 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Worker Versioning (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | Each workflow stays on the worker version that started it. Old workers run old code, and new workers run new code. |
 | [Workflow (Temporal)](technologies/temporal.md) | Code that decides the sequence of steps in a Temporal process. It must be deterministic. |
 | [Workflow engine](patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) | A system that records the state of each step, and continues a process after a crash. Examples: Temporal, AWS Step Functions. |
+| [Write-around](concepts/caching-patterns.md#patterns) | The app writes only to the database. The cache gets the data on the next read. |
 | [Write-behind](concepts/caching-patterns.md) | The app writes to the cache. The cache writes to the database later. |
 | [Write-through](concepts/caching-patterns.md) | The app writes to the cache. The cache writes to the database in the same operation. |
