@@ -115,7 +115,7 @@ Two conditions:
 
 ## Plan to prevent the split write
 
-The best fix is a design where each contended write stays on one shard.
+The best fix is a design where each contended write stays on one [shard](../concepts/sharding.md).
 
 - Example: shard by `event_id`. Then all seats for one event are on the same shard.
 - A local transaction on that shard is then sufficient. You do not need 2PC or a saga.

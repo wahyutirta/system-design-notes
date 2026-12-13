@@ -40,6 +40,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - With a queue, say: at-least-once delivery, an idempotent consumer, a partition key for order, and a [DLQ](concepts/message-queues.md#dead-letter-queue-dlq) for poison messages.
 - A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.
 - Keep contended data on one shard.
+- Shard only when a number shows it: storage, or writes more than one primary can take. Select a [shard key](concepts/sharding.md#choose-a-shard-key) with many values, an equal spread, and the main query in it. Use consistent hashing by default.
 - A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
 - Use an L7 load balancer for HTTP APIs (routing by path, balance for each request). Use L4 for non-HTTP traffic, TLS passthrough or extreme throughput.
 - For collaborative editing: [last write wins](concepts/real-time-collaboration.md) for separate fields, OT for online text with a central server, CRDT for offline or peer-to-peer.
@@ -67,6 +68,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Threads and workers](concepts/threads-and-workers.md): Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
 - [Load balancing](concepts/load-balancing.md): Put one front door in front of many identical servers, and send each request to a server that can handle it.
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
+- [Sharding](concepts/sharding.md): Split the data by a key, so each server holds and serves only its part.
 - [Real-time collaboration](concepts/real-time-collaboration.md): Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
 
 ## Technologies

@@ -47,42 +47,20 @@ Say the numbers aloud in the interview. The result tells you which steps you nee
 
 ### Step 1. Shard the data
 
-Each shard holds one part of the data. Each shard is on a different server.
+Split the data across many database servers. Each [shard](../concepts/sharding.md) holds one part of the rows, and gets only the writes for its part.
 
-**Select a shard method:**
+- **Select the shard key** from your most frequent query. Example: if most queries find data by `user_id`, shard by `user_id`. A good key has many distinct values and spreads the data equally.
+- **Select the distribution method.** Hash with consistent hashing is the usual default. Range sharding helps range queries, but an increasing key makes the last shard hot.
+- **Plan for the problems:** a hot key can overload one shard, and a query without the shard key must ask all shards (scatter-gather).
 
-#### Hash sharding
-
-![Hash sharding: the router hashes user_id and sends each user to one of 3 shards](../images/patterns/hash-sharding.svg)
-
-`shard = hash(user_id) mod N`. The same key always goes to the same shard, and neighbor keys go to different shards.
-
-| Pros | Cons |
+| Method | In one line |
 |---|---|
-| The data spreads equally across the shards. | A range query (for example, "all orders in May") must go to all shards. |
+| Range | Each shard holds a range of keys. Range queries go to one shard. |
+| Hash | `hash(key) mod N`. Equal spread, but most keys move when N changes. |
+| Consistent hashing | Only approximately 1/N of the keys move when you add a shard. |
+| Directory | A lookup table says where each key is. Full control, but one more lookup. |
 
-**Use it when:** Most queries find data by one key, for example `user_id`.
-
-#### Range sharding
-
-![Range sharding: each shard holds a range of IDs, and all new IDs go to the last shard](../images/patterns/range-sharding.svg)
-
-Each shard holds a range of keys, for example user IDs 1 to 1,000,000.
-
-| Pros | Cons |
-|---|---|
-| Range queries go to one shard. | New data frequently goes to the same shard (hot shard). |
-
-**Use it when:** Range queries are frequent, and new data does not all have the newest keys.
-
-**Rules for the shard key:**
-
-- Select the shard key from your most frequent query. Example: if most queries find data by `user_id`, shard by `user_id`.
-- If a query needs data from many shards, the system must query all of them and merge the results (scatter-gather). Scatter-gather is slow.
-- Use [consistent hashing](../concepts/load-balancing.md#consistent-hashing). When you add a shard, you then move only a small part of the data, not all of it.
-
-**Problem: hot key.** One very popular user can overload one shard.
-Fix: add a suffix to the hot key (for example, `user42_0` to `user42_9`). This spreads its data across 10 shards. A read must then get all 10 parts and merge them.
+For the picture of each method, the shard key rules, hot spots, cross-shard queries and cross-shard transactions, see [Sharding](../concepts/sharding.md).
 
 ### Step 2. Add a queue to absorb peaks
 
@@ -107,7 +85,7 @@ Fix: add a suffix to the hot key (for example, `user42_0` to `user42_9`). This s
 ## Also know
 
 - **Write-optimized databases:** Databases with an LSM tree (log-structured merge tree), for example Cassandra, can accept more writes than a usual relational database. An LSM tree first writes to memory and to an append-only log. Later, it writes sorted files to disk in large blocks. Sequential writes are much faster than the random writes of a B-tree. The cost: a read can need to look in many files.
-- **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/load-balancing.md#consistent-hashing) decreases the quantity of data that moves.
+- **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/load-balancing.md#consistent-hashing) decreases the quantity of data that moves. See [Sharding: Add shards](../concepts/sharding.md#add-shards-rebalancing).
 
 ## Interview tip
 
@@ -147,6 +125,7 @@ Batch or drop writes where a small loss is acceptable: view counts, likes, locat
 
 ## Related
 
+- [Sharding](../concepts/sharding.md): shard keys, distribution methods, hot spots and cross-shard operations.
 - [Load balancing](../concepts/load-balancing.md): why it scales the app tier but not database writes.
 - [01. Scale reads](01-scale-reads.md)
 - [03. Deal with contention](03-contention.md): shard so that contended data stays on one shard.

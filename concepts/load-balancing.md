@@ -211,7 +211,7 @@ A load balancer can send a request to any server only when all the servers are t
 | App servers (stateless) | Yes | A load balancer. This scales reads and writes in the app tier. |
 | Read replicas | Yes, for reads | A load balancer or a database proxy spreads reads across replicas. Watch [replication lag](replication.md). |
 | Primary database | No. One primary holds the writes. | A load balancer does not help. All writes go to the primary. |
-| Shards | No. Each key belongs to one shard. | Route each request by its shard key (hash routing or consistent hashing). This is not "any server". |
+| [Shards](sharding.md) | No. Each key belongs to one shard. | Route each request by its shard key (hash routing or consistent hashing). This is not "any server". |
 
 **Key point for interviews:** A load balancer scales the app tier. It does not scale the database. To scale database reads, add replicas or a cache. To scale database writes, shard the data. See [01. Scale reads](../patterns/01-scale-reads.md) and [02. Scale writes](../patterns/02-scale-writes.md).
 

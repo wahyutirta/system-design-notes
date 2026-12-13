@@ -184,7 +184,7 @@ You can combine the two. Each service is one subscriber group, and inside each g
 | Add a suffix to the hot key (`customer42_0` to `customer42_9`) | The traffic spreads across 10 partitions, but the order for that key is lost. |
 | Put the hot keys in a separate topic with more consumers | More parts to operate |
 
-This is the same problem as a hot key in a shard. See [02. Scale writes](../patterns/02-scale-writes.md#step-1-shard-the-data).
+This is the same problem as a hot key in a shard. See [Sharding: Hot spots](sharding.md#hot-spots).
 
 **Ordering and distribution are a trade-off.** A key that keeps more messages in order also puts more traffic on one partition.
 

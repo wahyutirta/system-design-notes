@@ -26,12 +26,14 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Cache warming](concepts/cache.md#cache-stampede) | Load or refresh hot keys before users request them, so that they do not expire at a busy time. |
 | [Cache-aside](concepts/cache.md) | The app reads the cache first. If the data is not there, the app reads the database and fills the cache. |
 | [CAP theorem](concepts/cap-and-pacelc.md) | During a network partition, a distributed system must select consistency or availability. |
+| [Cardinality](concepts/sharding.md#choose-a-shard-key) | The number of distinct values in a column. A good shard key has a high cardinality. |
 | [Cascading failure](concepts/circuit-breakers.md#why) | A failure in one service makes its callers fail too, and the failure spreads up the call chain. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
 | [Change data capture (CDC)](concepts/cache.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
+| [Compound shard key](concepts/sharding.md#choose-a-shard-key) | A shard key made from two or more columns, for example `user_id` and `month`. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
 | Consistency (CAP) | Each read gets the most recent write, or an error. Also called linearizability. |
 | [Consistent hashing](concepts/load-balancing.md#consistent-hashing) | A hash method that moves only a small part of the data when you add or remove a shard. |
@@ -44,6 +46,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Coroutine](concepts/threads-and-workers.md#process-thread-and-coroutine) | A very light task that the language runtime schedules, not the operating system. Examples: goroutine, async task. |
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
+| [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
 | [Deadline](concepts/retries.md#timeouts) | The total time that a caller waits for a request and all its retries. |
@@ -52,6 +55,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
 | [Deterministic](technologies/temporal.md#determinism) | The code gives the same result and the same commands each time for the same input. |
 | [Differential synchronization](concepts/real-time-collaboration.md#solution-3-differential-synchronization) | A loop of diff and patch between a client and a server, with a shadow copy on each side. |
+| [Directory-based sharding](concepts/sharding.md#directory-based-sharding) | A lookup table stores the shard for each key. Each request asks the table first. |
 | [Distributed cache](concepts/cache.md#where-caches-are) | A cache on separate servers that all app servers share, for example Redis or Memcached. |
 | Distributed lock | A lock that many servers share, for example a Redis key with a TTL. |
 | [Dual-write problem](concepts/cache.md#the-dual-write-problem) | An app writes the same data to two systems without one transaction. If one write fails, the copies are different. |
@@ -70,12 +74,14 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
+| [Hash-based sharding](concepts/sharding.md#hash-based-sharding) | A hash of the shard key selects the shard, for example `hash(key) mod N`. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
 | [Hit ratio](concepts/cache.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
 | [Hot key](concepts/cache.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
+| [Hot shard](concepts/sharding.md#hot-spots) | One shard that gets much more traffic than the others, usually because of a hot key or an increasing key. |
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
 | [In-sync replicas (Kafka)](technologies/kafka.md#producer-durability) | The replicas of a partition that have all the latest messages. |
@@ -126,9 +132,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Quorum queue (RabbitMQ)](technologies/rabbitmq.md#queue-types) | A replicated, durable queue type that uses the Raft consensus algorithm. |
 | R-tree | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
+| [Range-based sharding](concepts/sharding.md#range-based-sharding) | Each shard holds a continuous range of shard keys. |
 | [Read replica](concepts/replication.md) | A copy of the database that serves reads. |
 | [Read-through](concepts/cache.md#patterns) | The app reads only from the cache. If the key is not there, the cache loads it from the database. |
 | [Read-your-writes](concepts/replication.md#problems-from-replication-lag) | A user always sees their own changes immediately. |
+| [Rebalancing](concepts/sharding.md#add-shards-rebalancing) | Moving data between shards, for example after you add a shard. |
 | [Redrive](concepts/message-queues.md#dead-letter-queue-dlq) | Move messages from a dead-letter queue back to the main queue after a fix. |
 | [Refresh-ahead](concepts/cache.md#patterns) | The cache refreshes hot keys before their TTL expires. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
@@ -142,9 +150,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Retry storm](concepts/retries.md#retry-storm) | Many clients retry at the same time, and the extra load stops a slow service from recovering. |
 | [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
-| [Scatter-gather](patterns/02-scale-writes.md#step-1-shard-the-data) | The system sends a query to all shards and merges the results. |
-| [Shard](patterns/02-scale-writes.md#step-1-shard-the-data) | A part of the data that one server holds. |
-| [Shard key](patterns/02-scale-writes.md#step-1-shard-the-data) | The column that decides which shard holds a row. |
+| [Scatter-gather](concepts/sharding.md#cross-shard-operations) | The system sends a query to all shards and merges the results. |
+| [Shard](concepts/sharding.md) | A part of the data that one server holds. |
+| [Shard key](concepts/sharding.md#choose-a-shard-key) | The column that decides which shard holds a row. |
+| [Sharding](concepts/sharding.md) | Splitting one database into many smaller databases (shards), each on its own server. |
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |

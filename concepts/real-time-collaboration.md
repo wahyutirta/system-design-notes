@@ -89,7 +89,7 @@ Google Docs uses OT with a central server and a revision log.
 |---|---|
 | The most efficient in memory and bandwidth. Operations are small, and characters need no metadata. | Needs a central server for each document. Peer-to-peer OT is very difficult to make correct. |
 | Mature. Many products use it. | The transformation functions are difficult to write and to test, because each pair of operation types needs a rule. This makes OT difficult to maintain. |
-| | One document is limited by one server. You scale across documents (shard by document ID), but not inside one document. |
+| | One document is limited by one server. You scale across documents ([shard](sharding.md) by document ID), but not inside one document. |
 | | Long offline editing is difficult, because many operations must be transformed when the client reconnects. |
 
 ## Solution 2: CRDT (conflict-free replicated data type)

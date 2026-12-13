@@ -250,7 +250,7 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 
 **Problem:** One key is extremely popular. All its requests go to one cache node, and that node uses too much CPU and network.
 
-**Important:** Sharding the cache does not fix one hot key, because one key is always on one shard.
+**Important:** [Sharding](sharding.md) the cache does not fix one hot key, because one key is always on one shard.
 
 **Fixes:**
 

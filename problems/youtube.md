@@ -83,7 +83,7 @@ This design does not use [03. Contention](../patterns/03-contention.md) or [08. 
 
 ## Data model
 
-| Table | Columns | [Shard key](../patterns/02-scale-writes.md#step-1-shard-the-data) |
+| Table | Columns | [Shard key](../concepts/sharding.md#choose-a-shard-key) |
 |---|---|---|
 | `videos` | `video_id`, `owner_id`, `title`, `status`, `manifest_url`, `created_at` | `video_id` |
 | `video_stats` | `video_id`, `view_count`, `like_count` | `video_id` |

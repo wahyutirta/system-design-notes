@@ -44,6 +44,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
+| [Sharding](concepts/sharding.md) | 02, 03, YouTube |
 | [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
 
 ### Technologies
@@ -116,3 +117,6 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication |
 | [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | Replication, 03 |
 | [Amazon S3: Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) | 04 |
+| Video: [Sharding in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=L521gizea4s) | Sharding |
+| [MongoDB documentation: Sharding](https://www.mongodb.com/docs/manual/sharding/) | Sharding |
+| [Apache Cassandra documentation: Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) | Sharding |

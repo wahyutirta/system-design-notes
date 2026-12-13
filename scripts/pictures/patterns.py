@@ -60,45 +60,6 @@ def scale_reads():
 
 # ---------- 02 scale writes ----------
 
-def hash_sharding():
-    c = Canvas()
-    c.add("app", 110, 280, "app", "App servers")
-    c.add("r", 340, 280, "lb", "Router", "hash(user_id) mod 3", w=175)
-    c.add("s0", 600, 150, "db", "Shard 0", "users 3, 6, 9 ...")
-    c.add("s1", 600, 280, "db", "Shard 1", "users 1, 4, 7 ...")
-    c.add("s2", 600, 410, "db", "Shard 2", "users 2, 5, 8 ...")
-    c.arrow("app", "r", "write", num=1)
-    for s, u in (("s0", "user 6"), ("s1", "user 7"), ("s2", "user 8")):
-        c.arrow("r", s, "write", label=u, label_at=0.55)
-    c.extra.append(legend(735, 120, [
-        (1, "write", "The router hashes the shard key."),
-        (2, "write", "The result selects one shard. The same user always goes to the same shard."),
-        (3, "write", "Neighbor IDs go to different shards, so the writes spread equally."),
-    ], width=30, divider_bottom=470))
-    return page("Hash sharding", "shard = hash(key) mod N. The data spreads equally across the shards.", c.svg())
-
-
-def range_sharding():
-    c = Canvas()
-    c.add("app", 110, 280, "app", "App servers")
-    c.add("r", 340, 280, "lb", "Router", "find the range", w=160)
-    c.add("s0", 600, 150, "db", "Shard 0", "IDs 1 to 1,000,000", w=180)
-    c.add("s1", 600, 280, "db", "Shard 1", "IDs 1,000,001 to 2M", w=180)
-    c.add("s2", 600, 410, "db", "Shard 2", "IDs above 2M", w=180, stroke=C["bad"], fill="#FEF2F2")
-    c.arrow("app", "r", "write", num=1)
-    c.arrow("r", "s0", "reply", dash=True, label="old users", label_at=0.55)
-    c.arrow("r", "s1", "reply", dash=True, label="old users", label_at=0.55)
-    c.arrow("r", "s2", "write", num=2, label="all new sign-ups", label_at=0.55)
-    c.extra.append(pill(600, 470, "hot shard", C["bad"], 12, filled=True))
-    c.extra.append(legend(735, 120, [
-        (1, "write", "The router finds the range that holds the key."),
-        (2, "write", "New IDs are always the largest, so all new data goes to the last shard."),
-        (3, "read", "A range query, for example IDs 10 to 500, goes to one shard only."),
-    ], width=30, divider_bottom=470))
-    return page("Range sharding", "Each shard holds one range of keys. Range queries are cheap, but new data can make one shard hot.",
-                c.svg())
-
-
 # ---------- 03 contention ----------
 
 def last_seat():
@@ -528,8 +489,6 @@ def realtime_choose():
 
 PICTURES = {
     "scale-reads.svg": scale_reads,
-    "hash-sharding.svg": hash_sharding,
-    "range-sharding.svg": range_sharding,
     "conditional-write.svg": last_seat,
     "row-lock.svg": row_lock,
     "optimistic-concurrency.svg": optimistic,

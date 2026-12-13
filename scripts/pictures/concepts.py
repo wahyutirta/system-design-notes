@@ -867,6 +867,151 @@ def cpu_vs_io():
                 "\n".join(out), h=515)
 
 
+# ---------- sharding ----------
+
+def hash_sharding():
+    c = Canvas()
+    c.add("app", 110, 280, "app", "App servers")
+    c.add("r", 340, 280, "lb", "Router", "hash(user_id) mod 3", w=175)
+    c.add("s0", 600, 150, "db", "Shard 0", "users 3, 6, 9 ...")
+    c.add("s1", 600, 280, "db", "Shard 1", "users 1, 4, 7 ...")
+    c.add("s2", 600, 410, "db", "Shard 2", "users 2, 5, 8 ...")
+    c.arrow("app", "r", "write", num=1)
+    for s, u in (("s0", "user 6"), ("s1", "user 7"), ("s2", "user 8")):
+        c.arrow("r", s, "write", label=u, label_at=0.55)
+    c.extra.append(legend(735, 120, [
+        (1, "write", "The router hashes the shard key."),
+        (2, "write", "The result selects one shard. The same user always goes to the same shard."),
+        (3, "write", "Neighbor IDs go to different shards, so the writes spread equally."),
+    ], width=30, divider_bottom=470))
+    return page("Hash sharding", "shard = hash(key) mod N. The data spreads equally across the shards.", c.svg())
+
+
+def range_sharding():
+    c = Canvas()
+    c.add("app", 110, 280, "app", "App servers")
+    c.add("r", 340, 280, "lb", "Router", "find the range", w=160)
+    c.add("s0", 600, 150, "db", "Shard 0", "IDs 1 to 1,000,000", w=180)
+    c.add("s1", 600, 280, "db", "Shard 1", "IDs 1,000,001 to 2M", w=180)
+    c.add("s2", 600, 410, "db", "Shard 2", "IDs above 2M", w=180, stroke=C["bad"], fill="#FEF2F2")
+    c.arrow("app", "r", "write", num=1)
+    c.arrow("r", "s0", "reply", dash=True, label="old users", label_at=0.55)
+    c.arrow("r", "s1", "reply", dash=True, label="old users", label_at=0.55)
+    c.arrow("r", "s2", "write", num=2, label="all new sign-ups", label_at=0.55)
+    c.extra.append(pill(600, 470, "hot shard", C["bad"], 12, filled=True))
+    c.extra.append(legend(735, 120, [
+        (1, "write", "The router finds the range that holds the key."),
+        (2, "write", "New IDs are always the largest, so all new data goes to the last shard."),
+        (3, "read", "A range query, for example IDs 10 to 500, goes to one shard only."),
+    ], width=30, divider_bottom=470))
+    return page("Range sharding", "Each shard holds one range of keys. Range queries are cheap, but new data can make one shard hot.",
+                c.svg())
+
+
+def when_to_shard():
+    svg, h = decision([
+        ("Can indexes, a bigger server or archiving old data fix it?", "Yes", "Do that first", "good"),
+        ("Is the data too large for one server?", "Yes", "Shard", "write"),
+        ("Are the writes more than one primary can take?", "Yes", "Shard", "write"),
+        ("Are the reads more than one server can serve?", "Yes", "Read replicas and a cache first", "read"),
+    ], ("Do not shard yet", "good"))
+    return page("When to shard", "Sharding is the last step, not the first. Justify it with a number.", svg, h=h + 20)
+
+
+def directory_sharding():
+    c = Canvas()
+    c.add("app", 110, 250, "app", "App server", "caches the table", w=160)
+    c.add("dir", 420, 140, "plain", "Directory", "key → shard", w=170, stroke=C["async"], fill="#F5F3FF")
+    for i, (y, sub) in enumerate(((120, None), (240, None), (360, None))):
+        c.add(f"s{i}", 860, y, "db", f"Shard {i}", w=140, h=80)
+    c.add("s3", 860, 490, "db", "Shard 3", "one celebrity", w=150, h=80, stroke=C["write"], fill="#FFF7ED")
+    c.arrow("app", "dir", "read", num=1, label="Where is user 42?", label_at=0.62)
+    c.arrow("dir", "app", "reply", dash=True, curve=55, label="shard 2", label_at=0.5)
+    c.arrow("app", "s2", "write", num=2, label="read or write", label_at=0.55)
+    rows = [("user 1", "shard 0"), ("user 9", "shard 1"), ("user 42", "shard 2"), ("user 7 (celebrity)", "shard 3")]
+    x0, y0 = 40, 380
+    c.extra.append(text(x0, y0 - 14, "THE DIRECTORY (A LOOKUP TABLE)", 12, C["muted"], 700))
+    for i, (k, v) in enumerate(rows):
+        y = y0 + i * 34
+        hot = "celebrity" in k
+        c.extra.append(f'<rect x="{x0}" y="{y}" width="300" height="30" rx="6" fill="{"#FFF7ED" if hot else "#F8FAFC"}" '
+                       f'stroke="{C["write"] if hot else "#CBD5E1"}" stroke-width="1.5"/>')
+        c.extra.append(text(x0 + 14, y + 20, k, 13, C["ink"], 600))
+        c.extra.append(text(x0 + 286, y + 20, v, 13, C["ink"], 700, "end"))
+    c.extra.append(text(400, 520, "Each request asks the directory first.", 14))
+    c.extra.append(text(400, 540, "You can move any key: change its row.", 14))
+    return page("Directory-based sharding", "A lookup table says which shard holds each key. Any mapping is possible.",
+                c.svg(), h=570)
+
+
+def hot_key_hybrid():
+    c = Canvas()
+    c.add("app", 100, 270, "app", "App server", w=140)
+    c.add("r", 300, 270, "lb", "Router", w=140)
+    c.add("dir", 560, 140, "plain", "Hot-key directory", "a few entries", w=190, stroke=C["async"], fill="#F5F3FF")
+    c.add("ring", 560, 400, "plain", "Consistent hashing", "all other keys", w=190, stroke=C["read"], fill="#EFF6FF")
+    c.add("cel", 860, 140, "db", "Celebrity shard", "bigger server", w=170, stroke=C["write"], fill="#FFF7ED")
+    c.add("s0", 860, 330, "db", "Shard 0", w=150, h=76)
+    c.add("s1", 860, 460, "db", "Shard 1", w=150, h=76)
+    c.arrow("app", "r", "read")
+    c.arrow("r", "dir", "read", num=1, label="Hot key?", label_at=0.5)
+    c.arrow("dir", "cel", "write", label="yes: user 7", label_at=0.5)
+    c.arrow("r", "ring", "read", num=2, label="no", label_at=0.5)
+    c.arrow("ring", "s0", "read", label="user 42", label_at=0.55)
+    c.arrow("ring", "s1", "read")
+    return page("Hot keys: a directory for a few keys, hashing for the rest",
+                "Look up the few hot keys first. Send all other keys by consistent hashing.", c.svg(), h=530)
+
+
+def scatter_gather():
+    c = Canvas()
+    c.extra.append(text(40, 118, "QUERY WITH THE SHARD KEY: POSTS OF USER 42", 13, C["good"], 800))
+    c.add("a1", 100, 195, "app", "App", w=110, h=76)
+    c.add("r1", 290, 195, "lb", "Router", w=130, h=76)
+    for i, x in enumerate((560, 730, 900)):
+        hit = i == 0
+        c.add(f"t{i}", x, 195, "db", f"Shard {i}", w=140, h=76,
+              stroke=None if hit else "#CBD5E1", fill=None if hit else "#F8FAFC")
+    c.arrow("a1", "r1", "read")
+    c.arrow("r1", "t0", "read", label="hash(42) → shard 0", label_at=0.5)
+    c.extra.append(f'<line x1="40" y1="275" x2="960" y2="275" stroke="{C["line"]}" stroke-width="2"/>')
+    c.extra.append(text(40, 310, "QUERY WITHOUT THE SHARD KEY: POSTS WITH TAG #CATS (SCATTER-GATHER)", 13, C["bad"], 800))
+    c.add("a2", 100, 400, "app", "App", w=110, h=76)
+    c.add("r2", 290, 400, "lb", "Router", "merge, sort, top 10", w=170, h=86)
+    for i, x in enumerate((560, 730, 900)):
+        c.add(f"b{i}", x, 400, "db", f"Shard {i}", w=140, h=76)
+    c.arrow("a2", "r2", "read")
+    c.arrow("r2", "b0", "read")
+    c.arrow("r2", "b1", "read", curve=55)
+    c.arrow("r2", "b2", "read", curve=72)
+    c.extra.append(text(40, 515, "Scatter-gather asks every shard and waits for the slowest one. More shards make it slower.", 14))
+    return page("Cross-shard query: one shard or all shards",
+                "A query with the shard key goes to one shard. A query without it must ask every shard.", c.svg(), h=540)
+
+
+def bank_transfer():
+    actors = [("co", "Coordinator", "service"), ("a", "Shard A: Bob", "db"), ("b", "Shard B: Alice", "db")]
+
+    def tpc(t):
+        t.msg("co", "a", "Prepare: Bob -5", "write", 1, gap=36)
+        t.msg("co", "b", "Prepare: Alice +5", "write")
+        t.msg("a", "co", "Ready", "good", 2, dash=True, gap=36)
+        t.msg("b", "co", "Ready", "good", dash=True)
+        t.crash("co", "crash")
+        t.note(["a"], "both rows locked: wait", C["bad"], "#FEF2F2", bold=True)
+
+    def saga(t):
+        t.msg("co", "a", "Bob -5", "write", 1, gap=36)
+        t.msg("a", "co", "OK", "good", dash=True)
+        t.msg("co", "b", "Alice +5", "write", 2, gap=36)
+        t.msg("b", "co", "Failed", "bad", dash=True)
+        t.msg("co", "a", "Compensate: Bob +5", "async", 3)
+        t.note(["a"], "Bob is back to the start", C["good"], "#F0FDF4")
+    return _two_timelines("Transfer $5 from Bob to Alice across two shards",
+                          "2PC locks both rows and blocks if the coordinator fails. A saga undoes the done step.",
+                          ("2PC (TWO-PHASE COMMIT)", actors, tpc), ("SAGA WITH COMPENSATION", actors, saga), h_min=420)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -910,4 +1055,11 @@ PICTURES = {
     "idempotency-key.svg": idempotency_key,
     "failover-lease.svg": failover_lease,
     "cpu-vs-io.svg": cpu_vs_io,
+    "hash-sharding.svg": hash_sharding,
+    "range-sharding.svg": range_sharding,
+    "when-to-shard.svg": when_to_shard,
+    "directory-sharding.svg": directory_sharding,
+    "hot-key-hybrid.svg": hot_key_hybrid,
+    "scatter-gather.svg": scatter_gather,
+    "bank-transfer.svg": bank_transfer,
 }
