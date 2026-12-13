@@ -79,7 +79,39 @@ A process can run for days. During that time, a business rule or the code can ch
 
 ## Interview tip
 
-First, tell the failure cases. Then tell how your design handles each one: [idempotency](../concepts/idempotency.md), retries, permanent errors, crash detection and compensation.
+1. **List the steps,** and the compensation for each step.
+2. **Tell the failure cases:** a step fails for a short time, a step fails permanently, a worker crashes in the middle.
+3. **Handle each case:** [idempotency](../concepts/idempotency.md) and retries with backoff for short failures. Compensation for permanent failures. A timeout or a heartbeat for crashes.
+4. **Select the tool:** a workflow engine for many steps or long waits. A queue for 1 or 2 simple steps.
+5. **Say the cost:** one more system to operate.
+
+**Example answer:** "The order has 4 steps: create the order, charge the card, reserve the stock, and ship. I use Temporal. Each activity is idempotent with the `order_id` as the key. A temporary error gets a retry with backoff. If the stock reservation fails permanently, the workflow refunds the card and cancels the order."
+
+## Check yourself
+
+<details>
+<summary>1. The card was charged, but the stock reservation failed permanently. What does a saga do?</summary>
+
+It runs the compensation steps in reverse sequence: refund the card, then cancel the order.
+</details>
+
+<details>
+<summary>2. What does a workflow engine replace in a do-it-yourself design?</summary>
+
+The retry logic, the stalled-job poller, the work-claim lock and the compensation handler. The engine records the state of each step, so the process continues after a crash.
+</details>
+
+<details>
+<summary>3. A declined card: do you retry it?</summary>
+
+No. It is a permanent error. Fail the step immediately, and start the compensation.
+</details>
+
+<details>
+<summary>4. The refund period changes from 30 to 14 days while orders are in progress. Which rule do these orders get?</summary>
+
+Usually the rule from their start, because the customer agreed to it. Read the rule one time at the start, and keep it in the process state.
+</details>
 
 ## Related
 

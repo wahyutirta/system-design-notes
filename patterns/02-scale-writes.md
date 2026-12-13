@@ -18,6 +18,18 @@ One database server has a maximum write rate. Read replicas do not help, because
 - One database server can usually do thousands of simple writes each second.
 - First, try a larger server (vertical scaling). Shard only when your estimate is more than one server can do.
 
+**Worked estimate: a ride app**
+
+| Number | Assumption or calculation |
+|---|---|
+| Active drivers at the peak | 500,000 (assumption) |
+| Location update from each driver | One each 5 seconds (assumption) |
+| Writes each second | 500,000 / 5 = 100,000 writes/s |
+| One database server | Some thousands of simple writes/s |
+| Result | Approximately 20 to 50 times more than one server. You need shards, or an in-memory store, and load shedding. |
+
+Say the numbers aloud in the interview. The result tells you which steps you need.
+
 ## A load balancer does not scale database writes
 
 - A [load balancer](../concepts/load-balancing.md) spreads write requests across many stateless app servers. This scales the app tier.
@@ -30,6 +42,8 @@ One database server has a maximum write rate. Read replicas do not help, because
 | Database | Shards. Each write goes to the shard that owns its key. |
 
 ## Solution
+
+![The write path: the app routes writes by shard key, sends writes that can wait to a queue, workers write in batches, and low-value writes are dropped](../images/patterns/scale-writes.svg)
 
 ### Step 1. Shard the data
 
@@ -92,12 +106,44 @@ Fix: add a suffix to the hot key (for example, `user42_0` to `user42_9`). This s
 
 ## Also know
 
-- **Write-optimized databases:** Databases with an LSM tree, for example Cassandra, can accept more writes than a usual relational database.
+- **Write-optimized databases:** Databases with an LSM tree (log-structured merge tree), for example Cassandra, can accept more writes than a usual relational database. An LSM tree first writes to memory and to an append-only log. Later, it writes sorted files to disk in large blocks. Sequential writes are much faster than the random writes of a B-tree. The cost: a read can need to look in many files.
 - **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/load-balancing.md#consistent-hashing) decreases the quantity of data that moves.
 
 ## Interview tip
 
-Calculate the writes per second, and compare the result with what one server can do. Then add steps only as necessary.
+1. **Calculate the writes per second** at the peak, and compare the result with what one server can do.
+2. **Try a larger server first.** Shard only when the numbers show that you must.
+3. **Select the shard key** from the most frequent query. Tell what occurs to the queries that do not use the key (scatter-gather).
+4. **Name the hot key,** and how you spread it.
+5. **Add a queue, batches or load shedding** only for writes that can wait or can be lost. Never for payments.
+
+**Example answer:** "500,000 drivers each send a location every 5 seconds, so 100,000 writes each second. That is too much for one server. I shard by `driver_id` with consistent hashing. A lost location update is acceptable, because the next one comes in 5 seconds. Thus, when the system is overloaded, I drop updates."
+
+## Check yourself
+
+<details>
+<summary>1. Why do read replicas not help with too many writes?</summary>
+
+Each replica must also apply each write. All writes still go to one primary.
+</details>
+
+<details>
+<summary>2. You shard orders by <code>user_id</code>. What occurs to the query "all orders from May"?</summary>
+
+It must go to all shards, and the results are merged (scatter-gather). This is slow. If this query is frequent, keep a separate copy of the data for it, for example in an analytics store.
+</details>
+
+<details>
+<summary>3. One celebrity gets 1,000 times more likes than other users. How do you spread the writes?</summary>
+
+Add a suffix to the hot key, for example `post42_0` to `post42_9`. The writes spread across 10 shards. A read gets all 10 parts and adds them.
+</details>
+
+<details>
+<summary>4. Which writes can you batch or drop, and which must you never drop?</summary>
+
+Batch or drop writes where a small loss is acceptable: view counts, likes, location updates. Never drop payments, orders or other writes that users cannot lose.
+</details>
 
 ## Related
 

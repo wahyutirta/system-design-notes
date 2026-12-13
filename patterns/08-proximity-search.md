@@ -70,7 +70,39 @@ Puts near objects into bounding rectangles.
 
 ## Interview tip
 
-Ask how many objects there are and how frequently they move. Static places (restaurants) and moving objects (drivers) need different designs.
+1. **Ask how many objects there are, and how frequently they move.** Static places (restaurants) and moving objects (drivers) need different designs.
+2. **Start simple:** a bounding-box query is sufficient for a small dataset.
+3. **Select the index:** a geohash for simple storage, a quadtree for data with very different density, an R-tree (PostGIS) for shapes.
+4. **Handle the cell borders:** search the cell of the user and its 8 neighbors, then filter by the real distance.
+5. **For moving objects, treat the location updates as a write problem:** an in-memory store, and drop old updates.
+
+**Example answer:** "Restaurants change rarely, so I use PostGIS with a GiST index and `ST_DWithin`. Drivers send a location every 5 seconds, so I keep the driver locations in Redis with `GEOADD`, and search with `GEOSEARCH`. If an update is lost, the next one comes in 5 seconds."
+
+## Check yourself
+
+<details>
+<summary>1. Why can a normal B-tree index on latitude and longitude not find near places efficiently?</summary>
+
+A B-tree filters a range on one column well. It can find all rows in a latitude range, but then it must check the longitude of each of them. A geospatial index searches on both together.
+</details>
+
+<details>
+<summary>2. With a geohash, why search the 8 neighbor cells too?</summary>
+
+Two near points can be in different cells, for example at each side of a cell border. Without the neighbors, the search misses them.
+</details>
+
+<details>
+<summary>3. When is a quadtree better than a geohash?</summary>
+
+When the density of the data is very different: many points in a city and few in the countryside. A quadtree makes small cells where there are many points.
+</details>
+
+<details>
+<summary>4. 1 million drivers send a location every 5 seconds. What is the main problem?</summary>
+
+The writes: 200,000 updates each second. Use an in-memory store, for example Redis GEO, and accept that an update can be lost.
+</details>
 
 ## Related
 

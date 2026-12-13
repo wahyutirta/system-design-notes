@@ -1,7 +1,7 @@
 """Pictures for patterns/. Each function returns one SVG document."""
 import random
 
-from common import C, KIND, Box, Timeline, callout, connect, key, legend, node, num_badge, page, pill, text
+from common import C, KIND, Box, Timeline, callout, connect, decision, key, legend, node, num_badge, page, pill, text
 
 
 class Canvas:
@@ -414,6 +414,118 @@ def rtree():
                 "\n".join(out))
 
 
+def scale_writes():
+    c = Canvas()
+    c.add("user", 90, 250, "user", "Users", w=110)
+    c.add("lb", 250, 250, "lb", "Load balancer", w=150)
+    c.add("app", 440, 250, "app", "App servers", "route by shard key", w=165)
+    for i, y in enumerate((130, 250, 370)):
+        c.add(f"s{i}", 870, y, "db", f"Shard {i}", w=140)
+    c.add("q", 620, 480, "queue", "Queue", "absorbs peaks", w=150)
+    c.add("w", 870, 510, "worker", "Workers", "one write per batch", w=170)
+    c.add("drop", 380, 480, "plain", "Dropped", "low-value writes", w=150, stroke=C["bad"], fill="#FEF2F2", dashed=True)
+    c.arrow("user", "lb", "write")
+    c.arrow("lb", "app", "write")
+    c.arrow("app", "s0", "write", num=1, label_at=0.55)
+    c.arrow("app", "s1", "write", label="by key", label_at=0.55)
+    c.arrow("app", "s2", "write", label_at=0.55)
+    c.arrow("app", "q", "async", num=2, label_at=0.5)
+    c.arrow("q", "w", "async", num=3)
+    c.arrow("w", "s2", "write")
+    c.arrow("app", "drop", "bad", num=4, dash=True, label_at=0.5)
+    c.extra.append(legend(40, 410, [
+        (1, "write", "Each write goes to the shard that owns its key."),
+        (2, "async", "Writes that can wait go to a queue."),
+        (3, "async", "Workers combine many writes into one."),
+        (4, "bad", "When overloaded, drop the least important writes."),
+    ], width=24))
+    return page("Scale writes: the write path after all the steps",
+                "Divide the writes (shards), delay them (queue), combine them (batches) or drop some (load shedding).",
+                c.svg(), h=640)
+
+
+def fencing_token():
+    t = Timeline([("c1", "Client 1", "app"), ("l", "Lock service", "service"), ("c2", "Client 2", "app"),
+                  ("s", "Storage", "db")], 165, 690, card_w=130)
+    t.msg("c1", "l", "Get the lock", "write", 1, gap=36)
+    t.msg("l", "c1", "OK, token 33", "good", dash=True)
+    t.note(["c1"], "long pause: the lock expires", C["bad"], "#FEF2F2")
+    t.msg("c2", "l", "Get the lock", "write", 2, gap=36)
+    t.msg("l", "c2", "OK, token 34", "good", dash=True)
+    t.msg("c2", "s", "Write, token 34", "write", 3, gap=36)
+    t.msg("s", "c2", "OK", "good", dash=True)
+    t.note(["s"], "highest token: 34", C["muted"])
+    t.msg("c1", "s", "Write, token 33 (late)", "bad", 4, gap=36)
+    t.msg("s", "c1", "Rejected: 33 < 34", "bad", dash=True)
+    body = t.render(t.y - 20) + callout(775, 120, 200, "Where the token comes from",
+        "A counter that only increases, for example a ZooKeeper zxid or an etcd revision. "
+        "A Redis SET NX lock does not give one.", C["async"], 25)
+    return page("Distributed lock with a fencing token",
+                "The storage rejects a write with an older token, so a client that lost the lock cannot write.",
+                body, h=t.y + 20)
+
+
+def two_phase_commit():
+    t = Timeline([("co", "Coordinator", "service"), ("a", "Participant A", "db"), ("b", "Participant B", "db")],
+                 120, 560, card_w=145)
+    t.msg("co", "a", "Prepare", "write", 1, gap=36)
+    t.msg("co", "b", "Prepare", "write")
+    y = t.y - 20
+    t.msg("a", "co", "Ready (data locked)", "good", 2, dash=True, gap=36)
+    t.msg("b", "co", "Ready (data locked)", "good", dash=True)
+    t.crash("co", "crash before commit")
+    t.note(["a", "b"], "locked: wait for the decision", C["bad"], "#FEF2F2", bold=True)
+    t.note(["a", "b"], "other transactions also wait", C["bad"], "#FEF2F2")
+    body = t.render(t.y - 20) + callout(690, 120, 280, "The normal case",
+        "Phase 1: all participants answer ready. Phase 2: the coordinator sends commit to all. "
+        "If one participant answers no, it sends abort to all.", C["good"], 35)
+    return page("Two-phase commit (2PC)",
+                "All participants commit, or all abort. If the coordinator fails, they wait with their locks.",
+                body, h=t.y + 20)
+
+
+def contention_choose():
+    svg, h = decision([
+        ("Are the check and the change in one row?", "Yes", "Conditional write", "good"),
+        ("Is all the data in one database?", "Yes", "Row lock or optimistic concurrency", "read"),
+        ("Can a new design put the data on one shard?", "Yes", "Shard by the contended key", "write"),
+        ("Must the result be atomic across nodes?", "Yes", "2PC: slow, blocks on failure", "bad"),
+    ], ("Saga with compensation", "async"))
+    return page("How to deal with contention", "Answer the questions in sequence. Stay in one database when you can.",
+                svg, h=h + 20)
+
+
+def multipart_upload():
+    t = Timeline([("c", "Client", "user"), ("api", "API server", "app"), ("s", "Object storage", "cdn")], 120, 600,
+                 card_w=150)
+    t.msg("c", "api", "Start an upload: 3 parts", "read", 1)
+    t.msg("api", "c", "Upload ID and one URL for each part", "reply", dash=True)
+    y = t.y - 20
+    t.msg("c", "s", "Part 1", "write", 2, gap=36)
+    t.msg("c", "s", "Part 2", "write", gap=36)
+    t.msg("c", "s", "Part 3: network error", "bad")
+    t.msg("c", "s", "Part 3 again (only this part)", "write", 3)
+    t.band("c", y, t.y - 30, "in\nparallel", C["write"], side="left")
+    t.msg("c", "api", "Complete: parts 1, 2, 3", "read", 4)
+    t.msg("api", "s", "Complete the upload", "write")
+    t.note(["s"], "joins the parts into one object", C["good"], "#F0FDF4")
+    body = t.render(t.y - 20) + callout(700, 120, 270, "Why parts",
+        "The parts go in parallel, so the upload is faster. A failure retries one part, not the full file. "
+        "After a restart, the client sends only the missing parts.", C["write"], 33)
+    return page("Multipart upload", "Divide a large file into parts. Upload them in parallel, retry only the parts that fail.",
+                body, h=t.y + 20)
+
+
+def realtime_choose():
+    svg, h = decision([
+        ("Are updates rare, and is a delay of some seconds acceptable?", "Yes", "Polling", "read"),
+        ("Does the client also send many messages quickly?", "Yes", "WebSocket", "async"),
+        ("Can some clients or proxies not use SSE?", "Yes", "Long polling", "write"),
+    ], ("SSE: server to client", "good"))
+    return page("How to choose a real-time method", "Start with polling. Move down only when a requirement needs it.",
+                svg, h=h + 20)
+
+
 PICTURES = {
     "scale-reads.svg": scale_reads,
     "hash-sharding.svg": hash_sharding,
@@ -432,4 +544,10 @@ PICTURES = {
     "quadtree.svg": quadtree,
     "geohash.svg": geohash,
     "r-tree.svg": rtree,
+    "scale-writes.svg": scale_writes,
+    "fencing-token.svg": fencing_token,
+    "two-phase-commit.svg": two_phase_commit,
+    "contention-choose.svg": contention_choose,
+    "multipart-upload.svg": multipart_upload,
+    "realtime-choose.svg": realtime_choose,
 }

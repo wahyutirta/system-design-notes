@@ -67,7 +67,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Failover](concepts/replication.md#failover) | A replica becomes the new primary when the primary fails. |
 | [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
 | Fan-out | One job creates many smaller jobs. |
-| [Fencing token](patterns/03-contention.md#distributed-lock) | A number that increases with each new lock. The database rejects writes with an older number. |
+| [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
@@ -93,6 +93,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Long polling | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
 | [LRU (least recently used)](concepts/cache.md#eviction-policies) | An eviction method that removes the key that users read or wrote longest ago. |
+| [LSM tree (log-structured merge tree)](patterns/02-scale-writes.md#also-know) | A storage structure that writes to memory and a log first, and later writes sorted files to disk. Fast writes. |
 | [Message group (SQS FIFO)](technologies/sqs.md#standard-and-fifo-queues) | Messages with the same MessageGroupId. SQS keeps them in sequence. |
 | [Message queue](concepts/message-queues.md) | A component that holds messages between producers and consumers. |
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
@@ -102,6 +103,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
 | [Operational transformation (OT)](concepts/real-time-collaboration.md#solution-1-operational-transformation-ot) | A central server orders concurrent operations and adjusts their positions, so that all copies become the same. |
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
+| [Origin](patterns/01-scale-reads.md#step-5-add-a-cdn) | The server that holds the original files. A CDN gets a file from the origin on a miss. |
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
@@ -113,7 +115,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Power of two choices](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that selects 2 servers at random and uses the one with fewer active requests. |
 | [Prefetch (RabbitMQ)](technologies/rabbitmq.md#prefetch-backpressure) | The maximum number of unacked messages that a consumer can hold. |
 | [Presence](concepts/real-time-collaboration.md#in-an-interview-design-google-docs) | Live information about other users, for example their cursors. Usually not stored. |
-| [Presigned URL](patterns/04-large-blobs.md) | A URL that gives temporary permission for one operation on one object in object storage. |
+| [Presigned URL](patterns/04-large-blobs.md) | A URL that gives permission for one type of operation on one object in object storage, until it expires. Anyone who has it can use it. |
 | Primary | The database node that accepts writes. |
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
 | Producer | A process that sends messages to a queue or a topic. |
@@ -132,6 +134,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Request coalescing](concepts/cache.md#cache-stampede) | Only one request loads a missing key from the database. The other requests wait for that result. |
+| [Reservation with a TTL](patterns/03-contention.md#reservation-with-a-ttl) | Hold an item for a short time while the user completes the purchase. The hold expires if the user does not complete it. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
 | [Retry amplification](concepts/retries.md#retry-storm) | Each layer of a call chain retries, so one request becomes many calls at the bottom layer. |
 | [Retry budget](concepts/retries.md#retry-storm) | A limit on retries as a part of all requests, for example 10%. Above it, the caller fails fast. |
@@ -164,6 +167,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
+| [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
 | [Virtual node](concepts/load-balancing.md#consistent-hashing) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
 | [WebSocket](patterns/06-real-time-updates.md) | A persistent, two-way connection between a client and a server. |

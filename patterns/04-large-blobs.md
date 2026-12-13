@@ -20,7 +20,7 @@ Let the client send the file directly to object storage (for example, S3). The a
 
 1. The client asks the API for an upload URL.
 2. The API writes a metadata row with `status = pending`.
-3. The API returns a presigned URL. The URL expires after a short time and allows one operation on one object.
+3. The API returns a presigned URL. The URL allows one type of operation (for example, upload) on one object, until it expires.
 4. The client uploads the file directly to object storage.
 5. Object storage sends an event notification (for example, to [SQS](../technologies/sqs.md), SNS or Lambda) when the upload is complete.
 6. A worker sets `status = uploaded` and starts the next processing step.
@@ -29,13 +29,17 @@ Let the client send the file directly to object storage (for example, S3). The a
 
 ### Large files: multipart upload
 
+![Multipart upload: the client gets one URL for each part, uploads the parts in parallel, retries only the failed part, and then completes the upload](../images/patterns/multipart-upload.svg)
+
 - The client divides the file into parts and sends the parts in parallel.
 - If one part fails, the client retries only that part.
-- The client can also resume a stopped upload.
+- The client can also resume a stopped upload. It asks which parts the storage already has, and sends only the missing parts.
+- At the end, the client sends a "complete" request. The storage then joins the parts into one object.
+- **Clean up:** An upload that never completes leaves its parts in storage, and you pay for them. Set a rule that deletes incomplete uploads after some days.
 
 ### Security
 
-- Give the presigned URL a short expiry time.
+- A presigned URL works like a password: anyone who has it can use it, many times, until it expires. Thus, give it a short expiry time, and send it only to the user who asked for it.
 - Limit the file size and the file type. For example, an S3 presigned POST policy can set a minimum and maximum size.
 
 ### Download flow
@@ -50,7 +54,39 @@ Let the client send the file directly to object storage (for example, S3). The a
 
 ## Interview tip
 
-Do not put blob data in the database. Put the blob in object storage. Put the metadata (owner, size, location, status) in the database.
+1. **Separate the data and the metadata.** The blob goes to object storage. The metadata (owner, size, location, status) goes to the database.
+2. **Upload directly to object storage** with a presigned URL. Your servers only give permission.
+3. **For large files, use multipart upload,** so a failure retries only one part.
+4. **Download through a CDN,** with signed URLs for private files.
+5. **Tell how the database learns that the upload is complete:** an event notification, and a reconciliation job for lost events.
+
+**Example answer:** "The client asks my API for an upload URL. I write a row with `status = pending`, and return a presigned URL that expires in 15 minutes. The client uploads directly to S3 in parts. S3 sends an event, and a worker sets `status = uploaded`. A job each hour fixes rows that stay pending."
+
+## Check yourself
+
+<details>
+<summary>1. Why not upload the file through the API servers?</summary>
+
+Each upload then uses the bandwidth, the memory and a thread of an API server for a long time. The API becomes slow for all other requests. Direct uploads to object storage remove this load.
+</details>
+
+<details>
+<summary>2. Is a presigned URL safe to share in a public chat?</summary>
+
+No. Anyone who has the URL can use it until it expires, also many times. Give it a short expiry time, and send it only to the user who asked for it.
+</details>
+
+<details>
+<summary>3. The upload is complete, but the row still says <code>pending</code>. What occurred, and what fixes it?</summary>
+
+The event notification was late or lost. A reconciliation job finds rows that stay pending for too long, examines the storage, and updates the status.
+</details>
+
+<details>
+<summary>4. A 5 GB upload fails at 90%. What does multipart upload change?</summary>
+
+The client retries only the parts that failed, not the full file. After a restart, it sends only the missing parts.
+</details>
 
 ## Related
 
@@ -60,6 +96,7 @@ Do not put blob data in the database. Put the blob in object storage. Put the me
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Amazon S3: Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
 ---
 

@@ -14,6 +14,8 @@ The client must see new data soon after it changes on the server. Examples: chat
 
 ## Solution: select a method
 
+![How to choose a real-time method: start with polling; WebSocket for frequent two-way messages; long polling if SSE is not possible; else SSE](../images/patterns/realtime-choose.svg)
+
 ### Polling
 
 ![Polling: the client asks the server again and again at a fixed interval](../images/patterns/polling.svg)
@@ -70,11 +72,13 @@ One persistent, two-way connection.
 
 The server that holds the user's connection is frequently not the server that gets the data update.
 
-**Fix: pub/sub** (for example, Redis Pub/Sub or [Kafka](../technologies/kafka.md)).
+**Fix: pub/sub** (for example, Redis Pub/Sub).
 
 1. When a user connects, the connection server subscribes to the channel for that user.
 2. When the data changes, the service publishes a message to that channel.
 3. The connection server gets the message and sends it to the user.
+
+**Why not a durable log, for example [Kafka](../technologies/kafka.md), with one topic for each user?** A system with millions of users needs millions of channels. Pub/sub systems that do not store messages can make a channel cheaply. A durable log is not made for millions of topics. With a log, all connection servers read one shared topic, and each server keeps only the messages for its own users.
 
 ![Pub/sub: the service publishes to the user's channel, and the connection server sends the change to the user](../images/patterns/pubsub.svg)
 
@@ -90,7 +94,39 @@ This pattern moves the changes to the users. If many users edit the same documen
 
 ## Interview tip
 
-Start with polling. Then tell the interviewer which requirement makes polling not sufficient.
+1. **Start with polling.** Tell which requirement makes it not sufficient: the delay, or the load of empty requests.
+2. **Select SSE or WebSocket** from the direction of the data. Server to client only: SSE. Frequent messages in both directions: WebSocket.
+3. **Solve the routing:** the connection server is not the server that gets the update. Use pub/sub with a channel for each user.
+4. **Handle reconnects and missed messages:** the client reconnects and loads the missed data from the database.
+5. **Say the scale:** many long-lived connections for each server, and a load balancer that supports them.
+
+**Example answer:** "For the job status, polling every 5 seconds is sufficient. For chat, messages go in both directions, so I use WebSocket. Each connection server subscribes to a Redis channel for each connected user. When a message arrives, the chat service publishes it to the channel of the receiver. After a reconnect, the client loads the messages after its last message ID."
+
+## Check yourself
+
+<details>
+<summary>1. Users need a notification within 1 second. Why is polling every second a bad idea for 1 million users?</summary>
+
+1 million users × 1 request each second = 1 million requests each second, and most of them get no news. Use SSE or WebSocket, so the server sends only when there is news.
+</details>
+
+<details>
+<summary>2. When do you select SSE, and when WebSocket?</summary>
+
+SSE when data goes from the server to the client only: notifications, feeds, job status. WebSocket when the client also sends many messages quickly: chat, games, collaborative editing.
+</details>
+
+<details>
+<summary>3. User A is connected to server 1. The update for user A arrives at server 7. How does it reach user A?</summary>
+
+Pub/sub. Server 1 subscribes to the channel of user A when A connects. Server 7 publishes the update to that channel, and server 1 sends it to user A.
+</details>
+
+<details>
+<summary>4. A user loses the connection for 30 seconds. How do they get the messages that they missed?</summary>
+
+Pub/sub does not keep messages for disconnected users. After the reconnect, the client asks the database for the messages after its last received ID. SSE can send the last event ID automatically.
+</details>
 
 ## Related
 

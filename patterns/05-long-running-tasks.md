@@ -50,7 +50,39 @@ If the task is complete in less than approximately 1 second, keep it synchronous
 
 ## Interview tip
 
-First, tell why the task cannot be synchronous (it takes too long). Then draw the queue and the workers, and tell how the client gets the result.
+1. **Tell why the task cannot be synchronous:** it takes too long, or it needs special servers (GPU).
+2. **Draw the API, the queue, the workers and the job status table.** The API returns `202 Accepted` and a job ID.
+3. **Tell how the client gets the result:** polling, SSE or a webhook.
+4. **Size and scale the workers.** Use a separate pool for each work type, and scale on queue depth.
+5. **Handle the failures:** an idempotent job, a heartbeat for long jobs, and a DLQ after N attempts.
+
+**Example answer:** "A transcode takes minutes, so the API only saves a job with `status = pending`, puts a message in SQS and returns the job ID. GPU workers take the jobs. Each job is idempotent, because SQS can deliver a message two times. After 5 failed attempts, the message goes to a DLQ. The client polls the status every 5 seconds."
+
+## Check yourself
+
+<details>
+<summary>1. A task takes 300 ms. Do you add a queue?</summary>
+
+Usually not. A task of less than approximately 1 second can stay synchronous. A queue adds workers, status storage and more failure modes.
+</details>
+
+<details>
+<summary>2. A worker crashes in the middle of a job. What occurs to the job?</summary>
+
+The worker sent no ack, so the queue makes the message visible again after a timeout. Another worker runs the job. Thus, the job must be idempotent.
+</details>
+
+<details>
+<summary>3. A job takes 20 minutes, but the queue timeout is 5 minutes. What goes wrong, and what is the fix?</summary>
+
+After 5 minutes, a second worker takes the same job, so it runs two times. The worker must extend the timeout while it works (a heartbeat).
+</details>
+
+<details>
+<summary>4. When do you add more workers?</summary>
+
+When the queue depth, or the time that jobs wait in the queue, increases. Also check that the database behind the workers can accept the extra load.
+</details>
 
 ## Related
 

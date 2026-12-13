@@ -62,7 +62,9 @@ Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 
 
 **Use it when:** Contention is low, and conflicts are rare.
 
-**Reservation with a TTL:**
+### Reservation with a TTL
+
+This is not a different lock. It is a way to keep a lock short when the user needs time.
 
 - Hold the item for a short time while the user completes the purchase. Example: hold a ticket for 10 minutes while the user pays.
 - If the user does not pay, the hold expires and the ticket becomes available again.
@@ -72,12 +74,26 @@ Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 
 
 ### Distributed lock
 
+A lock that many servers share, in a separate lock service.
+
 - Example: Redis `SET lock:seat42 owner1 NX PX 30000`.
 - `NX` sets the key only if it does not exist. `PX 30000` gives the lock a TTL of 30 seconds.
 - The TTL releases the lock if its holder fails.
 
-**Problem:** A slow holder can lose the lock (the TTL expires) and still write.
-**Fix:** Use a fencing token. Each new lock gets a number that is larger than the previous one. The database rejects a write that has an older number.
+**Problem:** A slow holder can lose the lock and still write. Example: client 1 gets the lock, and then stops for 40 seconds (a long garbage-collection pause). The TTL expires, and client 2 gets the lock. Then client 1 continues, and writes. Now two clients write at the same time.
+
+**Fix: a fencing token.**
+
+![Fencing token: client 1 pauses and its lock expires; client 2 writes with token 34; the late write of client 1 with token 33 is rejected](../images/patterns/fencing-token.svg)
+
+1. Each time a client gets the lock, the lock service gives it a token. The token is larger than all previous tokens.
+2. The client sends the token with each write.
+3. The storage remembers the highest token that it saw. It rejects a write with a smaller token.
+
+Two conditions:
+
+- **The token must come from a counter that only increases.** A Redis `SET NX` lock does not give one. Its value is a string that the client selects, usually a random string. Use a lock service with a counter, for example the ZooKeeper `zxid` or the etcd revision.
+- **The storage must check the token.** The lock alone cannot stop the late write.
 
 ### Two-phase commit (2PC)
 
@@ -85,7 +101,9 @@ Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 
 2. Each participant locks its data and answers "ready".
 3. The coordinator tells all participants to commit. All participants commit, or all abort.
 
-**Problem:** 2PC is slow. If the coordinator fails, the participants stay blocked and hold their locks.
+![2PC: both participants answer ready and lock their data; the coordinator crashes before commit, and the participants wait with their locks](../images/patterns/two-phase-commit.svg)
+
+**Problem:** 2PC is slow, because each transaction needs two round trips and holds locks between them. If the coordinator fails after "ready", the participants cannot decide alone. They stay blocked and hold their locks until the coordinator recovers.
 
 ### Saga
 
@@ -104,6 +122,8 @@ The best fix is a design where each contended write stays on one shard.
 
 ## Decision sequence
 
+![How to deal with contention: four yes/no questions; the first yes decides, and the default is a saga](../images/patterns/contention-choose.svg)
+
 1. Can you do the check and the change in one row? Use a conditional write.
 2. Is all the data in one database? Use a row lock or optimistic concurrency.
 3. Can you change the design so that the data is on one shard? Do that.
@@ -111,17 +131,51 @@ The best fix is a design where each contended write stays on one shard.
 
 ## Interview tip
 
-Start with the one-database solution. Then tell the interviewer when it is not sufficient.
+1. **Name the contended item,** for example "the last seat of an event", and say the bad result: a double sale.
+2. **Start in one database.** A conditional write if the check is in one row. Else a row lock or optimistic concurrency.
+3. **Select between pessimistic and optimistic** from the contention level: many users on the same item, or few.
+4. **Add a reservation with a TTL** if the user needs time, for example to pay.
+5. **Keep contended data on one shard.** Use a saga or 2PC only if the data must stay on different nodes.
+
+**Example answer:** "Many users try to book the last seats of a concert. I shard by `event_id`, so all seats of one event are in one database. A conditional update books the seat only if it is still available. Then I hold the seat for 10 minutes while the user pays. If the payment fails, the hold expires."
+
+## Check yourself
+
+<details>
+<summary>1. Two users read stock = 1, and both write stock = 0. What went wrong, and what is the simplest fix?</summary>
+
+The check and the change were two separate steps (read, then write). Use one conditional write: `UPDATE ... SET stock = stock - 1 WHERE id = 7 AND stock > 0`. If 0 rows change, the item is sold out.
+</details>
+
+<details>
+<summary>2. When do you select a row lock, and when optimistic concurrency?</summary>
+
+A row lock when contention is high: users wait in turn, and nobody retries. Optimistic concurrency when conflicts are rare: nobody waits, and a rare conflict costs one retry.
+</details>
+
+<details>
+<summary>3. A client holds a Redis lock, pauses for 40 seconds, and then writes. Why is this dangerous, and what fixes it?</summary>
+
+The lock expired during the pause, so a second client can hold it and write too. A fencing token from a counter that only increases fixes it. The storage rejects the write with the older token.
+</details>
+
+<details>
+<summary>4. Why is 2PC rarely the first choice?</summary>
+
+It is slow, and it holds locks during two round trips. If the coordinator fails, the participants stay blocked with their locks. Prefer one shard, or a saga.
+</details>
 
 ## Related
 
 - [02. Scale writes](02-scale-writes.md): shard keys.
 - [07. Multi-step processes](07-multi-step-processes.md): sagas and compensation.
 - [CAP and PACELC](../concepts/cap-and-pacelc.md): contended data usually needs consistency.
+- [Replication](../concepts/replication.md#prevent-split-brain): fencing tokens during failover.
 
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
 
 ---
 

@@ -86,11 +86,50 @@ More information:
 ### Step 5. Add a CDN
 
 - Use a CDN for static and public content, for example images, video and public pages.
-- The CDN serves the content from a server near the user.
+- The CDN serves the content from a server near the user. Your servers (the origin) get only the CDN misses.
+
+| Question | Options |
+|---|---|
+| How does content get into the CDN? | **Pull:** On a miss, the CDN gets the file from the origin and keeps it. Simple, and the usual choice. **Push:** You upload the files to the CDN before users ask for them. Use it for large files that you know will be popular, for example a new video. |
+| How long does the CDN keep a file? | The origin sends a cache header with a TTL. Static files with a version in the name can have a very long TTL. |
+| How do you change a file? | **Versioned URL:** Put a version or a hash in the file name, for example `app.3f9a1c.js`. A new version is a new URL, so no user gets the old file. **Purge:** Tell the CDN to delete a file. It is slower, because the CDN must delete the file in many locations. |
 
 ## Interview tip
 
-Give the read/write ratio first. Then tell which step you need, and why.
+1. **Give the numbers:** reads per second, writes per second, and the read/write ratio.
+2. **Start with indexes,** and tell which queries they help.
+3. **Add replicas** when one server cannot serve the reads. Tell how you handle replication lag (read-your-writes).
+4. **Add a cache** for hot data. Name the key, the TTL and what a write does to the key.
+5. **Add a CDN** for static and public files.
+6. **Tell the cost of each step:** stale data, more systems to operate.
+
+**Example answer:** "We have 100 reads for each write, and 20,000 reads each second at the peak. I index the queries first. Then I add Redis with cache-aside and a 5-minute TTL, and 2 read replicas behind it. A user reads their own profile from the primary for 10 seconds after an edit. Images go through a CDN."
+
+## Check yourself
+
+<details>
+<summary>1. Why does a load balancer in front of more app servers not fix a slow database?</summary>
+
+All app servers still read the same database. More app servers can send even more queries to it. To decrease the database load, use indexes, replicas, a cache or a CDN.
+</details>
+
+<details>
+<summary>2. A user edits a post and sees the old version after a reload. Which step caused this, and what is the fix?</summary>
+
+A read replica (replication lag) or a cache that still has the old value. For the replica: read-your-writes. For the cache: delete the key after the database write.
+</details>
+
+<details>
+<summary>3. A hot key expires, and the database CPU goes to 100%. What is this, and how do you prevent it?</summary>
+
+A cache stampede. Let only one request rebuild the key (request coalescing), refresh hot keys before they expire, and add jitter to the TTLs.
+</details>
+
+<details>
+<summary>4. You change the logo, but users still see the old logo from the CDN. How do you prevent this?</summary>
+
+Use a versioned URL, for example `logo.v2.png`. The new logo has a new URL, so the CDN has no old copy of it.
+</details>
 
 ## Related
 
