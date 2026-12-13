@@ -62,7 +62,8 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Caching and caching patterns](concepts/cache.md): Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.
 - [Redis expiration and eviction](concepts/redis-eviction.md): Memory is limited. Decide in advance what to remove when it is full.
 - [Idempotency](concepts/idempotency.md): Two runs must give the same result as one run. This is what makes retries safe.
-- [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md): Retry what can recover, stop what cannot, and give a failing service time to recover.
+- [Retries](concepts/retries.md): Retry only temporary errors, wait longer after each attempt, and stop at a limit.
+- [Circuit breakers](concepts/circuit-breakers.md): When a service fails again and again, stop calling it for a while, and give it time to recover.
 - [Threads and workers](concepts/threads-and-workers.md): Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
 - [Load balancing](concepts/load-balancing.md): Put one front door in front of many identical servers, and send each request to a server that can handle it.
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.

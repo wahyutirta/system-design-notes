@@ -211,7 +211,7 @@ This is the same problem as a hot key in a shard. See [02. Scale writes](../patt
 
 **What to do with dead messages (this shows seniority):**
 
-1. **Retry with a delay first.** Before the DLQ, use retry queues with longer delays (for example, 1 minute, 10 minutes, 1 hour). Do not retry immediately in a loop. See [Retries](retries-and-circuit-breakers.md#how-long-to-wait-between-retries).
+1. **Retry with a delay first.** Before the DLQ, use retry queues with longer delays (for example, 1 minute, 10 minutes, 1 hour). Do not retry immediately in a loop. See [Retries](retries.md#how-long-to-wait-between-retries).
 2. **Keep the context.** Store the original message, the error, the number of attempts, the times and the source queue.
 3. **Alert.** Send an alert when the DLQ is not empty, or when its oldest message becomes too old.
 4. **Classify the cause.** A temporary cause (a downstream service was down) needs only a redrive. A permanent cause (bad data or a bug) needs a fix first.
@@ -256,7 +256,8 @@ Tool details: [Kafka](../technologies/kafka.md), [RabbitMQ](../technologies/rabb
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
 - [02. Scale writes](../patterns/02-scale-writes.md)
 - [Idempotency](idempotency.md)
-- [Retries and circuit breakers](retries-and-circuit-breakers.md)
+- [Retries](retries.md)
+- [Circuit breakers](circuit-breakers.md)
 - [Threads and workers](threads-and-workers.md)
 
 ## Sources

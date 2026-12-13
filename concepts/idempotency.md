@@ -89,7 +89,8 @@ Each provider has its own rules. Read them before you design the retries. Stripe
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
 - [07. Multi-step processes](../patterns/07-multi-step-processes.md)
 - [03. Deal with contention](../patterns/03-contention.md): conditional writes.
-- [Retries and circuit breakers](retries-and-circuit-breakers.md)
+- [Retries](retries.md)
+- [Circuit breakers](circuit-breakers.md)
 
 ## Sources
 

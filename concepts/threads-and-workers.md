@@ -74,7 +74,7 @@ Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 
 | Race condition | Two threads change the same data at the same time. | A lock, an atomic operation, or one owner for each piece of data |
 | Deadlock | Two threads wait for locks that the other thread holds. | Always get locks in the same sequence. Use a lock timeout. |
 | Starvation | Some jobs never get a thread, because other jobs use all threads. | Separate pools for different job types. Fair queues. |
-| Thread pool exhaustion | All threads wait for a slow downstream service. | Timeouts on each call. A [circuit breaker](retries-and-circuit-breakers.md#circuit-breaker). A separate pool for each downstream service (bulkhead). |
+| Thread pool exhaustion | All threads wait for a slow downstream service. | Timeouts on each call. A [circuit breaker](circuit-breakers.md). A separate pool for each downstream service (bulkhead). |
 
 ## Worker failures
 
@@ -104,5 +104,6 @@ For Temporal details, see [Temporal: Workers and threads](../technologies/tempor
 ## Related
 
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
-- [Retries and circuit breakers](retries-and-circuit-breakers.md)
+- [Retries](retries.md)
+- [Circuit breakers](circuit-breakers.md)
 - Tool: [Temporal](../technologies/temporal.md#workers-and-threads)

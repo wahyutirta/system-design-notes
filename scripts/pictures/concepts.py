@@ -725,6 +725,148 @@ def worker_pool():
                 "\n".join(arrows + out), h=540)
 
 
+def retry_amplification():
+    c = Canvas()
+    xs = {"u": 90, "api": 290, "a": 490, "b": 690, "db": 890}
+    def row(y, prefix, counts, roles, widths):
+        c.add(prefix + "u", xs["u"], y, "user", "User", w=110, h=76)
+        c.add(prefix + "api", xs["api"], y, "app", "API", w=130, h=76)
+        c.add(prefix + "a", xs["a"], y, "service", "Service A", w=130, h=76)
+        c.add(prefix + "b", xs["b"], y, "service", "Service B", w=130, h=76)
+        c.add(prefix + "db", xs["db"], y, "db", "Database", w=130, h=76)
+        names = ["u", "api", "a", "b", "db"]
+        for (k1, k2), n, role, wd in zip(zip(names, names[1:]), counts, roles, widths):
+            c.arrow(prefix + k1, prefix + k2, role, width=wd)
+            mx = (xs[k1] + xs[k2]) / 2
+            c.extra.append(pill(mx, y + 34, n, C[role] if role != "read" else C["read"], 12, filled=role == "bad"))
+    c.extra.append(text(40, 125, "EACH LAYER RETRIES 3 TIMES", 13, C["bad"], 800))
+    row(190, "x", ["1 request", "3 calls", "9 calls", "27 calls"], ["read", "read", "write", "bad"], [3, 3, 5, 8])
+    c.extra.append(f'<line x1="40" y1="285" x2="960" y2="285" stroke="{C["line"]}" stroke-width="2"/>')
+    c.extra.append(text(40, 320, "FIX: ONLY SERVICE B (THE LAYER ABOVE THE DATABASE) RETRIES. THE OTHER LAYERS FAIL FAST.", 13, C["good"], 800))
+    row(385, "y", ["1 request", "1 call", "1 call", "3 calls"], ["read", "read", "read", "read"], [3, 3, 3, 3])
+    c.extra.append(text(40, 470, "3 × 3 × 3 = 27. The database gets 27 times more load exactly when it is slow.", 14))
+    c.extra.append(text(40, 492, "Also use backoff with jitter, a retry budget and a circuit breaker.", 14, C["muted"]))
+    return page("Retry amplification", "When each layer retries, one user request can become many calls at the bottom.",
+                c.svg(), h=520)
+
+
+def circuit_breaker_timeline():
+    t = Timeline([("a", "Service A (caller)", "app"), ("br", "Circuit breaker", "lb"), ("b", "Service B", "service")],
+                 130, 560, card_w=170)
+    t.note(["br"], "CLOSED: count the failures", C["good"], "#F0FDF4")
+    t.msg("a", "br", "Call", "read", 1, gap=36)
+    t.msg("br", "b", "Call", "read", gap=36)
+    t.msg("b", "br", "Timeout, 5xx", "bad", dash=True)
+    t.note(["br"], "too many failures: OPEN", C["bad"], "#FEF2F2", bold=True)
+    t.msg("a", "br", "Call", "read", 2, gap=36)
+    t.msg("br", "a", "Error now: use the fallback", "bad", dash=True)
+    t.note(["b"], "no traffic: time to recover", C["muted"])
+    t.note(["br"], "after the wait time: HALF-OPEN", "#D97706", "#FFFBEB", bold=True)
+    t.msg("br", "b", "One test call", "read", 3, gap=36)
+    t.msg("b", "br", "OK", "good", dash=True)
+    t.note(["br"], "test successful: CLOSED", C["good"], "#F0FDF4", bold=True)
+    t.msg("a", "br", "Call", "read", 4, gap=36)
+    t.msg("br", "b", "Call", "read")
+    body = t.render(t.y - 20) + callout(690, 120, 270, "Why it helps",
+        "While the breaker is open, A gets an error in microseconds, not after a 5-second timeout. "
+        "The threads of A stay free, and B gets time to recover.", C["good"], 33)
+    return page("Circuit breaker during an outage",
+                "Failures open the breaker. Calls fail fast. A test call closes it again.", body, h=t.y + 20)
+
+
+def cap_partition():
+    actors = [("c", "Client", "user"), ("r", "Replica", "db"), ("p", "Primary", "db")]
+
+    def common(t):
+        t.note(["p"], "x = 5 (new)", C["write"], "#FFF7ED")
+        t.note(["r"], "x = 4 (old)", C["muted"])
+        t.note(["r", "p"], "network partition", C["bad"], "#FEF2F2", bold=True)
+        t.msg("c", "r", "Read x", "read", 1)
+
+    def cp(t):
+        common(t)
+        t.msg("r", "c", "Error: try later", "bad", 2, dash=True)
+        t.note(["r"], "correct, but not available", C["async"], "#F5F3FF")
+
+    def ap(t):
+        common(t)
+        t.msg("r", "c", "x = 4 (stale)", "write", 2, dash=True)
+        t.note(["r"], "available, but stale", C["read"], "#EFF6FF")
+    return _two_timelines("CAP during a network partition",
+                          "The replica cannot reach the primary. It must give an error (CP) or old data (AP).",
+                          ("CP: SELECT CONSISTENCY", actors, cp), ("AP: SELECT AVAILABILITY", actors, ap), h_min=420)
+
+
+def idempotency_key():
+    t = Timeline([("c", "Client", "user"), ("api", "API server", "app"), ("k", "Key store", "db"),
+                  ("p", "Payment provider", "service")], 110, 840, card_w=150)
+    t.msg("c", "api", "Pay, key = order-7", "write", 1)
+    t.msg("api", "k", "order-7: new, save it", "write", 2)
+    t.msg("api", "p", "Charge the card", "write", 3)
+    t.msg("api", "k", "Save the result for order-7", "write", 4)
+    t.msg("api", "c", "OK (lost in the network)", "bad", dash=True)
+    t.note(["c"], "timeout: retry", C["muted"])
+    t.msg("c", "api", "Retry: pay, key = order-7", "write", 5)
+    t.msg("api", "k", "order-7: found", "read", 6)
+    t.msg("k", "api", "Stored result", "reply", dash=True)
+    t.msg("api", "c", "OK, no second charge", "good", 7, dash=True)
+    return page("Idempotency key", "The server stores the key and the result. A retry with the same key gets the stored result.",
+                t.render(t.y - 20), h=t.y + 20)
+
+
+def failover_lease():
+    t = Timeline([("o", "Old primary", "db"), ("l", "Lock service", "service"), ("r", "Replica", "db")], 200, 590,
+                 card_w=140)
+    t.note(["o"], "primary, lease until 10:00:10", C["good"], "#F0FDF4")
+    t.msg("o", "l", "Renew the lease", "async", 1)
+    t.note(["o", "l"], "network partition", C["bad"], "#FEF2F2", bold=True)
+    t.note(["o"], "cannot renew: stops writes at 10:00:10", C["bad"], "#FEF2F2")
+    t.msg("r", "l", "Lease expired? Elect me", "async", 2)
+    t.msg("l", "r", "You are the primary: term 2", "good", 3, dash=True)
+    t.note(["r"], "new primary: accepts writes", C["good"], "#F0FDF4", bold=True)
+    body = t.render(t.y - 20) + callout(710, 120, 260, "Why wait for the lease",
+        "Without the wait, the old primary and the new primary can accept writes at the same time (split brain). "
+        "A fencing token (the term) also lets the storage reject late writes from term 1.", C["async"], 33)
+    return page("Failover without split brain",
+                "The new primary starts only after the lease of the old primary ends.", body, h=max(t.y + 30, 440))
+
+
+def cpu_vs_io():
+    out = []
+    work, wait = C["async"], "#CBD5E1"
+    out.append(text(40, 120, "CPU-BOUND: 4 CORES", 14, C["ink"], 800))
+    for i in range(4):
+        y = 145 + i * 44
+        out.append(text(40, y + 21, f"Thread {i+1}", 13, C["muted"], 600))
+        out.append(f'<rect x="120" y="{y}" width="330" height="30" rx="6" fill="{work}" opacity="0.85"/>')
+        out.append(text(285, y + 20, f"computes on core {i+1}", 12, "white", 700, "middle"))
+    y = 145 + 4 * 44
+    out.append(text(40, y + 21, "Thread 5", 13, C["muted"], 600))
+    out.append(f'<rect x="120" y="{y}" width="330" height="30" rx="6" fill="white" stroke="{C["bad"]}" '
+               f'stroke-dasharray="5 4" stroke-width="1.5"/>')
+    out.append(text(285, y + 20, "waits for a free core", 12, C["bad"], 700, "middle"))
+    out.append(text(40, 400, "All cores are busy all the time.", 14))
+    out.append(text(40, 420, "Threads ≈ cores. A 5th thread only waits,", 14))
+    out.append(text(40, 440, "and adds context switches.", 14))
+    out.append(f'<line x1="500" y1="105" x2="500" y2="470" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(540, 120, "I/O-BOUND: 1 CORE, 10 MS COMPUTE + 90 MS WAIT", 14, C["ink"], 800))
+    x0, px = 610, 3.3
+    for i in range(10):
+        y = 140 + i * 24
+        out.append(text(x0 - 12, y + 14, f"T{i+1}", 12, C["muted"], 600, "end"))
+        out.append(f'<rect x="{x0}" y="{y}" width="{100*px}" height="17" rx="4" fill="{wait}" opacity="0.6"/>')
+        out.append(f'<rect x="{x0+i*10*px}" y="{y}" width="{10*px}" height="17" rx="4" fill="{work}"/>')
+    out.append(f'<line x1="{x0}" y1="385" x2="{x0+100*px}" y2="385" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-reply)"/>')
+    out.append(text(x0, 402, "0 ms", 12, C["muted"], 600, "middle"))
+    out.append(text(x0 + 100 * px, 402, "100 ms", 12, C["muted"], 600, "middle"))
+    out.append(text(540, 430, "Each thread waits most of the time. 10 threads in turn", 14))
+    out.append(text(540, 450, "keep the core busy: 1 × (1 + 90 / 10) = 10 threads.", 14))
+    out.append(f'<rect x="40" y="478" width="16" height="14" rx="3" fill="{work}"/>' + text(64, 490, "computes (uses a core)", 13, C["muted"]))
+    out.append(f'<rect x="260" y="478" width="16" height="14" rx="3" fill="{wait}"/>' + text(284, 490, "waits (I/O)", 13, C["muted"]))
+    return page("CPU-bound and I/O-bound threads", "Work that computes needs about one thread for each core. Work that waits needs many threads.",
+                "\n".join(out), h=515)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -762,4 +904,10 @@ PICTURES = {
     "differential-sync.svg": diff_sync,
     "merge-method-choose.svg": rtc_choose,
     "worker-pool.svg": worker_pool,
+    "retry-amplification.svg": retry_amplification,
+    "circuit-breaker-timeline.svg": circuit_breaker_timeline,
+    "cap-partition.svg": cap_partition,
+    "idempotency-key.svg": idempotency_key,
+    "failover-lease.svg": failover_lease,
+    "cpu-vs-io.svg": cpu_vs_io,
 }

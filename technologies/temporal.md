@@ -45,9 +45,9 @@ Use it for [07. Multi-step processes](../patterns/07-multi-step-processes.md): p
 | Workflow engine (durable execution) | [07. Multi-step processes](../patterns/07-multi-step-processes.md) | Event history and replay |
 | Queue and worker pool | [Threads and workers](../concepts/threads-and-workers.md) | Task queues, pollers and slots |
 | Crash detection | [Threads and workers](../concepts/threads-and-workers.md#worker-failures) | `StartToClose` and `Heartbeat` timeouts |
-| Retry with backoff | [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md) | Retry policy on each activity |
-| Non-retryable errors | [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md#which-errors-to-retry) | Non-retryable application errors, `NonRetryableErrorTypes` |
-| Circuit breaker | [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md#circuit-breaker) | Not built in |
+| Retry with backoff | [Retries](../concepts/retries.md) | Retry policy on each activity |
+| Non-retryable errors | [Retries](../concepts/retries.md#which-errors-to-retry) | Non-retryable application errors, `NonRetryableErrorTypes` |
+| Circuit breaker | [Circuit breakers](../concepts/circuit-breakers.md) | Not built in |
 | Idempotency key | [Idempotency](../concepts/idempotency.md) | Activities must be idempotent. The key comes from a business ID or the workflow ID. |
 | Saga and compensation | [03. Contention](../patterns/03-contention.md#saga) | Workflow code catches the error and runs compensation activities. |
 | Rule changes during a process | [07. Multi-step processes](../patterns/07-multi-step-processes.md#rule-changes-during-a-long-process) | Determinism, patching and Worker Versioning |
@@ -157,14 +157,14 @@ You must set `StartToClose` or `ScheduleToClose` on each activity.
 
 ### Permanent errors
 
-The generic rule is in [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md#which-errors-to-retry). In Temporal:
+The generic rule is in [Retries](../concepts/retries.md#which-errors-to-retry). In Temporal:
 
 - Throw a non-retryable application error from the activity. Or, add the error type to `NonRetryableErrorTypes` in the retry policy.
 - The workflow code then gets the error. It can run compensation activities ([saga](../patterns/03-contention.md#saga)), or tell the user.
 
 ### Long outages
 
-The generic options are in [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md#circuit-breaker). In Temporal:
+The generic options are in [Circuit breakers](../concepts/circuit-breakers.md). In Temporal:
 
 - **Fast/slow retries:** First, run the activity with a short interval and a small `MaximumAttempts`. If it still fails, the workflow runs it again with a long interval (for example, 5 minutes) and no attempt limit.
 - **No built-in circuit breaker:** Use a task queue rate limit or fast/slow retries. Or, keep the breaker state in a shared store that each activity examines.
@@ -225,7 +225,8 @@ The general concepts (processes, threads, CPU-bound and I/O-bound work, worker p
 - [07. Multi-step processes](../patterns/07-multi-step-processes.md)
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)
 - [Idempotency](../concepts/idempotency.md)
-- [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md)
+- [Retries](../concepts/retries.md)
+- [Circuit breakers](../concepts/circuit-breakers.md)
 - [Threads and workers](../concepts/threads-and-workers.md)
 
 ## Sources

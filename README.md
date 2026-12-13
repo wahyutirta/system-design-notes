@@ -38,7 +38,8 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Caching and caching patterns](concepts/cache.md) | 01 |
 | [Redis expiration and eviction](concepts/redis-eviction.md) | 01 |
 | [Idempotency](concepts/idempotency.md) | 05, 07 |
-| [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |
+| [Retries](concepts/retries.md) | 05, 07 |
+| [Circuit breakers](concepts/circuit-breakers.md) | 07 |
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
@@ -107,3 +108,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Apache Kafka documentation and KIPs](https://kafka.apache.org/) | Kafka |
 | [RabbitMQ documentation](https://www.rabbitmq.com/docs) | RabbitMQ |
 | [Amazon SQS quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html) | Amazon SQS |
+| [AWS Builders' Library: Timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) | Retries |
+| [Google SRE book: Handling overload](https://sre.google/sre-book/handling-overload/) | Retries |
+| [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) | Circuit breakers |
+| [Envoy: Circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) | Circuit breakers |

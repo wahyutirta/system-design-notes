@@ -60,7 +60,8 @@ First, tell why the task cannot be synchronous (it takes too long). Then draw th
 - [Idempotency](../concepts/idempotency.md)
 - [Message queues](../concepts/message-queues.md): acks, delivery guarantees, ordering, backpressure and DLQs.
 - [Threads and workers](../concepts/threads-and-workers.md): how many slots each worker needs.
-- [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md)
+- [Retries](../concepts/retries.md)
+- [Circuit breakers](../concepts/circuit-breakers.md)
 
 ## Sources
 

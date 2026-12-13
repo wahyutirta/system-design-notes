@@ -265,7 +265,7 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 **Fixes:**
 
 - Run cache replicas, so a replica takes over.
-- Limit the requests to the database (rate limit or [circuit breaker](retries-and-circuit-breakers.md#circuit-breaker)).
+- Limit the requests to the database (rate limit or [circuit breaker](circuit-breakers.md)).
 - Warm the cache before you send traffic to it.
 
 ### Memory full

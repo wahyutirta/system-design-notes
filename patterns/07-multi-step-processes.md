@@ -32,7 +32,7 @@ You need these 4 parts:
 
 | Part | Function |
 |---|---|
-| Retry logic | Retries a failed step with [exponential backoff](../concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries). Each step must be [idempotent](../concepts/idempotency.md). |
+| Retry logic | Retries a failed step with [exponential backoff](../concepts/retries.md#how-long-to-wait-between-retries). Each step must be [idempotent](../concepts/idempotency.md). |
 | Stalled-job poller | Finds jobs that show no progress for N minutes, and starts them again. |
 | Work-claim lock | Makes sure that only one worker processes a job at a time. The lock has a TTL, so it is released if the worker stops. |
 | Compensation handler | Undoes the completed steps when a later step fails ([saga pattern](03-contention.md#saga)). |
@@ -59,9 +59,9 @@ These questions apply to option 1 and option 2, and to all workflow engines.
 | Question | Generic answer | More information |
 |---|---|---|
 | Can the step run two times without a problem? | Make the step idempotent. Use a key that stays the same for each retry, for example `order_id`. | [Idempotency](../concepts/idempotency.md) |
-| How long do you wait between retries, and when do you stop? | Exponential backoff with jitter. Stop after a maximum number of attempts or a total time. | [Retries](../concepts/retries-and-circuit-breakers.md) |
-| Which errors must not get a retry? | Permanent errors, for example a declined card. Fail immediately and start compensation. | [Which errors to retry](../concepts/retries-and-circuit-breakers.md#which-errors-to-retry) |
-| What if a downstream service stops for a long time? | Slow retries, or a circuit breaker. | [Circuit breaker](../concepts/retries-and-circuit-breakers.md#circuit-breaker) |
+| How long do you wait between retries, and when do you stop? | Exponential backoff with jitter. Stop after a maximum number of attempts or a total time. | [Retries](../concepts/retries.md) |
+| Which errors must not get a retry? | Permanent errors, for example a declined card. Fail immediately and start compensation. | [Which errors to retry](../concepts/retries.md#which-errors-to-retry) |
+| What if a downstream service stops for a long time? | Slow retries, or a circuit breaker. | [Circuit breaker](../concepts/circuit-breakers.md) |
 | How do you find a worker that crashed? | A timeout or a heartbeat on each step. | [Threads and workers](../concepts/threads-and-workers.md#worker-failures) |
 | What if the business rules change while a process runs? | See the next section. | |
 
@@ -86,7 +86,8 @@ First, tell the failure cases. Then tell how your design handles each one: [idem
 - [03. Deal with contention](03-contention.md): sagas.
 - [05. Manage long-running tasks](05-long-running-tasks.md): queues and workers.
 - [Idempotency](../concepts/idempotency.md)
-- [Retries and circuit breakers](../concepts/retries-and-circuit-breakers.md)
+- [Retries](../concepts/retries.md)
+- [Circuit breakers](../concepts/circuit-breakers.md)
 - [Threads and workers](../concepts/threads-and-workers.md)
 - Tool: [Temporal](../technologies/temporal.md)
 

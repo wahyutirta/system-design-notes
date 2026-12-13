@@ -26,9 +26,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Cache warming](concepts/cache.md#cache-stampede) | Load or refresh hot keys before users request them, so that they do not expire at a busy time. |
 | [Cache-aside](concepts/cache.md) | The app reads the cache first. If the data is not there, the app reads the database and fills the cache. |
 | [CAP theorem](concepts/cap-and-pacelc.md) | During a network partition, a distributed system must select consistency or availability. |
+| [Cascading failure](concepts/circuit-breakers.md#why) | A failure in one service makes its callers fail too, and the failure spreads up the call chain. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
 | [Change data capture (CDC)](concepts/cache.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
-| [Circuit breaker](concepts/retries-and-circuit-breakers.md#circuit-breaker) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
+| [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
@@ -45,6 +46,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
+| [Deadline](concepts/retries.md#timeouts) | The total time that a caller waits for a request and all its retries. |
 | [Deadlock](concepts/threads-and-workers.md#concurrency-problems) | Two threads wait for locks that the other thread holds. Neither thread can continue. |
 | [Decoupling](concepts/message-queues.md#what-it-is) | Two services communicate without a direct dependency, so they can scale and fail separately. |
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
@@ -61,7 +63,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Exactly-once processing](concepts/message-queues.md#delivery-guarantees) | Each message has its effect one time only. In practice: at-least-once delivery and an idempotent consumer. |
 | [Exchange (RabbitMQ)](technologies/rabbitmq.md#main-parts) | A component that gets messages from producers and routes them to queues. |
 | Expiration | The cache removes a key because its TTL is complete. |
-| [Exponential backoff](concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
+| [Exponential backoff](concepts/retries.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
+| [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
 | Fan-out | One job creates many smaller jobs. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number that increases with each new lock. The database rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
@@ -75,7 +78,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
 | [In-sync replicas (Kafka)](technologies/kafka.md#producer-durability) | The replicas of a partition that have all the latest messages. |
-| [Jitter](concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
+| [Jitter](concepts/retries.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
 | [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
@@ -93,7 +96,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
 | [Multipart upload](patterns/04-large-blobs.md#large-files-multipart-upload) | The client divides a large file into parts and uploads the parts in parallel. |
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
-| [Non-retryable error](concepts/retries-and-circuit-breakers.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
+| [Non-retryable error](concepts/retries.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
 | [Operational transformation (OT)](concepts/real-time-collaboration.md#solution-1-operational-transformation-ot) | A central server orders concurrent operations and adjusts their positions, so that all copies become the same. |
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
@@ -127,7 +130,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Request coalescing](concepts/cache.md#cache-stampede) | Only one request loads a missing key from the database. The other requests wait for that result. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
+| [Retry amplification](concepts/retries.md#retry-storm) | Each layer of a call chain retries, so one request becomes many calls at the bottom layer. |
+| [Retry budget](concepts/retries.md#retry-storm) | A limit on retries as a part of all requests, for example 10%. Above it, the caller fails fast. |
 | [Retry policy](technologies/temporal.md#retries) | The rules for retries: the wait time, the backoff, the maximum attempts and the errors not to retry. |
+| [Retry storm](concepts/retries.md#retry-storm) | Many clients retry at the same time, and the extra load stops a slow service from recovering. |
 | [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
 | [Scatter-gather](patterns/02-scale-writes.md#step-1-shard-the-data) | The system sends a query to all shards and merges the results. |
