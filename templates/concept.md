@@ -54,6 +54,20 @@ How option B works, in one or two sentences.
 
 **Use it when:** The situation where option B is the best choice.
 
+## Check yourself
+
+<details>
+<summary>1. A question that tests the main idea of this note?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
+<details>
+<summary>2. A question about a trade-off or a failure case?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
 ## Related
 
 - [Pattern that uses this concept](../patterns/NN-pattern-name.md)

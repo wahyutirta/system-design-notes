@@ -99,6 +99,32 @@ A message also goes to the DLX when a consumer rejects it with `requeue=false`, 
 
 - Since RabbitMQ 4.0, the default maximum message size is 16 MiB. For large data, store the data in object storage and send a reference. See [04. Large blobs](../patterns/04-large-blobs.md).
 
+## Check yourself
+
+<details>
+<summary>1. How does a message get from a producer to a queue?</summary>
+
+The producer sends it to an exchange. The exchange routes it to the queues by the bindings and the routing key.
+</details>
+
+<details>
+<summary>2. A consumer gets too many messages and falls behind. Which setting helps?</summary>
+
+The prefetch limit. RabbitMQ does not send more unacked messages to a consumer that reached its limit.
+</details>
+
+<details>
+<summary>3. Which queue type do you use for important data, and why?</summary>
+
+A quorum queue. It is replicated with Raft. Classic queues are not replicated since RabbitMQ 4.0.
+</details>
+
+<details>
+<summary>4. A quorum queue has no dead letter configuration. What occurs to a message that reaches the delivery limit?</summary>
+
+RabbitMQ drops it. Configure a dead letter exchange, so that these messages are kept.
+</details>
+
 ## Related
 
 - [Message queues](../concepts/message-queues.md)

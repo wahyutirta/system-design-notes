@@ -179,6 +179,32 @@ Answer these questions in sequence:
 4. **Cursors and presence:** Send them on a separate channel. Do not store them. Last write wins is sufficient.
 5. **Alternative:** If offline editing or peer-to-peer is a requirement, use a CRDT instead of OT.
 
+## Check yourself
+
+<details>
+<summary>1. Why does last write wins not work for a shared text document?</summary>
+
+Each client sends the full document, and the server keeps the last one. A concurrent edit of another user is lost.
+</details>
+
+<details>
+<summary>2. User A inserts a character at position 0. User B deletes position 2 at the same time. Why do the copies become different without adjustment?</summary>
+
+The insert of A moves the text. The delete of B still points to position 2, so on the copy of A it deletes the wrong character.
+</details>
+
+<details>
+<summary>3. When do you select a CRDT, and when OT?</summary>
+
+A CRDT when users edit offline for a long time or peer-to-peer. OT for online text with a central server, for example Google Docs.
+</details>
+
+<details>
+<summary>4. Why can a CRDT not remove a deleted character immediately?</summary>
+
+Another copy can still refer to its ID. The character stays as a tombstone, so all copies can apply the operations in any order.
+</details>
+
 ## Related
 
 - [06. Real-time updates](../patterns/06-real-time-updates.md)

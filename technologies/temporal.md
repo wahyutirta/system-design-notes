@@ -220,6 +220,32 @@ The general concepts (processes, threads, CPU-bound and I/O-bound work, worker p
 | `temporal_worker_task_slots_available` near 0 | All slots are in use. Add slots or workers. |
 | `temporal_sticky_cache_total_forced_eviction` | The cache is too small. Workflows replay too frequently. |
 
+## Check yourself
+
+<details>
+<summary>1. What is the difference between a workflow and an activity?</summary>
+
+The workflow decides the sequence of steps, and it must be deterministic. The activity does the real work, for example an API call, and Temporal retries it.
+</details>
+
+<details>
+<summary>2. Why must workflow code not call <code>time.Now()</code> or make a random UUID?</summary>
+
+After a crash, a worker replays the workflow code from the history. The replay must make the same decisions. Use the SDK functions, which give the recorded values.
+</details>
+
+<details>
+<summary>3. The activity charged the card, but the worker crashed before it reported the result. What occurs, and what protects the customer?</summary>
+
+The `StartToClose` timeout expires, and Temporal retries the activity on a different worker. An idempotency key that stays the same for each retry, for example the `order_id`, prevents a second charge.
+</details>
+
+<details>
+<summary>4. A declined card must not get a retry. How do you tell Temporal?</summary>
+
+Throw a non-retryable application error, or add the error type to `NonRetryableErrorTypes`. The workflow then gets the error and can run compensation.
+</details>
+
 ## Related
 
 - [07. Multi-step processes](../patterns/07-multi-step-processes.md)

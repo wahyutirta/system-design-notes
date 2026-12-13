@@ -114,6 +114,32 @@ Order in each message group (`MessageGroupId`). Deduplication in a 5-minute inte
 - After you fix the cause, you can move the messages from the DLQ back to the source queue (DLQ redrive).
 - Set the DLQ retention longer than the source queue retention.
 
+## Check yourself
+
+<details>
+<summary>1. How does a consumer acknowledge an SQS message?</summary>
+
+It deletes the message. If it does not delete it before the visibility timeout ends, the message becomes visible again, and another consumer gets it.
+</details>
+
+<details>
+<summary>2. A job takes 10 minutes, and the visibility timeout is 30 seconds. What goes wrong, and what is the fix?</summary>
+
+Other consumers get the same message while the first consumer still works. Extend the timeout while the work continues (`ChangeMessageVisibility`), or set a longer timeout.
+</details>
+
+<details>
+<summary>3. The events of each user must stay in sequence. Which queue type and which field?</summary>
+
+A FIFO queue, with the `user_id` as the `MessageGroupId`.
+</details>
+
+<details>
+<summary>4. A message is larger than the maximum message size. What do you do?</summary>
+
+Store the data in S3, and send a reference in the message. The Extended Client Library can do this for you.
+</details>
+
 ## Related
 
 - [Message queues](../concepts/message-queues.md)

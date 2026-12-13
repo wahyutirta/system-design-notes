@@ -47,6 +47,20 @@ Make the picture with `scripts/pictures/problems.py`. See "Pictures" in CONTRIBU
 
 - Question? (Short answer.)
 
+## Check yourself
+
+<details>
+<summary>1. A question that tests the main idea of this note?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
+<details>
+<summary>2. A question about a trade-off or a failure case?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
 ## Related
 
 - [Cheatsheet](../cheatsheet.md)

@@ -26,6 +26,27 @@
 
 Ask the interviewer for the scale: daily active users, uploads each day, average video size.
 
+## Back-of-the-envelope estimate
+
+The numbers below are assumptions for practice, not real YouTube numbers. Round them, and say each step aloud.
+
+| Quantity | Assumption | Calculation | Result |
+|---|---|---|---|
+| Uploads | 500,000 videos each day | 500,000 / 86,400 s | Approximately 6 uploads/s (20/s at the peak) |
+| Storage | 500 MB for each upload, and the transcoded copies use the same size again | 500,000 × 500 MB × 2 | 500 TB each day, approximately 180 PB each year |
+| Views | 100 million daily users watch 5 videos each | 500 million / 86,400 s | Approximately 6,000 views/s (20,000/s at the peak) |
+| Read/write ratio | | 500 million views / 500,000 uploads | 1,000 : 1 |
+| Viewers at the same time | Each view lasts 5 minutes | 500 million × 5 min / 1,440 min | Approximately 1.7 million |
+| Egress (video data out) | 5 Mbit/s for each stream | 1.7 million × 5 Mbit/s | Approximately 9 Tbit/s |
+
+**What the numbers tell you:**
+
+- **9 Tbit/s of video:** No group of app servers can send this. A CDN must serve the video ([04. Large blobs](../patterns/04-large-blobs.md)).
+- **1,000 reads for each write:** Cache the metadata, and use read replicas ([01. Scale reads](../patterns/01-scale-reads.md)).
+- **6 uploads/s:** The upload API is small. The work is in the transcoding, so scale the workers, not the API.
+- **6,000 view-count writes/s:** Batch them ([02. Scale writes](../patterns/02-scale-writes.md)).
+- **180 PB each year:** Object storage only. Move old videos that nobody watches to a cheaper storage class.
+
 ## Patterns that this problem uses
 
 | Requirement | Pattern | Design |
@@ -82,7 +103,37 @@ Keep `video_stats` separate from `videos`. The stats change very frequently, but
 - How do you serve old videos that nobody watches? (The CDN does not hold them. The CDN gets them from S3 when a user requests them.)
 - How do you prevent count fraud? (Remove duplicate views from the same user in a short time.)
 
+## Check yourself
+
+<details>
+<summary>1. Why must the video bytes never go through the API servers?</summary>
+
+Uploads are large and slow, and viewing needs terabits each second. The API servers handle only metadata and URLs. Uploads go directly to object storage, and viewers get the video from the CDN.
+</details>
+
+<details>
+<summary>2. Why divide a video into segments of a few seconds?</summary>
+
+Workers can transcode the segments in parallel, and a failure retries only one segment. The player can also change the resolution at each segment when the bandwidth changes.
+</details>
+
+<details>
+<summary>3. Why keep <code>video_stats</code> in a table separate from <code>videos</code>?</summary>
+
+The stats change all the time, but the video metadata changes rarely. If they are separate, the cache for `videos` stays valid for longer.
+</details>
+
+<details>
+<summary>4. A popular video gets 50,000 views each second. How do you count them?</summary>
+
+Send each view to a queue. Workers add the views in memory and write one update each few seconds. For one very hot video, use a sharded counter: N counter rows that a read adds together.
+</details>
+
 ## Related
 
 - [Cheatsheet](../cheatsheet.md)
 - [Message queues](../concepts/message-queues.md): the queue between S3 and the transcode workers.
+
+## Sources
+
+- Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)

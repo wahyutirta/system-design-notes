@@ -230,6 +230,32 @@ Algorithm names differ between tools. Examples:
 - NGINX: round robin, least connections, IP hash, hash with a `consistent` option, and random with two choices.
 - Envoy: weighted round robin, least request (power of two choices when all weights are equal), ring hash and Maglev (both consistent hashing).
 
+## Check yourself
+
+<details>
+<summary>1. Your services talk with gRPC. Why can an L4 load balancer give an unequal load?</summary>
+
+gRPC sends many requests on one long-lived connection. L4 selects a server only when the connection opens, so all requests on it go to one server. L7 balances each request.
+</details>
+
+<details>
+<summary>2. With <code>hash(key) mod N</code>, you add one cache server. What occurs, and what is the fix?</summary>
+
+Almost all keys move to a different server, so the cache is almost empty. Consistent hashing moves only approximately 1/N of the keys.
+</details>
+
+<details>
+<summary>3. Why is it a bad idea to make the health check fail when the database is slow?</summary>
+
+All servers use the same database, so all fail the check at the same time. The load balancer then removes all servers, and the full system stops.
+</details>
+
+<details>
+<summary>4. Does a load balancer in front of the database servers scale writes?</summary>
+
+No. All writes go to the primary, or to the shard that owns the key. Route each write by its shard key. A load balancer can only spread reads across replicas.
+</details>
+
 ## Related
 
 - [01. Scale reads](../patterns/01-scale-reads.md)

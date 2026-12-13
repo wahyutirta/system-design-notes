@@ -60,6 +60,20 @@ Defaults can change. Add the source for each value.
 |---|---|---|
 | | | |
 
+## Check yourself
+
+<details>
+<summary>1. A question that tests the main idea of this note?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
+<details>
+<summary>2. A question about a trade-off or a failure case?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
 ## Related
 
 - [Pattern that uses this technology](../patterns/NN-pattern-name.md)

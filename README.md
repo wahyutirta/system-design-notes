@@ -12,7 +12,8 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 4. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
 5. For a deep dive into one tool (for example, Temporal), read `technologies/`.
 6. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
-7. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
+7. At the end of each note, answer the "Check yourself" questions before you open the answers. If you cannot answer one, read its section again.
+8. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
 
 ## Contents
 

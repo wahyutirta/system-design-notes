@@ -251,6 +251,32 @@ This is the same problem as a hot key in a shard. See [02. Scale writes](../patt
 
 Tool details: [Kafka](../technologies/kafka.md), [RabbitMQ](../technologies/rabbitmq.md), [Amazon SQS](../technologies/sqs.md).
 
+## Check yourself
+
+<details>
+<summary>1. Your queue gives at-least-once delivery. What must the consumer do?</summary>
+
+Be idempotent. A crash before the ack makes the queue deliver the message again, so the work can run two times.
+</details>
+
+<details>
+<summary>2. A deposit and a withdrawal of user 42 must stay in sequence. How?</summary>
+
+Use `user_id` as the partition key. Both messages go to the same partition, and one consumer processes them in sequence.
+</details>
+
+<details>
+<summary>3. A topic has 6 partitions. You start 10 consumers in one group. What occurs?</summary>
+
+Only 6 consumers get a partition. The other 4 do nothing. Create enough partitions for the future peak.
+</details>
+
+<details>
+<summary>4. One message always fails, and it blocks all the messages behind it. What do you do?</summary>
+
+Retry it a few times with a delay. Then move it to a dead-letter queue, alert, fix the cause, and redrive it.
+</details>
+
 ## Related
 
 - [05. Manage long-running tasks](../patterns/05-long-running-tasks.md)

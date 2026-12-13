@@ -141,6 +141,32 @@ Some frameworks do this for you, for example Spring for Apache Kafka, and Kafka 
 - Add consumers up to the number of partitions. After that, add partitions, or use share groups.
 - Kafka can also limit the rate of each client (quotas).
 
+## Check yourself
+
+<details>
+<summary>1. How does a Kafka consumer acknowledge a message?</summary>
+
+It commits its offset for the partition. After a crash, the next consumer of the partition starts from the last committed offset.
+</details>
+
+<details>
+<summary>2. Kafka transactions give exactly-once. Does that protect a payment that the consumer makes?</summary>
+
+No. Exactly-once applies only when the input and the output are both Kafka topics. A payment is outside Kafka, so it still needs an idempotency key.
+</details>
+
+<details>
+<summary>3. One poison message blocks a partition. What is the usual design?</summary>
+
+The consumer catches the error, writes the message to a retry topic or a dead-letter topic, commits the offset, and continues.
+</details>
+
+<details>
+<summary>4. You need more consumers than partitions for a job queue. What are the options?</summary>
+
+Add partitions (some keys move to a different partition), or use share groups. Share groups do not keep the order in a partition.
+</details>
+
 ## Related
 
 - [Message queues](../concepts/message-queues.md)

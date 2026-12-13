@@ -272,6 +272,32 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 
 The cache has no more space. Set a memory limit and an eviction policy. See [Eviction policies](#eviction-policies).
 
+## Check yourself
+
+<details>
+<summary>1. Reads are 100 times more than writes. Which caching pattern is the default, and what does a write do?</summary>
+
+Cache-aside for reads. A write updates the database first, and then deletes the cache key. The next read loads the new value.
+</details>
+
+<details>
+<summary>2. Why delete the key on a write, and not update it?</summary>
+
+Two concurrent writes can update the cache in the wrong sequence, and the cache then keeps the old value. A delete is safer, because the next read loads the latest value from the database.
+</details>
+
+<details>
+<summary>3. Write-behind makes writes very fast. What is the risk?</summary>
+
+The app gets OK before the database has the data. If the cache fails before the worker writes the batch, the data is lost. Use it only where some loss is acceptable.
+</details>
+
+<details>
+<summary>4. One celebrity post gets 1 million reads each second. Why does sharding the cache not help, and what does?</summary>
+
+One key is always on one shard, so one node gets all the reads. Keep copies of the key on many nodes, add a small local cache in each app server, or serve it from a CDN.
+</details>
+
 ## Related
 
 - [01. Scale reads](../patterns/01-scale-reads.md)

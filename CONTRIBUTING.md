@@ -76,6 +76,16 @@ Each note starts with the same sections, in this sequence:
 
 Then write the details (how it works, options, trade-offs). A sample problem uses different bullets in "Why?": "Why interviewers ask it", "What it tests" and "Simple idea".
 
+A pattern ends with an **Interview tip**: numbered steps that tell what to say, in sequence, and an **Example answer** with real numbers.
+
+### Check yourself
+
+Each note has a "Check yourself" section before "Related". It helps the reader test their memory before they read the answer.
+
+- Write 3 or 4 questions. Ask about the main idea, a trade-off and a failure case. A good question has a concrete situation: "A worker crashes in the middle of a job. What occurs?"
+- Put each answer in a `<details>` block, so that it stays hidden until the reader opens it.
+- Keep each answer to 1 to 3 sentences. Link to the section that explains it, if necessary.
+
 Copy each new "Simple idea" to [cheatsheet.md](cheatsheet.md).
 
 ## Generic or tool-specific
@@ -139,7 +149,7 @@ Keep a table for reference data that does not need a picture, for example a list
 
 - [ ] The note follows the writing rules.
 - [ ] The note starts with the sections in "Note structure" for its file type.
-- [ ] A pattern has an interview tip. A concept or technology has "How to introduce it?". Each note has related links.
+- [ ] A pattern has an interview tip with an example answer. A concept or technology has "How to introduce it?". Each note has "Check yourself" and related links.
 - [ ] Facts that can change have a source.
 - [ ] `README.md` has a link to the note.
 - [ ] `glossary.md` has each new technical name.

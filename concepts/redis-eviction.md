@@ -78,6 +78,32 @@ Each policy name has two parts:
 - Monitor the `evicted_keys` count in `INFO stats`.
 - If `evicted_keys` increases quickly, the cache is too small, or the policy is wrong.
 
+## Check yourself
+
+<details>
+<summary>1. What is the difference between expiration and eviction?</summary>
+
+Expiration removes a key when its TTL ends, also when memory is not full. Eviction removes keys because memory is full, and the policy decides which keys.
+</details>
+
+<details>
+<summary>2. You use open-source Redis as a cache and set nothing. What occurs when the memory is full?</summary>
+
+On a 64-bit system, there is no memory limit, so Redis grows until the server runs out of memory. Set `maxmemory`, and also a policy, for example `allkeys-lru`. With `maxmemory` and the default policy `noeviction`, writes get an error when the memory is full.
+</details>
+
+<details>
+<summary>3. A nightly batch job reads millions of keys one time, and the hit ratio falls. Which policy helps?</summary>
+
+`allkeys-lfu`. LRU keeps the keys that the batch job read last. LFU keeps the keys with the most requests, so the popular keys stay.
+</details>
+
+<details>
+<summary>4. You use `volatile-lru`, but no key has a TTL. What occurs when the memory is full?</summary>
+
+Redis has no key that it can remove. It rejects writes, the same as `noeviction`.
+</details>
+
 ## Related
 
 - [Caching and caching patterns](cache.md)

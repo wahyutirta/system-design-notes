@@ -30,7 +30,25 @@ Tell the problem in 1 or 2 sentences. Give examples.
 
 ## Interview tip
 
-Tell what to say first, and what to say next.
+1. **First thing to say,** for example the numbers that show the problem.
+2. **The simplest solution,** and when it is not sufficient.
+3. **The next step,** and its cost.
+
+**Example answer:** "A short answer, as you say it in the interview, with real numbers."
+
+## Check yourself
+
+<details>
+<summary>1. A question that tests the main idea of this note?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
+
+<details>
+<summary>2. A question about a trade-off or a failure case?</summary>
+
+The answer, in 1 to 3 sentences.
+</details>
 
 ## Related
 
