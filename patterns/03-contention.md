@@ -23,26 +23,44 @@ Examples:
 
 Start here. Use a distributed solution only when the data must be on different nodes.
 
-| Method | How it works | Use it when |
-|---|---|---|
-| Conditional write | `UPDATE seats SET available = available - 1 WHERE id = 42 AND available > 0;` If 0 rows change, the request failed. | The check and the change are in one row. |
-| Row lock (pessimistic) | `SELECT ... FOR UPDATE` in a transaction. Other transactions wait until the lock is released. | Contention is high, or the logic has many steps. |
-| Optimistic concurrency | Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 5;` If 0 rows change, read the row again and retry. | Contention is low, and conflicts are rare. |
+### Conditional write
 
-Two users try to buy the last seat with a conditional write. The database runs the check and the change as one step, so only one user is successful:
+![Conditional write: two users update the last seat, and only the first update changes a row](../images/patterns/conditional-write.svg)
 
-```mermaid
-sequenceDiagram
-    participant A as User A
-    participant B as User B
-    participant D as Database
-    Note over D: Seat 42, available = 1
-    A->>D: UPDATE ... WHERE id = 42 AND available > 0
-    D-->>A: 1 row changed, success
-    B->>D: UPDATE ... WHERE id = 42 AND available > 0
-    D-->>B: 0 rows changed, sold out
-    Note over D: Seat 42, available = 0
-```
+`UPDATE seats SET available = available - 1 WHERE id = 42 AND available > 0;` If 0 rows change, the request failed.
+
+| Pros | Cons |
+|---|---|
+| One statement. No lock stays open. | It works only when the check and the change are in one row. |
+| Very fast. |  |
+
+**Use it when:** The check and the change are in one row.
+
+### Row lock (pessimistic)
+
+![Row lock: user B waits until user A commits](../images/patterns/row-lock.svg)
+
+`SELECT ... FOR UPDATE` in a transaction. Other transactions wait until the lock is released.
+
+| Pros | Cons |
+|---|---|
+| Works for logic with many steps. | Other users wait, so throughput is lower. |
+| No retries: each user waits for their turn. | Two transactions can wait for each other (deadlock). |
+
+**Use it when:** Contention is high, or the logic has many steps.
+
+### Optimistic concurrency
+
+![Optimistic concurrency: both users read version 5, and only the first update with version 5 succeeds](../images/patterns/optimistic-concurrency.svg)
+
+Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 5;` If 0 rows change, read the row again and retry.
+
+| Pros | Cons |
+|---|---|
+| No locks, and nobody waits. | With many conflicts, users retry again and again. |
+| Fast when conflicts are rare. |  |
+
+**Use it when:** Contention is low, and conflicts are rare.
 
 **Reservation with a TTL:**
 

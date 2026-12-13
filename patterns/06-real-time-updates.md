@@ -14,12 +14,57 @@ The client must see new data soon after it changes on the server. Examples: chat
 
 ## Solution: select a method
 
-| Method | How it works | Use it when |
-|---|---|---|
-| Polling | The client sends a request every N seconds. | Updates are not frequent, and a delay of some seconds is acceptable. This is the simplest method. |
-| Long polling | The server holds the request open until new data comes or a timeout occurs. | You need a shorter delay, but you cannot add new infrastructure. |
-| SSE (server-sent events) | The server sends events to the client on one HTTP connection. Data goes in one direction only. The browser reconnects automatically. | Data goes from the server to the client only: feeds, notifications, job status, live scores. |
-| WebSocket | One persistent, two-way connection. | Data goes in two directions at high frequency: chat, games, documents that many users edit together. |
+### Polling
+
+![Polling: the client asks the server again and again at a fixed interval](../images/patterns/polling.svg)
+
+The client sends a request every N seconds.
+
+| Pros | Cons |
+|---|---|
+| The simplest method. | The delay is up to N seconds. |
+| Works with any server and any client. | Most requests get no news, so the server does work for nothing. |
+
+**Use it when:** Updates are not frequent, and a delay of some seconds is acceptable. This is the simplest method.
+
+### Long polling
+
+![Long polling: the server holds each request open until news comes or a timeout](../images/patterns/long-polling.svg)
+
+The server holds the request open until new data comes or a timeout occurs.
+
+| Pros | Cons |
+|---|---|
+| A shorter delay than polling. | Each waiting client holds one open request. |
+| Plain HTTP. No new infrastructure. | The client must send a new request after each answer. |
+
+**Use it when:** You need a shorter delay, but you cannot add new infrastructure.
+
+### SSE (server-sent events)
+
+![SSE: one open HTTP connection, and the server sends events to the client](../images/patterns/sse.svg)
+
+The server sends events to the client on one HTTP connection. Data goes in one direction only. The browser reconnects automatically.
+
+| Pros | Cons |
+|---|---|
+| Simple: plain HTTP. | One direction only: server to client. |
+| The browser reconnects automatically, and can send the last event ID. | Each client holds one long-lived connection. |
+
+**Use it when:** Data goes from the server to the client only: feeds, notifications, job status, live scores.
+
+### WebSocket
+
+![WebSocket: after an HTTP upgrade, both sides send messages on one connection](../images/patterns/websocket.svg)
+
+One persistent, two-way connection.
+
+| Pros | Cons |
+|---|---|
+| Two-way. | The connections are stateful, so they are more difficult to scale and to load balance. |
+| Very little overhead for each message. | You must handle reconnects yourself. |
+
+**Use it when:** Data goes in two directions at high frequency: chat, games, documents that many users edit together.
 
 ## Problem: the update is on a different server
 
@@ -31,12 +76,7 @@ The server that holds the user's connection is frequently not the server that ge
 2. When the data changes, the service publishes a message to that channel.
 3. The connection server gets the message and sends it to the user.
 
-```mermaid
-flowchart LR
-    SVC[Service that changes data] -->|publish to user channel| PS[(Pub/Sub)]
-    PS -->|message| CS[Connection server]
-    CS -->|SSE or WebSocket| U[User]
-```
+![Pub/sub: the service publishes to the user's channel, and the connection server sends the change to the user](../images/patterns/pubsub.svg)
 
 ## Also know
 

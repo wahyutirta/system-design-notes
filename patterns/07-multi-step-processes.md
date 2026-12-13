@@ -18,15 +18,7 @@ Example: an online order.
 
 If the inventory reservation fails, the compensation steps undo the completed steps in reverse sequence:
 
-```mermaid
-flowchart LR
-    O[Create the order] --> P[Charge the card]
-    P --> R[Reserve the inventory]
-    R --> S[Ship the item]
-    S --> E[Send the email]
-    R -.->|fails| RF[Refund the card]
-    RF -.-> CO[Cancel the order]
-```
+![Saga: the order fails at the inventory step, and the card is refunded and the order is cancelled](../images/patterns/saga.svg)
 
 ## Why?
 

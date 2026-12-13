@@ -25,22 +25,7 @@ Let the client send the file directly to object storage (for example, S3). The a
 5. Object storage sends an event notification (for example, to [SQS](../technologies/sqs.md), SNS or Lambda) when the upload is complete.
 6. A worker sets `status = uploaded` and starts the next processing step.
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant A as API
-    participant DB as Metadata DB
-    participant S3 as Object storage
-    participant Q as Queue
-    participant W as Worker
-    C->>A: Request upload URL
-    A->>DB: Write row with status pending
-    A-->>C: Presigned URL
-    C->>S3: Upload file directly
-    S3->>Q: Event notification
-    Q->>W: Message
-    W->>DB: Set status uploaded
-```
+![Upload flow: the client gets a presigned URL from the API and uploads directly to object storage](../images/patterns/upload-flow.svg)
 
 ### Large files: multipart upload
 

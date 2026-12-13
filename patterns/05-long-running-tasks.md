@@ -32,24 +32,7 @@ If the task is complete in less than approximately 1 second, keep it synchronous
 
 **Job status values:** `pending` → `running` → `done` or `failed`.
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant A as API
-    participant Q as Queue
-    participant W as Worker
-    participant D as Database
-    C->>A: Start the job
-    A->>D: Save the job, status pending
-    A->>Q: Job message
-    A-->>C: 202 Accepted, job ID
-    Q->>W: Job message
-    W->>D: Status running
-    Note over W: Do the slow work
-    W->>D: Result, status done
-    C->>A: Get the status
-    A-->>C: Status done, result
-```
+![The API saves the job and answers immediately; a worker does the slow work later](../images/patterns/async-job.svg)
 
 ### Why this design is good
 

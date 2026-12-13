@@ -20,27 +20,43 @@ If the dataset is small, a simple query with a latitude/longitude bounding box c
 
 ## Geospatial index types
 
-| Index | How it works | Good for |
-|---|---|---|
-| Geohash | Encodes latitude and longitude into one string. Near points usually have the same prefix, so a usual B-tree index can find them. | Simple storage in any database or in Redis. |
-| Quadtree | Divides the map into 4 cells, and divides each cell again where there are many points. | Data with density that is not equal, for example city areas and rural areas. |
-| R-tree | Puts near objects into bounding rectangles. | Shapes and areas, not only points. PostGIS uses this method through a GiST index. |
+### Geohash
 
-A quadtree divides only the cells with many points:
+![Geohash: a grid of named cells; search the user's cell and its 8 neighbors](../images/patterns/geohash.svg)
 
-```mermaid
-flowchart TD
-    M[Full map] --> NW[North-west cell: city, many points]
-    M --> NE[North-east cell: few points]
-    M --> SW[South-west cell: few points]
-    M --> SE[South-east cell: few points]
-    NW --> NW1[Smaller cell]
-    NW --> NW2[Smaller cell]
-    NW --> NW3[Smaller cell]
-    NW --> NW4[Smaller cell]
-```
+Encodes latitude and longitude into one string. Near points usually have the same prefix, so a usual B-tree index can find them.
 
-**Geohash edge problem:** Two near points can be in different cells. Thus, also search the 8 adjacent cells.
+| Pros | Cons |
+|---|---|
+| Simple storage in any database or in Redis. | Two near points can be in different cells. Thus, also search the 8 adjacent cells. |
+| One string column and a usual index. | All cells have the same size, also where there are few points. |
+
+**Use it when:** You need simple storage in any database or in Redis.
+
+### Quadtree
+
+![Quadtree: small cells in the dense city area, big cells in the countryside](../images/patterns/quadtree.svg)
+
+Divides the map into 4 cells, and divides each cell again where there are many points.
+
+| Pros | Cons |
+|---|---|
+| The cell size follows the density of the data. | More complex to build, and to update when points move. |
+
+**Use it when:** Data with density that is not equal, for example city areas and rural areas.
+
+### R-tree
+
+![R-tree: near objects grouped in bounding rectangles; the search opens only the rectangles it touches](../images/patterns/r-tree.svg)
+
+Puts near objects into bounding rectangles.
+
+| Pros | Cons |
+|---|---|
+| Works for shapes and areas, not only points. | More complex than a geohash. You usually use it through a database, not build it yourself. |
+| PostGIS uses this method through a GiST index. |  |
+
+**Use it when:** Shapes and areas, not only points.
 
 ## Tools
 

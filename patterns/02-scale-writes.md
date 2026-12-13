@@ -35,20 +35,31 @@ One database server has a maximum write rate. Read replicas do not help, because
 
 Each shard holds one part of the data. Each shard is on a different server.
 
-```mermaid
-flowchart LR
-    A[App servers] --> R{"hash(user_id) mod 3"}
-    R -->|0| S0[(Shard 0)]
-    R -->|1| S1[(Shard 1)]
-    R -->|2| S2[(Shard 2)]
-```
-
 **Select a shard method:**
 
-| Method | How it works | Advantage | Disadvantage |
-|---|---|---|---|
-| Hash sharding | `shard = hash(user_id) mod N` | The data spreads equally across the shards. | A range query (for example, "all orders in May") must go to all shards. |
-| Range sharding | Each shard holds a range of keys, for example user IDs 1 to 1,000,000. | Range queries go to one shard. | New data frequently goes to the same shard (hot shard). |
+#### Hash sharding
+
+![Hash sharding: the router hashes user_id and sends each user to one of 3 shards](../images/patterns/hash-sharding.svg)
+
+`shard = hash(user_id) mod N`. The same key always goes to the same shard, and neighbor keys go to different shards.
+
+| Pros | Cons |
+|---|---|
+| The data spreads equally across the shards. | A range query (for example, "all orders in May") must go to all shards. |
+
+**Use it when:** Most queries find data by one key, for example `user_id`.
+
+#### Range sharding
+
+![Range sharding: each shard holds a range of IDs, and all new IDs go to the last shard](../images/patterns/range-sharding.svg)
+
+Each shard holds a range of keys, for example user IDs 1 to 1,000,000.
+
+| Pros | Cons |
+|---|---|
+| Range queries go to one shard. | New data frequently goes to the same shard (hot shard). |
+
+**Use it when:** Range queries are frequent, and new data does not all have the newest keys.
 
 **Rules for the shard key:**
 
