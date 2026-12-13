@@ -49,6 +49,12 @@ A worker is a process that takes jobs from a queue and runs them. Inside a worke
 **Formula for I/O-bound work:** threads ≈ cores × (1 + wait time / compute time).
 Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 40 threads.
 
+![CPU-bound threads keep each core busy, so a fifth thread only waits; I/O-bound threads wait 90% of the time, so 10 threads share one core](../images/concepts/cpu-vs-io.svg)
+
+**Why the formula works:** A thread that waits for I/O does not use the core. While one thread waits, other threads can compute. With 10 ms compute and 90 ms wait, one thread uses the core 10% of the time. Thus, 10 threads keep one core busy.
+
+**The formula gives a start value, not a final value.** The downstream service also has a limit. Example: 40 threads that each hold a database connection need 40 connections. Measure, and then adjust.
+
 **Python note:** In the default CPython build, the GIL lets only one thread run Python code at a time. For CPU-bound work in Python, use processes, not threads.
 
 ## Thread pool
@@ -100,6 +106,32 @@ These topics are in [Message queues](message-queues.md):
 | Job that fails too many times | Moves to a DLQ | The retry policy stops. The workflow gets the error. |
 
 For Temporal details, see [Temporal: Workers and threads](../technologies/temporal.md#workers-and-threads).
+
+## Check yourself
+
+<details>
+<summary>1. A worker transcodes video on an 8-core server. How many threads do you give it, and why?</summary>
+
+Approximately 8. Transcoding is CPU-bound, so each thread uses a core all the time. More threads only add context switches.
+</details>
+
+<details>
+<summary>2. Each request computes for 20 ms and waits 180 ms for an API. The server has 2 cores. How many threads?</summary>
+
+2 × (1 + 180 / 20) = 2 × 10 = 20 threads. Then check that the API and the database can accept 20 calls at the same time.
+</details>
+
+<details>
+<summary>3. Why does a worker pull jobs, and not get jobs pushed to it?</summary>
+
+A worker pulls a job only when it has a free slot. Thus, a busy worker never gets more work than it can do. This gives backpressure automatically.
+</details>
+
+<details>
+<summary>4. All threads of a service wait for one slow downstream service. What are the fixes?</summary>
+
+A timeout on each call, a circuit breaker for the slow service, and a separate thread pool (bulkhead) for each downstream service.
+</details>
 
 ## Related
 

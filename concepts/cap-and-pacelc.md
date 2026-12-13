@@ -44,6 +44,10 @@ A network partition can always occur, so you must accept P. During a partition, 
 - **CP:** The system rejects some requests, so that it does not give stale data. Example: a replica that cannot reach the primary returns an error.
 - **AP:** The system answers all requests, but some answers can be stale. Example: a replica that cannot reach the primary continues to serve its old data.
 
+![CAP during a network partition: the CP replica returns an error, and the AP replica returns the old value](../images/concepts/cap-partition.svg)
+
+**Why "CA" is not a real option:** A system on more than one node cannot stop network failures. Thus, "select 2 of 3" is not correct. The real question is: during a partition, which do you give up, C or A?
+
 **Note:** The C in CAP is not the C in ACID.
 
 - CAP consistency means that all nodes show the same latest data (linearizability).
@@ -79,6 +83,26 @@ From strongest to weakest:
 | Ticket booking, bank balance, inventory | Consistency | Stale data can cause a double sale or a negative balance. |
 | Social feed, likes, view count | Availability and low latency | Data that is some seconds old is acceptable. |
 | User profile after an edit | Read-your-writes | The user must see the change immediately. Other users can see it some seconds later. |
+
+## Check yourself
+
+<details>
+<summary>1. During a network partition, a replica cannot reach the primary. A user reads from it. What are the two possible answers?</summary>
+
+CP: the replica returns an error, so it never shows stale data. AP: the replica returns its old value, so the user gets an answer, but it can be stale.
+</details>
+
+<details>
+<summary>2. Why does PACELC matter more than CAP in most daily operation?</summary>
+
+Network partitions are rare, but replication lag occurs all the time. PACELC adds the normal case: select low latency (asynchronous replicas, maybe stale) or consistency (synchronous replicas, slower writes).
+</details>
+
+<details>
+<summary>3. Design a ticket site. Which features need consistency, and which can be available but stale?</summary>
+
+The seat booking and the payment need consistency, because stale data can sell one seat two times. The event description, the list of events and the review count can be stale for some seconds.
+</details>
 
 ## Related
 

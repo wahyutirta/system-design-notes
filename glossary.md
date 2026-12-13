@@ -64,6 +64,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Exchange (RabbitMQ)](technologies/rabbitmq.md#main-parts) | A component that gets messages from producers and routes them to queues. |
 | Expiration | The cache removes a key because its TTL is complete. |
 | [Exponential backoff](concepts/retries.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
+| [Failover](concepts/replication.md#failover) | A replica becomes the new primary when the primary fails. |
 | [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
 | Fan-out | One job creates many smaller jobs. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number that increases with each new lock. The database rejects writes with an older number. |
@@ -83,6 +84,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
 | [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
 | Latency | The time between a request and its response. |
+| [Leader lease](concepts/replication.md#prevent-split-brain) | The primary holds a lease for a short time and renews it again and again. If it cannot renew it, it stops accepting writes. |
 | [Least connections](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends the new request to the server with the fewest active connections. |
 | [LFU (least frequently used)](concepts/cache.md#eviction-policies) | An eviction method that removes the key with the fewest requests. |
 | [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
@@ -118,6 +120,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Pub/sub (publish/subscribe)](concepts/message-queues.md#multiple-consumers) | Senders publish messages to a channel. All subscribers of that channel get the messages. |
 | Quadtree | A tree that divides a map into 4 cells, and divides each cell again where there are many points. |
 | Queue | A buffer that holds messages until a worker processes them. |
+| [Quorum](concepts/replication.md#leaderless) | The number of nodes that must answer before a read or a write is successful, usually a majority. |
 | [Quorum queue (RabbitMQ)](technologies/rabbitmq.md#queue-types) | A replicated, durable queue type that uses the Raft consensus algorithm. |
 | R-tree | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
@@ -142,6 +145,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
+| [Split brain](concepts/replication.md#prevent-split-brain) | Two nodes think that they are the primary, and both accept writes. |
 | [SSE (server-sent events)](patterns/06-real-time-updates.md) | The server sends events to the client on one HTTP connection, in one direction. |
 | Stale data | Data that is older than the latest write. |
 | [Stateless server](concepts/load-balancing.md#sticky-sessions) | A server that keeps no user data in its memory between requests, so any server can serve any request. |

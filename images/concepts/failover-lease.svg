@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 556" width="1000" height="556" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Failover without split brain</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="554" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Failover without split brain</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The new primary starts only after the lease of the old primary ends.</text>
+<line x1="200.0" y1="148" x2="200.0" y2="506" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="395.0" y1="148" x2="395.0" y2="506" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="590.0" y1="148" x2="590.0" y2="506" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="73.80000000000001" y="169" width="252.39999999999998" height="30" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+<text x="200.0" y="189.0" font-size="13" fill="#15803D" font-weight="600" text-anchor="middle">primary, lease until 10:00:10</text>
+<line x1="230.0" y1="232" x2="386.0" y2="232" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr-async)"/>
+<circle cx="216.0" cy="232.0" r="12" fill="#7C3AED" stroke="white" stroke-width="3"/><text x="216.0" y="236.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="308.0" y="223.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Renew the lease</text>
+<rect x="115.0" y="267" width="365.0" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="297.5" y="287.0" font-size="13" fill="#B91C1C" font-weight="700" text-anchor="middle">network partition</text>
+<rect x="39.599999999999994" y="315" width="320.79999999999995" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="200.0" y="335.0" font-size="13" fill="#B91C1C" font-weight="600" text-anchor="middle">cannot renew: stops writes at 10:00:10</text>
+<line x1="560.0" y1="378" x2="404.0" y2="378" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr-async)"/>
+<circle cx="574.0" cy="378.0" r="12" fill="#7C3AED" stroke="white" stroke-width="3"/><text x="574.0" y="382.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="482.0" y="369.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Lease expired? Elect me</text>
+<line x1="425.0" y1="428" x2="581.0" y2="428" stroke="#15803D" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-good)"/>
+<circle cx="411.0" cy="428.0" r="12" fill="#15803D" stroke="white" stroke-width="3"/><text x="411.0" y="432.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="503.0" y="419.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">You are the primary: term 2</text>
+<rect x="471.4" y="463" width="237.20000000000005" height="30" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+<text x="590.0" y="483.0" font-size="13" fill="#15803D" font-weight="700" text-anchor="middle">new primary: accepts writes</text>
+<rect x="130.0" y="104" width="140" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="200.0" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Old primary</text>
+<rect x="325.0" y="104" width="140" height="44" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="395.0" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Lock service</text>
+<rect x="520.0" y="104" width="140" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="590.0" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Replica</text><rect x="710" y="120" width="260" height="158" rx="12" fill="white" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 4"/><text x="724.0" y="144.0" font-size="13" fill="#7C3AED" font-weight="700" text-anchor="start">Why wait for the lease</text><text x="724.0" y="164.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">Without the wait, the old primary</text>
+<text x="724.0" y="182.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">and the new primary can accept</text>
+<text x="724.0" y="200.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">writes at the same time (split</text>
+<text x="724.0" y="218.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">brain). A fencing token (the</text>
+<text x="724.0" y="236.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">term) also lets the storage</text>
+<text x="724.0" y="254.0" font-size="13" fill="#0F172A" font-weight="400" text-anchor="start">reject late writes from term 1.</text>
+</svg>

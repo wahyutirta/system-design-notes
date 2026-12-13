@@ -112,3 +112,5 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Google SRE book: Handling overload](https://sre.google/sre-book/handling-overload/) | Retries |
 | [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) | Circuit breakers |
 | [Envoy: Circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) | Circuit breakers |
+| [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication |
+| [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | Replication, 03 |

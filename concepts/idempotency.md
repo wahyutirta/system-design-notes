@@ -59,6 +59,17 @@ The orchestrator can be a queue, a [workflow engine](../patterns/07-multi-step-p
 | Conditional write | The write occurs only if the data is in the expected state. | `UPDATE orders SET status = 'paid' WHERE id = 7 AND status = 'pending'` |
 | Absolute values | Write the final value, not a change to the value. | `SET count = 42`, not `count = count + 1` |
 
+### How an idempotency key works
+
+![Idempotency key: the server saves the key and the result; the retry with the same key gets the stored result, and the card is charged one time](../images/concepts/idempotency-key.svg)
+
+1. The client makes a key one time for the operation, for example `order-7`, and sends it with the request.
+2. The server looks up the key. If the key is new, it saves the key with the status "in progress".
+3. The server does the work, and saves the result with the key.
+4. A retry with the same key finds the key. The server returns the stored result, and does not do the work again.
+
+**Two requests with the same key at the same time:** The second request finds the key with the status "in progress". It must not start the work. It waits, or it gets an error such as HTTP `409`, and retries later. Save the key with a [conditional write](../patterns/03-contention.md#conditional-write) or a unique constraint, so that only one request can save it.
+
 ## Make the key stable
 
 An idempotency key works only if each retry sends the same key.
@@ -83,6 +94,32 @@ Each provider has its own rules. Read them before you design the retries. Stripe
 | [Message queue](message-queues.md) (for example, [Amazon SQS](../technologies/sqs.md)) | The queue delivers the message again after its visibility timeout. | A business ID in the message, for example `order_id` |
 | [Workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) (for example, Temporal) | The engine retries the step after a timeout. | A business ID, or the workflow ID and the step ID. See [Temporal: The payment window](../technologies/temporal.md#the-payment-window-in-temporal). |
 | HTTP client | The client sends the request again after a timeout. | A key that the client makes one time for each operation, and sends in a header |
+
+## Check yourself
+
+<details>
+<summary>1. Is <code>UPDATE accounts SET balance = balance - 10 WHERE id = 1</code> idempotent? How do you make it safe to retry?</summary>
+
+No. Each run removes 10 again. Add an idempotency key: store a unique transaction ID in the same transaction, and skip the update if the ID already exists.
+</details>
+
+<details>
+<summary>2. Why must a retry send the same key, and not a new random key?</summary>
+
+The server finds duplicates by the key. A new key for each attempt looks like a new request, so the server does the work again.
+</details>
+
+<details>
+<summary>3. Two requests with the same key arrive at the same time. What must the server do?</summary>
+
+Only one request can save the key, for example with a unique constraint. The other request sees the status "in progress". It waits or gets an error, and it does not do the work.
+</details>
+
+<details>
+<summary>4. A worker charged a card, and then crashed before it reported the result. What protects the customer?</summary>
+
+An idempotency key that the payment provider stores, for example the order ID. The retry sends the same key, so the provider returns the first result and does not charge again.
+</details>
 
 ## Related
 

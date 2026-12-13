@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 532" width="1000" height="532" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>CAP during a network partition</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="530" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">CAP during a network partition</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The replica cannot reach the primary. It must give an error (CP) or old data (AP).</text>
+<text x="245.0" y="112.0" font-size="15" fill="#475569" font-weight="800" text-anchor="middle">CP: SELECT CONSISTENCY</text>
+<line x1="90.0" y1="174" x2="90.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="245.0" y1="174" x2="245.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="400.0" y1="174" x2="400.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="315.0" y="195" width="170.0" height="30" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="400.0" y="215.0" font-size="13" fill="#EA580C" font-weight="600" text-anchor="middle">x = 5 (new)</text>
+<rect x="160.0" y="243" width="170.0" height="30" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="245.0" y="263.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">x = 4 (old)</text>
+<rect x="160.0" y="291" width="325.0" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="322.5" y="311.0" font-size="13" fill="#B91C1C" font-weight="700" text-anchor="middle">network partition</text>
+<line x1="120.0" y1="354" x2="236.0" y2="354" stroke="#2563EB" stroke-width="3" marker-end="url(#arr-read)"/>
+<circle cx="106.0" cy="354.0" r="12" fill="#2563EB" stroke="white" stroke-width="3"/><text x="106.0" y="358.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="178.0" y="345.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Read x</text>
+<line x1="215.0" y1="404" x2="99.0" y2="404" stroke="#B91C1C" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-bad)"/>
+<circle cx="229.0" cy="404.0" r="12" fill="#B91C1C" stroke="white" stroke-width="3"/><text x="229.0" y="408.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="157.0" y="395.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Error: try later</text>
+<rect x="130.2" y="439" width="229.60000000000002" height="30" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="245.0" y="459.0" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="middle">correct, but not available</text>
+<rect x="31.0" y="130" width="118" height="44" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="90.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Client</text>
+<rect x="186.0" y="130" width="118" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="245.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Replica</text>
+<rect x="341.0" y="130" width="118" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="400.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Primary</text>
+<text x="745.0" y="112.0" font-size="15" fill="#475569" font-weight="800" text-anchor="middle">AP: SELECT AVAILABILITY</text>
+<line x1="590.0" y1="174" x2="590.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="745.0" y1="174" x2="745.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="900.0" y1="174" x2="900.0" y2="482" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="815.0" y="195" width="170.0" height="30" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text x="900.0" y="215.0" font-size="13" fill="#EA580C" font-weight="600" text-anchor="middle">x = 5 (new)</text>
+<rect x="660.0" y="243" width="170.0" height="30" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="745.0" y="263.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">x = 4 (old)</text>
+<rect x="660.0" y="291" width="325.0" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="822.5" y="311.0" font-size="13" fill="#B91C1C" font-weight="700" text-anchor="middle">network partition</text>
+<line x1="620.0" y1="354" x2="736.0" y2="354" stroke="#2563EB" stroke-width="3" marker-end="url(#arr-read)"/>
+<circle cx="606.0" cy="354.0" r="12" fill="#2563EB" stroke="white" stroke-width="3"/><text x="606.0" y="358.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="678.0" y="345.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Read x</text>
+<line x1="715.0" y1="404" x2="599.0" y2="404" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-write)"/>
+<circle cx="729.0" cy="404.0" r="12" fill="#EA580C" stroke="white" stroke-width="3"/><text x="729.0" y="408.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="657.0" y="395.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">x = 4 (stale)</text>
+<rect x="653.0" y="439" width="184.0" height="30" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="745.0" y="459.0" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle">available, but stale</text>
+<rect x="531.0" y="130" width="118" height="44" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="590.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Client</text>
+<rect x="686.0" y="130" width="118" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="745.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Replica</text>
+<rect x="841.0" y="130" width="118" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="900.0" y="157.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Primary</text>
+<line x1="500" y1="100" x2="500" y2="502" stroke="#E2E8F0" stroke-width="2"/>
+</svg>

@@ -110,7 +110,9 @@ The client writes to many nodes and reads from many nodes.
 | No failover: any node can take a write. | Reads and writes go to many nodes. |
 | High availability for writes. | Conflicts are possible, and you must resolve them. |
 
-**Use it when:** High write availability matters more than simple consistency. Example: Cassandra, DynamoDB.
+**Use it when:** High write availability matters more than simple consistency. Examples: Cassandra, ScyllaDB, Riak.
+
+**Do not confuse Dynamo and DynamoDB.** The Dynamo paper (2007) describes a leaderless design. The DynamoDB service is different: each partition has one leader replica, and only the leader accepts writes.
 
 **Leaderless quorum:** With N copies, a write goes to W nodes and a read goes to R nodes. If `W + R > N`, each read includes at least one node with the latest write.
 
@@ -127,12 +129,63 @@ With asynchronous replication, a read can go to a replica before the write gets 
 
 ## Failover
 
-When the primary fails, the system promotes a replica to primary.
+When the primary fails, the system promotes a replica to primary. Failover has three steps:
 
-- With asynchronous replication, the new primary can lack the latest writes. These writes are lost.
-- **Split brain:** Two nodes think that they are the primary, and both accept writes. Fix: use a fencing token, or let a consensus system (for example, etcd or ZooKeeper) select the primary.
+1. **Detect the failure.** The primary does not answer health checks or heartbeats for some seconds.
+2. **Select a new primary.** Usually the replica with the most recent data. A consensus system (for example, etcd or ZooKeeper) makes the selection, so that all nodes agree.
+3. **Send the writes to the new primary.** The clients, the proxy or the DNS record change to the new primary.
+
+### Problems during failover
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Lost writes | With asynchronous replication, the new primary can lack the latest writes of the old primary. | Semi-synchronous replication. Then each confirmed write is on at least one replica. |
+| False failover | The primary is only slow, for example during a long garbage-collection pause. The timeout is too short. | Set the timeout a little longer than the normal pauses. A short timeout causes unnecessary failovers. |
+| Split brain | The old primary is not dead. It is cut off by a network partition, and it continues to accept writes. Now two nodes accept writes. | A leader lease, and a fencing token. See below. |
+
+### Prevent split brain
+
+![Failover without split brain: the old primary stops writes when its lease ends, and only then the replica becomes the primary](../images/concepts/failover-lease.svg)
+
+- **Leader lease:** The primary holds a lease for a short time, for example 10 seconds, and renews it again and again. If it cannot renew the lease, it stops accepting writes. A new primary starts only after the old lease expires.
+- **Fencing token (term):** Each new primary gets a number that is larger than the previous one. The storage and the replicas reject writes with an older number. This also stops a late write from an old primary that was paused.
+- **Quorum:** A primary must reach a majority of the nodes to accept a write. During a partition, only one side can have a majority.
+
+The lease depends on clocks. If the clock of the old primary runs slow, it can think that its lease is still valid. Thus, use the lease together with a fencing token.
+
+## Check yourself
+
+<details>
+<summary>1. A user updates their name, reloads the page, and sees the old name. What occurred, and how do you fix it?</summary>
+
+Replication lag. The read went to an asynchronous replica that did not have the write yet. Fix it with read-your-writes: after a user writes, send the reads of that user to the primary for a short time.
+</details>
+
+<details>
+<summary>2. Why can a failover lose writes?</summary>
+
+With asynchronous replication, the primary confirms a write before a replica has it. If the primary fails, the new primary does not have those writes. Semi-synchronous replication prevents this.
+</details>
+
+<details>
+<summary>3. What is split brain, and what prevents it?</summary>
+
+Two nodes think that they are the primary, and both accept writes. A leader lease, a fencing token and a quorum prevent it.
+</details>
+
+<details>
+<summary>4. With N = 3 copies, which W and R give each read the latest write?</summary>
+
+W + R must be more than N. For example, W = 2 and R = 2. Then each read includes at least one node with the latest write.
+</details>
 
 ## Related
 
 - [01. Scale reads](../patterns/01-scale-reads.md)
 - [CAP and PACELC](cap-and-pacelc.md)
+- [03. Deal with contention](../patterns/03-contention.md#distributed-lock): fencing tokens.
+
+## Sources
+
+- [Amazon DynamoDB: A Scalable, Predictable, Performant, and Fully Managed NoSQL Database Service (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali)
+- [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
