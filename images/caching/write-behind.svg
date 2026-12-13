@@ -66,11 +66,4 @@
 <text x="682" y="224" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">A background worker writes the changed</text>
 <text x="682" y="242" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">keys to the database later, in</text>
 <text x="682" y="260" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">batches.</text>
-<text x="650" y="330" font-size="12" fill="#15803D" font-weight="700" text-anchor="start">GOOD</text>
-<text x="650" y="349" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Very fast writes. Batches decrease the</text>
-<text x="650" y="367" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">load on the database.</text>
-<text x="650" y="399" font-size="12" fill="#B91C1C" font-weight="700" text-anchor="start">WATCH OUT</text>
-<text x="650" y="418" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Data loss if the cache fails before the</text>
-<text x="650" y="436" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">batch. Use it only for data like view</text>
-<text x="650" y="454" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">counts.</text>
 </svg>

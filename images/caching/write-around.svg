@@ -59,9 +59,4 @@
 <text x="661" y="224" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
 <text x="682" y="224" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The next read is a miss. It loads the</text>
 <text x="682" y="242" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">new value like cache-aside.</text>
-<text x="650" y="330" font-size="12" fill="#15803D" font-weight="700" text-anchor="start">GOOD</text>
-<text x="650" y="349" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The cache does not fill with data that</text>
-<text x="650" y="367" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">nobody reads.</text>
-<text x="650" y="399" font-size="12" fill="#B91C1C" font-weight="700" text-anchor="start">WATCH OUT</text>
-<text x="650" y="418" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The first read after each write is slow.</text>
 </svg>

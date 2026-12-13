@@ -57,11 +57,4 @@
 <text x="661" y="242" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
 <text x="682" y="242" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The app puts the value in the cache,</text>
 <text x="682" y="260" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">with a TTL.</text>
-<text x="650" y="330" font-size="12" fill="#15803D" font-weight="700" text-anchor="start">GOOD</text>
-<text x="650" y="349" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The cache holds only data that users ask</text>
-<text x="650" y="367" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">for. If the cache fails, the app still</text>
-<text x="650" y="385" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">works.</text>
-<text x="650" y="417" font-size="12" fill="#B91C1C" font-weight="700" text-anchor="start">WATCH OUT</text>
-<text x="650" y="436" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The first read of each key is slow. The</text>
-<text x="650" y="454" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">app code holds all the cache logic.</text>
 </svg>

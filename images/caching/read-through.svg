@@ -63,11 +63,4 @@
 <text x="661" y="254" font-size="12" fill="white" font-weight="700" text-anchor="middle">4</text>
 <text x="682" y="254" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The cache returns the value to the</text>
 <text x="682" y="272" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">app.</text>
-<text x="650" y="330" font-size="12" fill="#15803D" font-weight="700" text-anchor="start">GOOD</text>
-<text x="650" y="349" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The app code is simple. It never talks to</text>
-<text x="650" y="367" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">the database for reads.</text>
-<text x="650" y="399" font-size="12" fill="#B91C1C" font-weight="700" text-anchor="start">WATCH OUT</text>
-<text x="650" y="418" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">You need a cache layer that can read the</text>
-<text x="650" y="436" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">database. Redis does not do this by</text>
-<text x="650" y="454" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">itself.</text>
 </svg>

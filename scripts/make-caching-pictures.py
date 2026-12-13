@@ -134,8 +134,11 @@ def callout(x, y, w, lines, color):
     return "\n".join(out)
 
 
-def legend(steps, good, bad):
-    """The numbered steps, and the trade-off, on the right."""
+def legend(steps, good=None, bad=None):
+    """The numbered steps on the right.
+
+    good and bad are not drawn: the pros and cons are in the note, under each picture.
+    """
     x0 = 650
     out = [f'<line x1="{x0-25}" y1="105" x2="{x0-25}" y2="{H-30}" stroke="{C["line"]}" stroke-width="2"/>',
            text(x0, 118, "STEPS", 12, C["muted"], 700)]
@@ -146,12 +149,6 @@ def legend(steps, good, bad):
         for j, line in enumerate(textwrap.wrap(s, 38)):
             out.append(text(x0 + 32, y + 18 * j, line, 14, C["ink"]))
         y += 18 * len(textwrap.wrap(s, 38)) + 12
-    y = max(y + 6, 330)
-    for label, color, s in (("GOOD", C["good"], good), ("WATCH OUT", C["bad"], bad)):
-        out.append(text(x0, y, label, 12, color, 700))
-        for j, line in enumerate(textwrap.wrap(s, 42)):
-            out.append(text(x0, y + 19 + 18 * j, line, 14, C["ink"]))
-        y += 19 + 18 * len(textwrap.wrap(s, 42)) + 14
     return "\n".join(out)
 
 

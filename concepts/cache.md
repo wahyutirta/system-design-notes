@@ -102,47 +102,90 @@ Different answers give different trade-offs between fast reads, fast writes, fre
 
 ## Patterns
 
-These are the cache architectures.
+These are the cache architectures. In each picture, compare who talks to the database (the app or the cache), and when the app gets its answer.
 
 - **Read patterns** decide how data goes into the cache: cache-aside, read-through and refresh-ahead.
 - **Write patterns** decide what a write does to the cache: write-through, write-behind and write-around.
 
-| Pattern | How it works | Advantage | Disadvantage | Use it when |
-|---|---|---|---|---|
-| Cache-aside (lazy load) | The app reads the cache first. If the key is not there, the app reads the database and writes the result to the cache. | The cache holds only data that users request. If the cache fails, the app can still read the database. | A cache miss adds latency: one call to the cache, and then one to the database. The app code holds all the cache logic. | Most systems. This is the default pattern. |
-| Read-through | The app reads only from the cache. If the key is not there, the cache loads it from the database and stores it. | Like cache-aside, but the cache does the loading. The app code is simpler. | You need a cache library or service that can read the database. Redis does not do this by itself. | Your cache layer supports it. |
-| Write-through | The app writes to the cache. The cache writes to the database in the same operation. The write is complete only when both are written. | The cache always has the latest data. | Writes are slower. The cache fills with data that nobody reads. The dual-write problem (see below). | Reads must always get fresh data, and writes can be a little slower. Less common, and its edge cases are difficult. |
-| Write-behind (write-back) | The app writes to the cache. A background worker writes to the database later, in batches. | Writes are very fast. Batches decrease the database load. | If the cache fails before the worker writes to the database, the data is lost. | The write rate is high, and some data loss is acceptable (view counts, metrics). |
-| Write-around | The app writes only to the database. The cache gets the data on the next read. | The cache does not fill with data that nobody reads. | The first read after a write is slow. | Data that the system writes once and reads rarely (logs, archives). |
-| Refresh-ahead | The cache refreshes hot keys before their TTL expires. | Hot keys are always in the cache. This also prevents a cache stampede. | The cache can refresh keys that nobody needs. | Hot keys that users read at a constant rate. |
+Arrow colors: blue is a read, orange is a write, purple is background work, and grey is a response.
 
-### Each pattern as a picture
+### Cache-aside (lazy load)
 
-Compare who talks to the database (the app or the cache), and when the app gets its answer. Blue arrows are reads, orange arrows are writes, purple arrows are background work and grey arrows are responses.
+![Cache-aside (lazy load): the app reads the cache, then the database on a miss, then fills the cache](../images/caching/cache-aside.svg)
 
-#### Cache-aside
+The app reads the cache first. If the key is not there, the app reads the database and writes the result to the cache.
 
-![Cache-aside: the steps, and the trade-off](../images/caching/cache-aside.svg)
+| Pros | Cons |
+|---|---|
+| The cache holds only data that users request. | A cache miss adds latency: one call to the cache, and then one to the database. |
+| If the cache fails, the app can still read the database. | The app code holds all the cache logic. |
 
-#### Read-through
+**Use it when:** Most systems. This is the default pattern.
 
-![Read-through: the steps, and the trade-off](../images/caching/read-through.svg)
+### Read-through
 
-#### Write-through
+![Read-through: the app reads only the cache, and the cache loads from the database on a miss](../images/caching/read-through.svg)
 
-![Write-through: the steps, and the trade-off](../images/caching/write-through.svg)
+The app reads only from the cache. If the key is not there, the cache loads it from the database and stores it.
 
-#### Write-behind (write-back)
+| Pros | Cons |
+|---|---|
+| Like cache-aside, but the cache does the loading. | You need a cache library or service that can read the database. Redis does not do this by itself. |
+| The app code is simpler. |  |
 
-![Write-behind (write-back): the steps, and the trade-off](../images/caching/write-behind.svg)
+**Use it when:** Your cache layer supports it.
 
-#### Write-around
+### Refresh-ahead
 
-![Write-around: the steps, and the trade-off](../images/caching/write-around.svg)
+![Refresh-ahead: the cache reloads a hot key in the background before its TTL ends](../images/caching/refresh-ahead.svg)
 
-#### Refresh-ahead
+The cache refreshes hot keys before their TTL expires.
 
-![Refresh-ahead: the steps, and the trade-off](../images/caching/refresh-ahead.svg)
+| Pros | Cons |
+|---|---|
+| Hot keys are always in the cache. | The cache can refresh keys that nobody needs. |
+| This also prevents a cache stampede. |  |
+
+**Use it when:** Hot keys that users read at a constant rate.
+
+### Write-through
+
+![Write-through: the app writes to the cache, and the cache writes to the database before the app gets OK](../images/caching/write-through.svg)
+
+The app writes to the cache. The cache writes to the database in the same operation. The write is complete only when both are written.
+
+| Pros | Cons |
+|---|---|
+| The cache always has the latest data. | Writes are slower. |
+|  | The cache fills with data that nobody reads. |
+|  | The dual-write problem (see below). |
+
+**Use it when:** Reads must always get fresh data, and writes can be a little slower. Less common, and its edge cases are difficult.
+
+### Write-behind (write-back)
+
+![Write-behind (write-back): the app gets OK from the cache, and a background worker writes to the database later](../images/caching/write-behind.svg)
+
+The app writes to the cache. A background worker writes to the database later, in batches.
+
+| Pros | Cons |
+|---|---|
+| Writes are very fast. | If the cache fails before the worker writes to the database, the data is lost. |
+| Batches decrease the database load. |  |
+
+**Use it when:** The write rate is high, and some data loss is acceptable (view counts, metrics).
+
+### Write-around
+
+![Write-around: the app writes only to the database and deletes the key, and the next read fills the cache](../images/caching/write-around.svg)
+
+The app writes only to the database. The cache gets the data on the next read.
+
+| Pros | Cons |
+|---|---|
+| The cache does not fill with data that nobody reads. | The first read after a write is slow. |
+
+**Use it when:** Data that the system writes once and reads rarely (logs, archives).
 
 ### The dual-write problem
 
