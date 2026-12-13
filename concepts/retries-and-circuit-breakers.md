@@ -66,6 +66,16 @@ A retry sends a failed request again. A circuit breaker stops all requests to a 
 | Open | The breaker rejects all requests immediately. It does not call the service. | Half-open, after a wait time |
 | Half-open | The breaker lets a small number of test requests go to the service. | Closed, if the tests are successful. Open, if they fail. |
 
+```mermaid
+stateDiagram-v2
+    state "Half-open" as HalfOpen
+    [*] --> Closed
+    Closed --> Open: failures more than the limit
+    Open --> HalfOpen: after a wait time
+    HalfOpen --> Closed: test requests successful
+    HalfOpen --> Open: a test request fails
+```
+
 **Retries and circuit breakers together:**
 
 - A retry handles a short failure of one request.

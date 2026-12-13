@@ -116,6 +116,109 @@ These are the cache architectures.
 | Write-around | The app writes only to the database. The cache gets the data on the next read. | The cache does not fill with data that nobody reads. | The first read after a write is slow. | Data that the system writes once and reads rarely (logs, archives). |
 | Refresh-ahead | The cache refreshes hot keys before their TTL expires. | Hot keys are always in the cache. This also prevents a cache stampede. | The cache can refresh keys that nobody needs. | Hot keys that users read at a constant rate. |
 
+### Each pattern as a diagram
+
+Compare who talks to the database: the app or the cache.
+
+#### Cache-aside
+
+The app does all the work. The cache never talks to the database.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>C: Get key
+    C-->>A: Miss
+    A->>D: Read
+    D-->>A: Value
+    A->>C: Set key with a TTL
+```
+
+#### Read-through
+
+The app talks only to the cache. On a miss, the cache loads the value itself.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>C: Get key
+    Note over C: Miss
+    C->>D: Read
+    D-->>C: Value
+    Note over C: Store the value
+    C-->>A: Value
+```
+
+#### Write-through
+
+A write goes to the cache and the database before the app gets an answer.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>C: Write key
+    C->>D: Write, same operation
+    D-->>C: OK
+    C-->>A: OK, both written
+```
+
+#### Write-behind (write-back)
+
+The app gets an answer immediately. The database gets the writes later, in a batch.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant W as Background worker
+    participant D as Database
+    A->>C: Write key
+    C-->>A: OK, fast
+    Note over C: Not yet in the database, lost if the cache fails now
+    W->>C: Collect the changed keys
+    W->>D: Batch write, later
+```
+
+#### Write-around
+
+A write skips the cache. The next read fills it.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>D: Write
+    A->>C: Delete key
+    Note over A,D: Later, the first read
+    A->>C: Get key
+    C-->>A: Miss, slow first read
+    A->>D: Read
+    A->>C: Set key with a TTL
+```
+
+#### Refresh-ahead
+
+The cache reloads a hot key before it expires, so users never get a miss for it.
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    A->>C: Get hot key
+    C-->>A: Value, the TTL is almost over
+    C->>D: Reload in the background
+    D-->>C: New value
+    Note over C: The TTL starts again, no miss
+```
+
 ### The dual-write problem
 
 When an app writes the same data to two systems (the cache and the database) without one transaction, one of the writes can fail. Then the copies are different.
@@ -137,6 +240,22 @@ The most usual combination is cache-aside for reads and write-around for writes:
 ## Why delete the key, and not update it?
 
 - When two writes occur at the same time, their two cache updates can arrive in the wrong sequence. The cache then keeps the old value.
+
+```mermaid
+sequenceDiagram
+    participant A as App server A
+    participant B as App server B
+    participant D as Database
+    participant C as Cache
+    A->>D: Write price = 10
+    B->>D: Write price = 12
+    Note over D: Price = 12, the latest
+    B->>C: Set price = 12
+    A->>C: Set price = 10, arrives late
+    Note over C: Price = 10, wrong until the TTL ends
+```
+
+With a delete, both servers only delete the key. The next read loads price = 12 from the database.
 - A delete is safer, because the next read loads the latest value from the database.
 - A small risk remains. Thus, always set a TTL as a safety limit.
 

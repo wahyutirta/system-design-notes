@@ -35,6 +35,14 @@ One database server has a maximum write rate. Read replicas do not help, because
 
 Each shard holds one part of the data. Each shard is on a different server.
 
+```mermaid
+flowchart LR
+    A[App servers] --> R{"hash(user_id) mod 3"}
+    R -->|0| S0[(Shard 0)]
+    R -->|1| S1[(Shard 1)]
+    R -->|2| S2[(Shard 2)]
+```
+
 **Select a shard method:**
 
 | Method | How it works | Advantage | Disadvantage |

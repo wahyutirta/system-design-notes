@@ -62,6 +62,17 @@ RabbitMQ is a message broker. Producers send messages to an exchange. The exchan
 | Topic | The queues with a binding pattern that matches the routing key, for example `order.*` |
 | Headers | The queues that match the message headers |
 
+```mermaid
+flowchart LR
+    P[Producer] -->|"routing key: order.created"| X{{Topic exchange}}
+    X -->|"binding: order.*"| Q1[(Email queue)]
+    X -->|"binding: order.*"| Q2[(Inventory queue)]
+    Q1 --> C1[Consumer]
+    Q2 --> C2[Consumer]
+    Q1 -.->|rejected, or over the delivery limit| DLX{{Dead letter exchange}}
+    DLX -.-> DLQ[(Dead letter queue)]
+```
+
 ## Ack, reject and requeue
 
 - The consumer acks a message after the work. Then RabbitMQ removes it.

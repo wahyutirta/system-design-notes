@@ -26,6 +26,24 @@ Each read first goes to an app server, and then to the database. Scale the app s
 
 Do these steps in this sequence. Go to the next step only when the previous step is not sufficient.
 
+The read path after all the steps:
+
+```mermaid
+flowchart LR
+    U[User] -->|static files| CDN[CDN]
+    U -->|API request| LB[Load balancer]
+    LB --> A1[App server]
+    LB --> A2[App server]
+    A1 --> C[(Cache)]
+    A2 --> C
+    A1 -.->|cache miss| R1[(Read replica)]
+    A2 -.->|cache miss| R2[(Read replica)]
+    A1 -->|writes| P[(Primary)]
+    A2 -->|writes| P
+    P -->|replication| R1
+    P -->|replication| R2
+```
+
 ### Step 1. Index the columns that your queries use
 
 - Without an index, the database scans all rows.

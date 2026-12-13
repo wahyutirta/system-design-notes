@@ -29,6 +29,21 @@ Start here. Use a distributed solution only when the data must be on different n
 | Row lock (pessimistic) | `SELECT ... FOR UPDATE` in a transaction. Other transactions wait until the lock is released. | Contention is high, or the logic has many steps. |
 | Optimistic concurrency | Add a `version` column. `UPDATE ... SET version = 6 WHERE id = 42 AND version = 5;` If 0 rows change, read the row again and retry. | Contention is low, and conflicts are rare. |
 
+Two users try to buy the last seat with a conditional write. The database runs the check and the change as one step, so only one user is successful:
+
+```mermaid
+sequenceDiagram
+    participant A as User A
+    participant B as User B
+    participant D as Database
+    Note over D: Seat 42, available = 1
+    A->>D: UPDATE ... WHERE id = 42 AND available > 0
+    D-->>A: 1 row changed, success
+    B->>D: UPDATE ... WHERE id = 42 AND available > 0
+    D-->>B: 0 rows changed, sold out
+    Note over D: Seat 42, available = 0
+```
+
 **Reservation with a TTL:**
 
 - Hold the item for a short time while the user completes the purchase. Example: hold a ticket for 10 minutes while the user pays.

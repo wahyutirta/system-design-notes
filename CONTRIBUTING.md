@@ -108,6 +108,9 @@ Keep general knowledge separate from the knowledge of one tool. Then the notes d
 
 Use Mermaid diagrams in a `mermaid` code block. GitLab shows them as pictures.
 
+- Add a diagram when a flow, a change of state or an architecture is easier to see than to read. A table that already shows the idea does not need a diagram.
+- When a note compares options that work in different ways (for example, the caching patterns), give each option its own diagram, so the reader can compare them.
+
 - Use `sequenceDiagram` for a flow between components over time.
 - Use `flowchart LR` for an architecture.
 - Do not start a label with a number and a period (for example "1. Upload"). Some Mermaid versions show this as a list error.

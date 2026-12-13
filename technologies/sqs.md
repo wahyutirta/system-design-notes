@@ -71,6 +71,21 @@ Amazon Simple Queue Service (SQS) is a message queue that AWS operates for you. 
 2. The consumer does the work, and then deletes the message. The delete is the ack.
 3. If the consumer does not delete the message before the timeout ends, the message becomes visible again. Another consumer gets it.
 
+```mermaid
+sequenceDiagram
+    participant C1 as Consumer 1
+    participant Q as SQS queue
+    participant C2 as Consumer 2
+    C1->>Q: ReceiveMessage
+    Note over Q: The message is hidden for the visibility timeout
+    Note over C1: Crash before DeleteMessage
+    Note over Q: The timeout ends, the message is visible again
+    C2->>Q: ReceiveMessage
+    Note over C2: Do the work
+    C2->>Q: DeleteMessage
+    Note over Q: The message is removed
+```
+
 - The default visibility timeout is 30 seconds. The maximum is 12 hours.
 - For a long job, extend the timeout while the work continues (`ChangeMessageVisibility`).
 - Set the timeout longer than the usual processing time. If it is too short, two consumers process the same message.

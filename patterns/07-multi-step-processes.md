@@ -16,6 +16,18 @@ Example: an online order.
 | 4. Ship the item | (No undo. This is the last step.) |
 | 5. Send the confirmation email | (No undo necessary.) |
 
+If the inventory reservation fails, the compensation steps undo the completed steps in reverse sequence:
+
+```mermaid
+flowchart LR
+    O[Create the order] --> P[Charge the card]
+    P --> R[Reserve the inventory]
+    R --> S[Ship the item]
+    S --> E[Send the email]
+    R -.->|fails| RF[Refund the card]
+    RF -.-> CO[Cancel the order]
+```
+
 ## Why?
 
 - **Without it:** A crash between "charge the card" and "reserve the item" leaves a customer who paid but has no order. Nobody knows about it.

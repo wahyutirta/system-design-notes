@@ -74,6 +74,25 @@ Use it for [07. Multi-step processes](../patterns/07-multi-step-processes.md): p
 6. A worker runs the activity and reports the result. The service records the result and schedules a new workflow task.
 7. Steps 2 to 6 repeat until the workflow is complete.
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Temporal Service
+    participant W as Worker
+    C->>S: Start the workflow
+    Note over S: Record the event, add a workflow task
+    W->>S: Poll the task queue
+    S-->>W: Workflow task
+    Note over W: Run the workflow code until it must wait
+    W->>S: Command, schedule activity ChargeCard
+    Note over S: Record the event, add an activity task
+    W->>S: Poll the task queue
+    S-->>W: Activity task
+    Note over W: Run the activity
+    W->>S: Activity result
+    Note over S: Record the result, add a new workflow task
+```
+
 ## Task queues
 
 - Workers pull tasks from the queue. The service does not push tasks to workers.

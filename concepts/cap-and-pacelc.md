@@ -56,6 +56,16 @@ CAP applies only during a network partition. But [replication lag](replication.m
 - If a **P**artition occurs, select **A**vailability or **C**onsistency.
 - **E**lse (the network is good), select **L**atency or **C**onsistency.
 
+```mermaid
+flowchart TD
+    Q{Network partition?} -->|Yes| PA{Select}
+    PA --> A["Availability: answer, maybe with stale data"]
+    PA --> C1["Consistency: give an error, never stale data"]
+    Q -->|No| EL{Select}
+    EL --> L["Latency: asynchronous replicas, fast"]
+    EL --> C2["Consistency: synchronous replicas, slower writes"]
+```
+
 Asynchronous replicas select L: reads and writes are fast, but stale reads are possible.
 Synchronous replicas select C: there are no stale reads, but writes are slower.
 

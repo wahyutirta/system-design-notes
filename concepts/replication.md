@@ -50,6 +50,21 @@ Most read replica setups use asynchronous replication.
 
 ## Problems from replication lag
 
+With asynchronous replication, a read can go to a replica before the write gets there:
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant P as Primary
+    participant R as Replica
+    U->>P: Write, name = Ann
+    P-->>U: OK
+    U->>R: Read the name
+    R-->>U: The old name, stale
+    P->>R: Send the write
+    Note over R: Now the replica has name = Ann
+```
+
 | Problem | Cause | Fix |
 |---|---|---|
 | A user does not see a change that they just made | The read goes to a replica that does not have the write yet. | **Read-your-writes:** After a user writes, send the reads from that user to the primary for a short time. |
