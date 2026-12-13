@@ -1,0 +1,765 @@
+"""Pictures for concepts/. Each function returns one SVG document."""
+import math
+
+from common import (C, KIND, Box, Timeline, callout, connect, decision, key, legend, node, num_badge, page,
+                    pill, text)
+from patterns import Canvas
+
+
+def _two_timelines(title, idea, left, right, h_min=360):
+    """Two small timelines side by side. left/right: (label, actors, build)."""
+    parts, ys = [], []
+    for (label, actors, build), (x0, x1) in zip((left, right), ((90, 400), (590, 900))):
+        t = Timeline(actors, x0, x1, top=130, card_w=118)
+        build(t)
+        parts.append(t)
+        ys.append(t.y)
+    end = max(ys)
+    body = []
+    for (label, _, _), t, xm in zip((left, right), parts, (245, 745)):
+        body.append(text(xm, 112, label, 15, C["muted"], 800, "middle"))
+        body.append(t.render(end - 20))
+    body.append(f'<line x1="500" y1="100" x2="500" y2="{end}" stroke="{C["line"]}" stroke-width="2"/>')
+    return page(title, idea, "\n".join(body), h=max(end + 30, h_min))
+
+
+# ---------- cache ----------
+
+def cache_hit_miss():
+    actors = [("a", "App", "app"), ("c", "Cache", "cache"), ("d", "Database", "db")]
+
+    def hit(t):
+        t.msg("a", "c", "Get user 42", "read", 1)
+        t.msg("c", "a", "Value", "good", dash=True)
+        t.note(["c"], "fast: no database read", C["good"], "#F0FDF4")
+
+    def miss(t):
+        t.msg("a", "c", "Get user 42", "read", 1)
+        t.msg("c", "a", "Not found", "bad", dash=True)
+        t.msg("a", "d", "Read user 42", "read", 2)
+        t.msg("d", "a", "Value", "reply", dash=True)
+        t.msg("a", "c", "Set user 42 with a TTL", "write", 3)
+    return _two_timelines("Cache hit and cache miss", "A hit comes from memory. A miss reads the database and fills the cache.",
+                          ("CACHE HIT", actors, hit), ("CACHE MISS", actors, miss))
+
+
+def cache_layers():
+    c = Canvas()
+    stops = [("u", "user", "Client", "browser, app"), ("cdn", "cdn", "CDN", "near the user"),
+             ("app", "app", "App server", "local cache"), ("dc", "cache", "Distributed cache", "Redis, Memcached"),
+             ("db", "db", "Database", "buffer cache")]
+    for i, (k, kind, label, sub) in enumerate(stops):
+        c.add(k, 105 + i * 197, 230, kind, label, sub, w=160)
+    for a, b in zip(stops, stops[1:]):
+        c.arrow(a[0], b[0], "read", label="miss", label_dy=-12)
+    for i in range(5):
+        x = 105 + i * 197
+        c.extra.append(pill(x, 305, "hit: stop here", C["good"], 11))
+    c.extra.append(f'<line x1="60" y1="370" x2="940" y2="370" stroke="#94A3B8" stroke-width="2.5" '
+                   f'marker-end="url(#arr-reply)" marker-start="url(#arr-reply)"/>')
+    c.extra.append(text(60, 395, "Faster, closer to the user, but small and harder to control", 13, C["muted"], 600))
+    c.extra.append(text(940, 395, "Shared by all users, larger, but each read is farther away", 13, C["muted"], 600, "end"))
+    c.extra.append(text(60, 440, "A request goes from left to right. The first layer that has the data answers, "
+                                 "and the layers after it get no work.", 14))
+    return page("Where caches are", "A request can pass through many cache layers. Each hit stops it early.",
+                c.svg(), h=480)
+
+
+def stampede_lock():
+    t = Timeline([("r1", "Request 1", "user"), ("r2", "Request 2", "user"), ("c", "Cache", "cache"),
+                  ("d", "Database", "db")], 110, 820, card_w=130)
+    t.msg("r1", "c", "Get post 42: miss", "read", 1)
+    t.msg("r1", "c", "Get the lock: success", "write", 2)
+    t.msg("r2", "c", "Get post 42: miss", "read")
+    t.msg("r2", "c", "Get the lock: failed", "bad")
+    t.note(["r2"], "wait a short time", C["muted"])
+    t.msg("r1", "d", "Read post 42 (only one database read)", "read", 3)
+    t.msg("r1", "c", "Set post 42, release the lock", "write", 4)
+    t.msg("r2", "c", "Get post 42: hit", "good")
+    return page("Cache stampede: request coalescing with a lock",
+                "Only the request that gets the lock reads the database. The others wait, then read the cache.",
+                t.render(t.y - 20), h=t.y + 20)
+
+
+# ---------- CAP and PACELC ----------
+
+def pacelc():
+    out = []
+    def card(cx, cy, w, h, title, body, color, fill):
+        out.append(f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{color}" '
+                   f'stroke-width="2.5" filter="url(#shadow)"/>')
+        out.append(text(cx, cy - h / 2 + 26, title, 16, color, 800, "middle"))
+        for i, line in enumerate(body):
+            out.append(text(cx, cy - h / 2 + 50 + 18 * i, line, 13, C["ink"], 400, "middle"))
+        return Box(cx, cy, w, h)
+    root = card(500, 140, 330, 64, "Is there a network partition?", [], "#475569", "#F8FAFC")
+    p = card(270, 255, 250, 60, "Yes: select A or C", ["(CAP)"], "#475569", "#F8FAFC")
+    e = card(730, 255, 250, 60, "No (Else): select L or C", ["(the E in PACELC)"], "#475569", "#F8FAFC")
+    a = card(150, 400, 210, 110, "Availability", ["Answer every request.", "The data can be stale."], C["read"], "#EFF6FF")
+    c1 = card(390, 400, 210, 110, "Consistency", ["Give an error,", "never stale data."], C["async"], "#F5F3FF")
+    l = card(610, 400, 210, 110, "Latency", ["Asynchronous replicas.", "Fast, maybe stale."], C["read"], "#EFF6FF")
+    c2 = card(850, 400, 210, 110, "Consistency", ["Synchronous replicas.", "No stale reads,", "slower writes."],
+              C["async"], "#F5F3FF")
+    arrows = [connect(root, p, "reply", label="yes"), connect(root, e, "reply", label="no"),
+              connect(p, a, "reply"), connect(p, c1, "reply"), connect(e, l, "reply"), connect(e, c2, "reply")]
+    out.append(text(270, 500, "Rare: only during a network failure", 13, C["muted"], 600, "middle"))
+    out.append(text(730, 500, "All the time: replicas are always a little behind", 13, C["muted"], 600, "middle"))
+    return page("PACELC", "During a partition, select A or C (CAP). Else, select latency or consistency.",
+                "\n".join(arrows + out), h=530)
+
+
+# ---------- replication ----------
+
+def _repl(title, idea, build, note):
+    t = Timeline([("c", "Client", "user"), ("p", "Primary", "db"), ("r1", "Replica 1", "db"), ("r2", "Replica 2", "db")],
+                 110, 640, card_w=125)
+    build(t)
+    body = t.render(t.y - 20) + note
+    return page(title, idea, body, h=max(t.y + 30, 340))
+
+
+def repl_sync():
+    def b(t):
+        t.msg("c", "p", "Write x = 5", "write", 1)
+        y = t.y - 30
+        t.msg("p", "r1", "Copy x = 5", "async", 2)
+        t.msg("p", "r2", "Copy x = 5", "async")
+        t.msg("r1", "p", "Done", "reply", dash=True)
+        t.msg("r2", "p", "Done", "reply", dash=True)
+        t.msg("p", "c", "OK", "good", 3, dash=True)
+        t.band("c", y, t.y - 50, "the client\nwaits", C["write"])
+    return _repl("Synchronous replication", "The primary answers only after every replica has the write.", b,
+                 callout(720, 120, 250, "Result", "No replica has stale data. Each write waits for the slowest replica.",
+                         C["async"], 31))
+
+
+def repl_async():
+    def b(t):
+        t.msg("c", "p", "Write x = 5", "write", 1)
+        t.msg("p", "c", "OK, immediately", "good", 2, dash=True)
+        y = t.y - 30
+        t.gap(20)
+        t.msg("p", "r1", "Copy x = 5, later", "async", 3)
+        t.msg("p", "r2", "Copy x = 5, later", "async")
+        t.band("r2", y, t.y - 50, "lag: still\nx = 4", C["bad"])
+    return _repl("Asynchronous replication", "The primary answers immediately. The replicas get the write later.", b,
+                 callout(720, 120, 250, "Result", "Fast writes. A read from a replica can be stale. If the primary fails "
+                         "before the copy, the write is lost.", C["read"], 31))
+
+
+def repl_semi():
+    def b(t):
+        t.msg("c", "p", "Write x = 5", "write", 1)
+        t.msg("p", "r1", "Copy x = 5", "async", 2)
+        t.msg("p", "r2", "Copy x = 5", "async")
+        t.msg("r1", "p", "Done", "reply", dash=True)
+        t.msg("p", "c", "OK", "good", 3, dash=True)
+        t.msg("r2", "p", "Done, later", "reply", dash=True)
+    return _repl("Semi-synchronous replication", "The primary waits for one replica only, not all of them.", b,
+                 callout(720, 120, 250, "Result", "The write is on two servers before the client gets OK, but the client "
+                         "does not wait for the slowest replica.", C["write"], 31))
+
+
+def single_leader():
+    c = Canvas()
+    c.add("app", 130, 330, "app", "Clients")
+    c.add("p", 450, 170, "db", "Primary", "accepts writes")
+    for i, y in enumerate((130, 250, 370)):
+        c.add(f"r{i}", 800, y, "db", f"Replica {i+1}", "serves reads")
+    c.arrow("app", "p", "write", label="all writes")
+    for i in range(3):
+        c.arrow("p", f"r{i}", "async", dash=True, label="copy" if i == 0 else None)
+    c.arrow("app", "r2", "read", label="reads", label_at=0.45)
+    return page("Single leader", "One primary gets all writes. Replicas copy it and serve reads.", c.svg(), h=460)
+
+
+def multi_leader():
+    c = Canvas()
+    c.add("ua", 120, 250, "user", "Users in Europe", w=160)
+    c.add("la", 380, 250, "db", "Leader EU", "accepts writes")
+    c.add("lb", 640, 250, "db", "Leader Asia", "accepts writes")
+    c.add("ub", 890, 250, "user", "Users in Asia", w=150)
+    c.arrow("ua", "la", "write", label="write")
+    c.arrow("ub", "lb", "write", label="write")
+    c.arrow("la", "lb", "async", curve=40, dash=True, label="send writes")
+    c.arrow("lb", "la", "async", curve=40, dash=True, label="send writes")
+    c.extra.append(callout(330, 360, 360, "Conflict",
+                           "Both leaders change the same row at the same time. The system must merge or select one.",
+                           C["bad"], 46))
+    return page("Multi-leader", "Many nodes accept writes, and send their writes to each other.", c.svg(), h=480)
+
+
+def leaderless():
+    c = Canvas()
+    c.add("w", 140, 180, "app", "Client: write")
+    c.add("r", 140, 380, "app", "Client: read")
+    for i, y in enumerate((150, 280, 410)):
+        c.add(f"n{i}", 560, y, "db", f"Node {i+1}", "has the new value" if i < 2 else "old value",
+              stroke=None if i < 2 else "#94A3B8", fill=None if i < 2 else "#F8FAFC")
+    c.arrow("w", "n0", "write")
+    c.arrow("w", "n1", "write", label="W = 2", label_at=0.5)
+    c.arrow("r", "n1", "read", label="R = 2", label_at=0.5)
+    c.arrow("r", "n2", "read")
+    c.extra.append(legend(720, 130, [
+        (1, "write", "N = 3 copies. A write goes to W = 2 nodes."),
+        (2, "read", "A read asks R = 2 nodes."),
+        (3, "good", "W + R = 4 > N = 3, so each read reaches at least one node with the latest write (node 2)."),
+    ], width=28, divider_bottom=470))
+    return page("Leaderless (quorum)", "The client writes to many nodes and reads from many nodes.", c.svg())
+
+
+def replication_lag():
+    t = Timeline([("u", "User", "user"), ("p", "Primary", "db"), ("r", "Replica", "db")], 130, 560)
+    t.msg("u", "p", "Write: name = Ann", "write", 1)
+    t.msg("p", "u", "OK", "reply", dash=True)
+    y = t.y - 30
+    t.msg("u", "r", "Read the name", "read", 2)
+    t.msg("r", "u", "name = Bob (old, stale)", "bad", dash=True)
+    t.msg("p", "r", "Copy: name = Ann", "async", 3)
+    t.band("r", y, t.y - 50, "replication\nlag", C["bad"])
+    t.note(["r"], "Now the replica has name = Ann", C["good"], "#F0FDF4")
+    body = t.render(t.y - 20) + callout(690, 120, 270, "Fix: read-your-writes",
+        "After a user writes, send the reads from that user to the primary for a short time.", C["good"], 33)
+    return page("Replication lag", "With asynchronous replication, a read can reach a replica before the write.",
+                body, h=t.y + 30)
+
+
+# ---------- retries and circuit breakers ----------
+
+def circuit_breaker():
+    out = []
+    states = {"closed": (210, 260, C["good"], "#F0FDF4", "CLOSED", ["Requests go to the service.", "Count the failures."]),
+              "open": (790, 260, C["bad"], "#FEF2F2", "OPEN", ["Reject all requests at once.", "Do not call the service."]),
+              "half": (500, 450, "#D97706", "#FFFBEB", "HALF-OPEN", ["Let a few test", "requests go through."])}
+    boxes = {}
+    for k, (cx, cy, col, fill, title, body) in states.items():
+        out.append(f'<rect x="{cx-125}" y="{cy-55}" width="250" height="110" rx="55" fill="{fill}" stroke="{col}" '
+                   f'stroke-width="3" filter="url(#shadow)"/>')
+        out.append(text(cx, cy - 14, title, 18, col, 800, "middle"))
+        for i, line in enumerate(body):
+            out.append(text(cx, cy + 10 + 18 * i, line, 13, C["ink"], 400, "middle"))
+        boxes[k] = Box(cx, cy, 250, 110)
+    arrows = [
+        connect(boxes["closed"], boxes["open"], "bad", label="failures more than the limit", curve=-60),
+        connect(boxes["open"], boxes["half"], "reply", label="after a wait time", curve=-20, label_dy=-10),
+        connect(boxes["half"], boxes["closed"], "good", label="tests successful", curve=-20, label_dy=-10),
+        connect(boxes["half"], boxes["open"], "bad", label="a test fails", curve=-60, label_dy=18),
+    ]
+    out.append(f'<circle cx="60" cy="260" r="8" fill="{C["ink"]}"/>'
+               f'<line x1="68" y1="260" x2="80" y2="260" stroke="{C["ink"]}" stroke-width="3" marker-end="url(#arr-ink)"/>')
+    return page("Circuit breaker", "Three states. Stop calling a service that fails again and again, then test it again.",
+                "\n".join(arrows + out), h=540)
+
+
+def backoff():
+    out = []
+    base_x, base_y, unit = 120, 440, 15
+    waits = [1, 2, 4, 8, 16]
+    x = base_x
+    out.append(f'<line x1="{base_x}" y1="{base_y}" x2="940" y2="{base_y}" stroke="#94A3B8" stroke-width="2"/>')
+    for i, w in enumerate(waits):
+        h = min(w, 12) * unit
+        bw = 110
+        out.append(f'<rect x="{x}" y="{base_y-h}" width="{bw}" height="{h}" rx="6" fill="{C["read"]}" opacity="0.85"/>')
+        jit = h * 0.5
+        out.append(f'<rect x="{x}" y="{base_y-h-jit}" width="{bw}" height="{jit}" rx="6" fill="{C["read"]}" opacity="0.18" '
+                   f'stroke="{C["read"]}" stroke-dasharray="4 4"/>')
+        out.append(text(x + bw / 2, base_y - h - jit - 10, f"{w} s" if w <= 12 else "16 s: capped at 12 s", 15 if w <= 12 else 13, C["ink"], 800, "middle"))
+        out.append(text(x + bw / 2, base_y + 22, f"retry {i+1}", 13, C["muted"], 600, "middle"))
+        x += bw + 50
+    out.append(f'<line x1="{base_x-10}" y1="{base_y-12*unit}" x2="940" y2="{base_y-12*unit}" stroke="{C["bad"]}" '
+               f'stroke-width="2" stroke-dasharray="7 5"/>')
+    out.append(text(base_x, base_y - 12 * unit - 8, "maximum interval: 12 s", 13, C["bad"], 700))
+    out.append(f'<rect x="120" y="482" width="16" height="14" fill="{C["read"]}" opacity="0.85"/>'
+               + text(144, 494, "wait: doubles each time", 13, C["muted"]))
+    out.append(f'<rect x="340" y="482" width="16" height="14" fill="{C["read"]}" opacity="0.18" stroke="{C["read"]}" '
+               f'stroke-dasharray="4 4"/>' + text(364, 494, "jitter: a random extra part, different for each client", 13,
+                                                 C["muted"]))
+    return page("Exponential backoff with jitter",
+                "Wait longer after each failure, and add a random part, so clients do not retry at the same time.",
+                "\n".join(out), h=520)
+
+
+# ---------- message queues ----------
+
+def mq_overview():
+    c = Canvas()
+    c.add("cl", 100, 260, "user", "Client", w=120)
+    c.add("api", 300, 260, "app", "API server")
+    c.add("q", 510, 260, "queue", "Message queue")
+    for i, y in enumerate((140, 260, 380)):
+        c.add(f"w{i}", 720, y, "worker", f"Worker {i+1}")
+    c.add("db", 910, 260, "db", "Database", w=130)
+    c.arrow("cl", "api", "read", curve=25, label="request")
+    c.arrow("api", "cl", "reply", curve=25, dash=True, label="respond now")
+    c.arrow("api", "q", "write", label="message")
+    for i in range(3):
+        c.arrow("q", f"w{i}", "async")
+        c.arrow(f"w{i}", "db", "write")
+    return page("Message queue", "The API only writes a message. Workers do the slow work at their own speed.",
+                c.svg(), h=470)
+
+
+def mq_ack():
+    t = Timeline([("p", "Producer", "app"), ("q", "Queue", "queue"), ("c1", "Consumer 1", "worker"),
+                  ("c2", "Consumer 2", "worker")], 110, 820, card_w=130)
+    t.msg("p", "q", "Send message", "write", 1)
+    t.msg("q", "c1", "Deliver", "async", 2)
+    t.crash("c1", "crash before the ack")
+    t.note(["q"], "no ack: timeout or closed connection", C["muted"])
+    t.msg("q", "c2", "Deliver again", "async", 3)
+    t.note(["c2"], "do the work", KIND["worker"]["stroke"], "#FDF2F8")
+    t.msg("c2", "q", "Ack", "good", 4)
+    t.note(["q"], "remove the message", C["good"], "#F0FDF4")
+    return page("Acknowledgement (ack)",
+                "The broker removes a message only after the ack. Without an ack, another consumer gets it.",
+                t.render(t.y - 20), h=t.y + 20)
+
+
+def _guarantee(title, idea, build, note, color):
+    t = Timeline([("q", "Queue", "queue"), ("c", "Consumer", "worker"), ("d", "Database", "db")], 130, 560)
+    build(t)
+    return page(title, idea, t.render(t.y - 20) + callout(690, 120, 270, "Result", note, color, 33), h=max(t.y + 30, 330))
+
+
+def at_most_once():
+    def b(t):
+        t.msg("q", "c", "Deliver message", "async", 1)
+        t.msg("c", "q", "Ack first", "good", 2)
+        t.note(["q"], "message removed", C["muted"])
+        t.crash("c", "crash during the work")
+    return _guarantee("At-most-once", "Ack before the work.", b,
+                      "The message arrives 0 or 1 time. After a crash, it is lost.", C["bad"])
+
+
+def at_least_once():
+    def b(t):
+        t.msg("q", "c", "Deliver message", "async", 1)
+        t.msg("c", "d", "Do the work", "write", 2)
+        t.crash("c", "crash before the ack")
+        t.msg("q", "c", "Deliver again", "async", 3)
+        t.msg("c", "d", "Do the work again: duplicate", "bad", 4)
+        t.msg("c", "q", "Ack", "good", 5)
+    return _guarantee("At-least-once", "Ack after the work.", b,
+                      "Nothing is lost, but duplicates can occur. The consumer must be idempotent.", C["write"])
+
+
+def exactly_once():
+    def b(t):
+        t.msg("q", "c", "Deliver: order 7", "async", 1)
+        t.msg("c", "d", "Key order 7: new, do the work", "write", 2)
+        t.crash("c", "crash before the ack")
+        t.msg("q", "c", "Deliver again: order 7", "async", 3)
+        t.msg("c", "d", "Key order 7: already done, skip", "good", 4)
+        t.msg("c", "q", "Ack", "good", 5)
+    return _guarantee("Exactly-once processing", "At-least-once delivery plus an idempotent consumer.", b,
+                      "The message can arrive two times, but it has its effect one time only.", C["good"])
+
+
+def competing_consumers():
+    c = Canvas()
+    c.add("p", 120, 260, "app", "Producer")
+    c.add("q", 400, 260, "queue", "Queue", "m1 m2 m3")
+    for i, y in enumerate((140, 260, 380)):
+        c.add(f"w{i}", 720, y, "worker", f"Worker {i+1}")
+        c.arrow("q", f"w{i}", "async", label=f"m{i+1}")
+    c.arrow("p", "q", "write", label="m1, m2, m3")
+    c.extra.append(text(860, 265, "each message goes", 13, C["muted"], 600))
+    c.extra.append(text(860, 283, "to one worker", 13, C["muted"], 600))
+    return page("Competing consumers (work queue)", "Many workers share one queue. Each message goes to one worker.",
+                c.svg(), h=460)
+
+
+def pub_sub_model():
+    c = Canvas()
+    c.add("p", 120, 260, "app", "Order service")
+    c.add("t", 400, 260, "queue", "Topic", "order placed")
+    for i, (y, name) in enumerate(((140, "Email"), (260, "Analytics"), (380, "Inventory"))):
+        c.add(f"s{i}", 720, y, "worker", name, "subscriber group")
+        c.arrow("t", f"s{i}", "async", label="copy")
+    c.arrow("p", "t", "write", label="order placed")
+    c.extra.append(text(860, 265, "each group gets", 13, C["muted"], 600))
+    c.extra.append(text(860, 283, "its own copy", 13, C["muted"], 600))
+    return page("Publish/subscribe (pub/sub)", "One event, one copy for each subscriber group.", c.svg(), h=460)
+
+
+def partition_key():
+    out = []
+    rows = [("Partition 0", ["u7", "u3", "u7", "u9"]), ("Partition 1", ["u42 +100", "u5", "u42 -50", "u8"]),
+            ("Partition 2", ["u1", "u6", "u1", "u2"])]
+    x0 = 330
+    for r, (name, cells) in enumerate(rows):
+        y = 150 + r * 95
+        out.append(text(x0 - 20, y + 28, name, 14, C["ink"], 700, "end"))
+        for i, cl in enumerate(cells):
+            hot = cl.startswith("u42")
+            fill, stroke = ("#FEF3C7", "#D97706") if hot else ("#F5F3FF", "#A78BFA")
+            out.append(f'<rect x="{x0+i*118}" y="{y}" width="108" height="44" rx="8" fill="{fill}" stroke="{stroke}" '
+                       f'stroke-width="{2.5 if hot else 1.5}"/>')
+            out.append(text(x0 + i * 118 + 54, y + 27, cl, 14, C["ink"], 700 if hot else 500, "middle"))
+        out.append(f'<line x1="{x0+4*118}" y1="{y+22}" x2="{x0+4*118+60}" y2="{y+22}" stroke="{C["async"]}" '
+                   f'stroke-width="3" marker-end="url(#arr-async)"/>')
+        out.append(text(x0 + 4 * 118 + 70, y + 27, "one consumer", 13, C["muted"], 600))
+    out.append(f'<line x1="{x0}" y1="125" x2="{x0+4*118-10}" y2="125" stroke="#94A3B8" stroke-width="2" '
+               f'marker-end="url(#arr-reply)"/>')
+    out.append(text(x0, 117, "order in the partition: oldest first", 12, C["muted"], 600))
+    out.append(text(60, 455, "partition = hash(user_id) mod 3. Both messages of user 42 (deposit +100, then withdraw -50)", 14))
+    out.append(text(60, 476, "go to partition 1, and one consumer processes them in sequence.", 14))
+    return page("Partition key keeps order", "Messages with the same key go to the same partition, so they stay in order.",
+                "\n".join(out), h=510)
+
+
+def dlq_flow():
+    c = Canvas()
+    c.add("p", 110, 220, "app", "Producer")
+    c.add("q", 340, 220, "queue", "Main queue")
+    c.add("c", 590, 220, "worker", "Consumer")
+    c.add("dlq", 590, 400, "queue", "Dead-letter queue", stroke=C["bad"], fill="#FEF2F2", w=170)
+    c.add("ops", 870, 400, "user", "On-call engineer", w=160)
+    c.arrow("p", "q", "write")
+    c.arrow("q", "c", "async")
+    c.arrow("c", "dlq", "bad", label="after N failed attempts", label_dy=0, label_at=0.5)
+    c.arrow("dlq", "ops", "bad", dash=True, label="alert")
+    c.arrow("dlq", "q", "reply", dash=True, curve=-40, label="redrive after the fix", label_at=0.5)
+    return page("Dead-letter queue (DLQ)", "A poison message moves aside, so it does not block the messages behind it.",
+                c.svg(), h=490)
+
+
+def queue_vs_log():
+    out = []
+    def row(y, title, cells, removed):
+        out.append(text(60, y - 18, title, 15, C["ink"], 800))
+        for i, cl in enumerate(cells):
+            gone = i < removed
+            out.append(f'<rect x="{60+i*92}" y="{y}" width="82" height="44" rx="8" fill="{"#F1F5F9" if gone else "#F5F3FF"}" '
+                       f'stroke="{"#CBD5E1" if gone else "#A78BFA"}" stroke-width="1.5"'
+                       f'{" stroke-dasharray=\"4 4\"" if gone else ""}/>')
+            out.append(text(60 + i * 92 + 41, y + 27, cl, 14, "#94A3B8" if gone else C["ink"], 600, "middle"))
+    row(150, "Queue: the broker removes each message after the ack", [f"m{i}" for i in range(1, 9)], 4)
+    out.append(text(60, 222, "m1 to m4 are acked and gone. No replay.", 13, C["muted"]))
+    row(300, "Log: messages stay until the retention time ends", [f"offset {i}" for i in range(8)], 0)
+    for name, at, col, dy in (("Consumer group A", 6, C["read"], -1), ("Consumer group B", 2, C["async"], 1)):
+        x = 60 + at * 92 + 41
+        y = 300 - 8 if dy < 0 else 352
+        tip = 300 - 2 if dy < 0 else 346
+        out.append(f'<path d="M{x-8},{y + (0 if dy > 0 else -10)} L{x+8},{y + (0 if dy > 0 else -10)} L{x},{tip}" fill="{col}"/>'
+                   if dy < 0 else f'<path d="M{x-8},{y+10} L{x+8},{y+10} L{x},{tip}" fill="{col}"/>')
+        out.append(text(x, (y - 16) if dy < 0 else (y + 30), name, 13, col, 700, "middle"))
+    out.append(text(60, 420, "Each group keeps its own position (offset). A group can move back and read old messages "
+                             "again (replay).", 13, C["muted"]))
+    return page("Retention: queue or log", "A queue deletes acked messages. A log keeps them, so consumers can replay.",
+                "\n".join(out), h=460)
+
+
+# ---------- idempotency ----------
+
+def crash_window():
+    t = Timeline([("o", "Orchestrator", "service"), ("w1", "Worker 1", "worker"), ("w2", "Worker 2", "worker"),
+                  ("p", "Payment provider", "cdn")], 150, 820, card_w=150)
+    t.msg("o", "w1", "Job: ChargeCard", "async", 1)
+    t.msg("w1", "p", "Charge the card", "write", 2)
+    t.msg("p", "w1", "Charge successful", "good", dash=True)
+    t.crash("w1", "crash before it reports the result")
+    t.note(["o"], "timeout without a result", C["muted"])
+    t.msg("o", "w2", "Give the job to another worker", "async", 3)
+    t.msg("w2", "p", "Charge the card again", "bad", 4)
+    t.note(["p"], "no idempotency key: pays two times", C["bad"], "#FEF2F2")
+    return page("The crash window", "The side effect is complete, but the system does not know it, so it retries.",
+                t.render(t.y - 20), h=t.y + 20)
+
+
+# ---------- load balancing ----------
+
+def lb_overview():
+    c = Canvas()
+    for i, y in enumerate((150, 260, 370)):
+        c.add(f"u{i}", 100, y, "user", "User", w=110, h=76)
+    c.add("lb", 340, 260, "lb", "Load balancer")
+    c.add("a1", 600, 150, "app", "App server 1")
+    c.add("a2", 600, 260, "app", "App server 2")
+    c.add("a3", 600, 370, "app", "App server 3", "health check failed", stroke=C["bad"], fill="#FEF2F2", dashed=True)
+    c.add("db", 870, 205, "db", "Database", w=130)
+    for i in range(3):
+        c.arrow(f"u{i}", "lb", "read")
+    c.arrow("lb", "a1", "read")
+    c.arrow("lb", "a2", "read")
+    c.arrow("lb", "a3", "bad", dash=True, label="no traffic", label_at=0.55)
+    c.arrow("a1", "db", "read")
+    c.arrow("a2", "db", "read")
+    return page("Load balancer", "One address for the clients. Many identical servers behind it. Only healthy servers get traffic.",
+                c.svg(), h=470)
+
+
+def l4_l7():
+    out = []
+    def envelope(x, y, open_):
+        out.append(f'<rect x="{x}" y="{y}" width="300" height="170" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>')
+        if not open_:
+            out.append(f'<path d="M{x},{y} L{x+150},{y+85} L{x+300},{y}" fill="none" stroke="#D97706" stroke-width="2"/>')
+        out.append(f'<rect x="{x+150}" y="{y+108}" width="138" height="48" rx="6" fill="white" stroke="#94A3B8"/>')
+        out.append(text(x + 160, y + 128, "to 10.0.0.5", 13, C["ink"], 700))
+        out.append(text(x + 160, y + 146, "port 443", 13, C["ink"], 700))
+    envelope(80, 150, False)
+    out.append(text(230, 130, "L4 load balancer", 17, C["read"], 800, "middle"))
+    out.append(text(80, 350, "Reads only the envelope: IP address and port.", 14))
+    out.append(text(80, 370, "Does not open it. Selects a server for the connection.", 14))
+    envelope(560, 150, True)
+    out.append(f'<rect x="600" y="100" width="220" height="130" rx="8" fill="white" stroke="#64748B" stroke-width="2" '
+               f'filter="url(#shadow)"/>')
+    for i, line in enumerate(["GET /api/orders", "Host: shop.example", "Cookie: session=...", "Authorization: ..."]):
+        out.append(text(615, 128 + i * 24, line, 13, C["ink"], 600 if i == 0 else 400))
+    out.append(text(710, 90, "L7 load balancer", 17, C["async"], 800, "middle"))
+    out.append(text(560, 350, "Opens the envelope and reads the letter: path,", 14))
+    out.append(text(560, 370, "headers, cookies. Selects a server for each request.", 14))
+    return page("L4 and L7: a letter in an envelope", "L4 reads the address. L7 opens the envelope and reads the request.",
+                "\n".join(out), h=410)
+
+
+def lb_choose():
+    svg, h = decision([
+        ("Is the traffic HTTP, gRPC or WebSocket?", "No", "L4", "read"),
+        ("Routing by path, header or cookie, or a feature for each request?", "Yes", "L7", "async"),
+        ("HTTP/2 or gRPC?", "Yes", "L7", "async"),
+        ("Must TLS stay encrypted until the server?", "Yes", "L4 with TLS passthrough", "read"),
+        ("Extreme throughput and only simple spreading?", "Yes", "L4", "read"),
+    ], ("L7, the usual default", "async"))
+    return page("How to choose L4 or L7", "Answer the questions in sequence. The first match decides.", svg, h=h + 20)
+
+
+def l4_plus_l7():
+    c = Canvas()
+    c.add("cl", 100, 260, "user", "Clients", w=120)
+    c.add("l4", 300, 260, "lb", "L4 load balancer", "fast entry point", w=170)
+    c.add("p1", 540, 180, "lb", "L7 proxy 1")
+    c.add("p2", 540, 340, "lb", "L7 proxy 2")
+    c.add("api", 830, 180, "app", "API servers")
+    c.add("img", 830, 340, "app", "Image servers")
+    c.arrow("cl", "l4", "read")
+    c.arrow("l4", "p1", "read", label="connections")
+    c.arrow("l4", "p2", "read")
+    for p in ("p1", "p2"):
+        c.arrow(p, "api", "async", label="/api" if p == "p1" else None, label_at=0.3)
+        c.arrow(p, "img", "async", label="/images" if p == "p2" else None, label_at=0.3)
+    return page("Use L4 and L7 together", "The L4 load balancer spreads connections. The L7 proxies route each request.",
+                c.svg(), h=450)
+
+
+def consistent_hashing():
+    cx, cy, r = 300, 300, 170
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#CBD5E1" stroke-width="10"/>']
+    def pos(deg, rr=r):
+        a = math.radians(deg - 90)
+        return cx + rr * math.cos(a), cy + rr * math.sin(a)
+    servers = [("A", 20, C["read"]), ("B", 140, C["good"]), ("C", 250, "#D97706")]
+    new = ("D", 80, C["async"])
+    keys = [(35, "A"), (60, "A"), (100, "B"), (125, "B"), (170, "C"), (210, "C"), (300, "A"), (340, "A")]
+    # keys between A (20) and D (80) move to D
+    owner_after = {35: "D", 60: "D"}
+    colors = {s[0]: s[2] for s in servers + [new]}
+    # arcs that belong to D
+    x1, y1 = pos(20)
+    x2, y2 = pos(80)
+    out.append(f'<path d="M{x1:.1f},{y1:.1f} A{r},{r} 0 0 1 {x2:.1f},{y2:.1f}" fill="none" stroke="{C["async"]}" '
+               f'stroke-width="10" opacity="0.35"/>')
+    for deg, owner in keys:
+        x, y = pos(deg)
+        col = colors[owner_after.get(deg, owner)]
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="white" stroke="{col}" stroke-width="3"/>')
+    for name, deg, col in servers + [new]:
+        x, y = pos(deg)
+        dashed = ' stroke-dasharray="5 4"' if name == "D" else ""
+        out.append(f'<rect x="{x-24:.1f}" y="{y-18:.1f}" width="48" height="36" rx="10" fill="{col}"{dashed} '
+                   f'stroke="white" stroke-width="3" filter="url(#shadow)"/>')
+        out.append(text(x, y + 6, name, 16, "white", 800, "middle"))
+    ax, ay = pos(55, r + 52)
+    out.append(text(ax, ay, "keys that move to D", 13, C["async"], 700, "middle", halo=True))
+    out.append(f'<path d="M{cx-30},{cy} A30,30 0 1 1 {cx+30},{cy}" fill="none" stroke="#94A3B8" stroke-width="2.5" '
+               f'marker-end="url(#arr-reply)"/>')
+    out.append(text(cx, cy + 30, "clockwise", 13, C["muted"], 600, "middle"))
+    out.append(legend(560, 120, [
+        (1, "read", "Put each server on a ring at hash(server)."),
+        (2, "read", "Put each key on the ring at hash(key). The key belongs to the next server clockwise."),
+        (3, "async", "Add server D: it takes only the keys between A and D. About 1/N of the keys move."),
+        (4, "good", "Virtual nodes: put each server on the ring many times, to spread the keys more equally."),
+    ], width=40, divider_bottom=520))
+    return page("Consistent hashing", "Adding or removing a server moves only a small part of the keys.",
+                "\n".join(out), h=540)
+
+
+# ---------- real-time collaboration ----------
+
+def lww():
+    t = Timeline([("a", "User A", "user"), ("s", "Server", "app"), ("b", "User B", "user")], 130, 560)
+    t.note(["s"], "document: Hello", C["muted"])
+    t.msg("a", "s", "Full document: Hello world", "write", 1)
+    t.msg("b", "s", "Full document: Hello!", "write", 2)
+    t.note(["s"], "keeps the last one: Hello!", C["bad"], "#FEF2F2")
+    t.msg("s", "a", "Hello!  (your \"world\" is lost)", "bad", dash=True)
+    body = t.render(t.y - 20) + callout(690, 120, 270, "Good for",
+        "A single value that one user changes at a time: a title, a color, a setting.", C["good"], 33)
+    return page("Last write wins", "The server keeps the last version it receives. Concurrent edits are lost.",
+                body, h=t.y + 30)
+
+
+def _doc(x, y, chars, label, color="#94A3B8", ids=None, dead=()):
+    out = [text(x, y - 12, label, 13, C["muted"], 700)]
+    for i, ch in enumerate(chars):
+        gone = i in dead
+        out.append(f'<rect x="{x+i*46}" y="{y}" width="40" height="44" rx="8" fill="{"#F1F5F9" if gone else "white"}" '
+                   f'stroke="{color}" stroke-width="2"{" stroke-dasharray=\"4 3\"" if gone else ""}/>')
+        out.append(text(x + i * 46 + 20, y + 26, ch, 17, "#94A3B8" if gone else C["ink"], 700, "middle"))
+        if ids:
+            out.append(text(x + i * 46 + 20, y + 60, ids[i], 11, C["muted"], 600, "middle"))
+    return "\n".join(out)
+
+
+def naive_ops():
+    out = []
+    out.append(text(250, 115, "User A", 16, C["read"], 800, "middle"))
+    out.append(text(720, 115, "User B", 16, C["write"], 800, "middle"))
+    out.append(_doc(160, 150, "abc", "start"))
+    out.append(_doc(630, 150, "abc", "start"))
+    out.append(_doc(160, 250, "Xabc", "A inserts X at 0", C["read"]))
+    out.append(_doc(630, 250, "ab", "B deletes position 2 (the c)", C["write"]))
+    out.append(_doc(160, 350, "Xac", "applies B's delete at 2: removes b!", C["bad"]))
+    out.append(_doc(630, 350, "Xab", "applies A's insert at 0", C["good"]))
+    out.append(pill(500, 372, "different!", C["bad"], 13, filled=True))
+    out.append(text(60, 450, "B's operation points to position 2, but A's insert moved the text. "
+                             "OT, CRDT and differential sync fix this in different ways.", 14))
+    return page("Send only the changes, without adjustment", "A position becomes wrong when another edit happens first.",
+                "\n".join(out), h=480)
+
+
+def ot():
+    t = Timeline([("a", "User A", "user"), ("s", "Server", "app"), ("b", "User B", "user")], 130, 560)
+    t.msg("a", "s", "Insert X at 0 (version 1)", "write", 1)
+    t.msg("b", "s", "Delete at 2 (version 1)", "write", 2)
+    t.note(["s"], "order: A first, then B", C["muted"])
+    t.note(["s"], "transform B: delete at 3", C["async"], "#F5F3FF")
+    t.msg("s", "b", "Insert X at 0", "async", 3)
+    t.msg("s", "a", "Delete at 3", "async", 4)
+    t.note(["a", "s", "b"], "both copies: Xab", C["good"], "#F0FDF4", bold=True)
+    body = t.render(t.y - 20) + callout(690, 120, 270, "How it works",
+        "A central server puts all operations in one order, and adjusts the positions of the operations that were made on an older version.",
+        C["async"], 33)
+    return page("Operational transformation (OT)", "The server orders the operations and transforms the positions.",
+                body, h=t.y + 30)
+
+
+def crdt():
+    out = []
+    out.append(text(250, 115, "User A", 16, C["read"], 800, "middle"))
+    out.append(text(720, 115, "User B", 16, C["write"], 800, "middle"))
+    out.append(_doc(160, 150, "abc", "start", ids=["A1", "A2", "A3"]))
+    out.append(_doc(630, 150, "abc", "start", ids=["A1", "A2", "A3"]))
+    out.append(_doc(160, 265, "Xabc", "insert X(B1) before A1", C["read"], ids=["B1", "A1", "A2", "A3"]))
+    out.append(_doc(630, 265, "abc", "delete A3: tombstone", C["write"], ids=["A1", "A2", "A3"], dead=(2,)))
+    out.append(_doc(160, 380, "Xabc", "apply: delete A3", C["good"], ids=["B1", "A1", "A2", "A3"], dead=(3,)))
+    out.append(_doc(630, 380, "Xabc", "apply: insert B1 before A1", C["good"], ids=["B1", "A1", "A2", "A3"], dead=(3,)))
+    out.append(pill(500, 402, "same: Xab", C["good"], 13, filled=True))
+    out.append(text(60, 490, "Operations point to IDs that never change, not to positions. "
+                             "Each copy can apply them in any order.", 14))
+    return page("CRDT", "Each character has a unique ID. A delete leaves a tombstone.", "\n".join(out), h=520)
+
+
+def diff_sync():
+    c = Canvas()
+    c.add("cd", 130, 200, "app", "Client document")
+    c.add("cs", 130, 400, "plain", "Client shadow", "last synchronized")
+    c.add("ss", 640, 400, "plain", "Server shadow", "last synchronized")
+    c.add("sd", 640, 200, "app", "Server document")
+    c.arrow("cd", "cs", "read", num=1, label="diff", label_at=0.5)
+    c.arrow("cs", "ss", "write", num=2, label="send the patch")
+    c.arrow("ss", "sd", "async", num=3, label="fuzzy patch", label_at=0.5)
+    c.arrow("sd", "cd", "reply", num=4, dash=True, curve=-50, label="same loop in the other direction")
+    c.extra.append(legend(780, 130, [
+        (1, "read", "Compare the document with its shadow."),
+        (2, "write", "Send the difference (a patch)."),
+        (3, "async", "Apply it exactly to the shadow, and best effort to the document."),
+        (4, "reply", "Repeat, in both directions."),
+    ], width=22, divider_bottom=470))
+    return page("Differential synchronization", "A loop of diff and patch, with a shadow copy on each side.", c.svg())
+
+
+def rtc_choose():
+    svg, h = decision([
+        ("Small separate values, and rare conflicts?", "Yes", "Last write wins for each field", "write"),
+        ("Long offline editing, or peer-to-peer?", "Yes", "CRDT library", "good"),
+        ("Text, always online, with a central server?", "Yes", "OT, or a CRDT library with a server", "async"),
+        ("Simplest, any format, some loss acceptable?", "Yes", "Differential synchronization", "read"),
+    ], ("CRDT library", "good"))
+    return page("How to choose a merge method", "Answer the questions in sequence. The first yes decides.", svg, h=h + 20)
+
+
+# ---------- threads and workers ----------
+
+def worker_pool():
+    out = []
+    out.append(f'<rect x="60" y="200" width="200" height="90" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5" '
+               f'filter="url(#shadow)"/>')
+    for i in range(6):
+        out.append(f'<rect x="{78+i*28}" y="220" width="22" height="34" rx="4" fill="#7C3AED" opacity="{0.4+i*0.1:.2f}"/>')
+    out.append(text(160, 276, "Queue: jobs waiting", 14, C["ink"], 700, "middle"))
+    boxes = []
+    for w, y in enumerate((130, 290, 450)):
+        out.append(f'<rect x="420" y="{y-60}" width="300" height="120" rx="14" fill="#FDF2F8" stroke="#DB2777" '
+                   f'stroke-width="2.5" filter="url(#shadow)"/>')
+        out.append(text(440, y - 32, f"Worker process {w+1}", 15, C["ink"], 700))
+        busy = (3, 4, 2)[w]
+        for s in range(4):
+            full = s < busy
+            out.append(f'<rect x="{440+s*68}" y="{y-14}" width="58" height="48" rx="8" fill="{"#DB2777" if full else "white"}" '
+                       f'stroke="#DB2777" stroke-width="2"{"" if full else " stroke-dasharray=\"4 3\""}/>')
+            out.append(text(440 + s * 68 + 29, y + 15, "busy" if full else "free", 12, "white" if full else "#DB2777", 700,
+                            "middle"))
+        boxes.append(Box(570, y, 300, 120))
+    qb = Box(160, 245, 200, 90)
+    arrows = [connect(boxes[w], qb, "async", label="pull: I have a free slot" if w == 1 else None, label_dy=-10)
+              for w in (1, 2)]
+    out.append(legend(770, 130, [
+        (1, "async", "A worker takes a new job only when it has a free slot (pull, not push)."),
+        (2, "async", "Total capacity = workers × slots."),
+        (3, "read", "Scale on the queue depth: a longer queue means more workers."),
+    ], width=24, divider_bottom=520))
+    return page("Worker pool", "Each worker has N slots. Workers pull jobs when they have a free slot.",
+                "\n".join(arrows + out), h=540)
+
+
+PICTURES = {
+    "cache-hit-miss.svg": cache_hit_miss,
+    "cache-layers.svg": cache_layers,
+    "cache-stampede-lock.svg": stampede_lock,
+    "pacelc.svg": pacelc,
+    "replication-sync.svg": repl_sync,
+    "replication-async.svg": repl_async,
+    "replication-semi-sync.svg": repl_semi,
+    "single-leader.svg": single_leader,
+    "multi-leader.svg": multi_leader,
+    "leaderless.svg": leaderless,
+    "replication-lag.svg": replication_lag,
+    "circuit-breaker.svg": circuit_breaker,
+    "backoff.svg": backoff,
+    "message-queue.svg": mq_overview,
+    "ack.svg": mq_ack,
+    "at-most-once.svg": at_most_once,
+    "at-least-once.svg": at_least_once,
+    "exactly-once.svg": exactly_once,
+    "competing-consumers.svg": competing_consumers,
+    "pub-sub.svg": pub_sub_model,
+    "partition-key.svg": partition_key,
+    "dead-letter-queue.svg": dlq_flow,
+    "queue-vs-log.svg": queue_vs_log,
+    "crash-window.svg": crash_window,
+    "load-balancer.svg": lb_overview,
+    "l4-l7-envelope.svg": l4_l7,
+    "l4-l7-choose.svg": lb_choose,
+    "l4-plus-l7.svg": l4_plus_l7,
+    "consistent-hashing.svg": consistent_hashing,
+    "last-write-wins.svg": lww,
+    "naive-operations.svg": naive_ops,
+    "operational-transformation.svg": ot,
+    "crdt.svg": crdt,
+    "differential-sync.svg": diff_sync,
+    "merge-method-choose.svg": rtc_choose,
+    "worker-pool.svg": worker_pool,
+}

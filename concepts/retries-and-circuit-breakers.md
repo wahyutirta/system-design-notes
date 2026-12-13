@@ -44,6 +44,8 @@ A retry sends a failed request again. A circuit breaker stops all requests to a 
 - **Jitter:** Add a random part to each wait. Then many clients do not retry at the same time.
 - **Retry-After:** If the server sends a `Retry-After` header (with `429` or `503`), wait that time.
 
+![Exponential backoff: each wait doubles up to a maximum, and jitter adds a random part](../images/concepts/backoff.svg)
+
 ## When to stop
 
 - Stop after a maximum number of attempts, or after a total time limit.
@@ -66,15 +68,7 @@ A retry sends a failed request again. A circuit breaker stops all requests to a 
 | Open | The breaker rejects all requests immediately. It does not call the service. | Half-open, after a wait time |
 | Half-open | The breaker lets a small number of test requests go to the service. | Closed, if the tests are successful. Open, if they fail. |
 
-```mermaid
-stateDiagram-v2
-    state "Half-open" as HalfOpen
-    [*] --> Closed
-    Closed --> Open: failures more than the limit
-    Open --> HalfOpen: after a wait time
-    HalfOpen --> Closed: test requests successful
-    HalfOpen --> Open: a test request fails
-```
+![Circuit breaker states: closed, open and half-open, with the transitions between them](../images/concepts/circuit-breaker.svg)
 
 **Retries and circuit breakers together:**
 

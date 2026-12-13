@@ -30,40 +30,95 @@ Replication keeps a copy of the same data on more than one node. It gives more r
 
 ## Replication modes
 
-| Mode | How it works | Trade-off |
-|---|---|---|
-| Synchronous | The primary waits until the replica confirms each write. | The replica has no stale data, but writes are slower. If the replica stops, writes stop. |
-| Asynchronous | The primary confirms the write immediately, and sends it to the replicas after that. | Writes are fast, but replication lag occurs. If the primary fails, the latest writes can be lost. |
-| Semi-synchronous | The primary waits for one replica only, not all replicas. | A balance between the two modes above. |
+### Synchronous
+
+![Synchronous replication: the client waits until both replicas confirm the write](../images/concepts/replication-sync.svg)
+
+The primary waits until the replica confirms each write.
+
+| Pros | Cons |
+|---|---|
+| The replica has no stale data. | Writes are slower. |
+| No write is lost if the primary fails. | If the replica stops, writes stop. |
+
+**Use it when:** Stale data or a lost write is not acceptable, and the replica is near the primary.
+
+### Asynchronous
+
+![Asynchronous replication: the primary answers immediately; replica 2 still has the old value](../images/concepts/replication-async.svg)
+
+The primary confirms the write immediately, and sends it to the replicas after that.
+
+| Pros | Cons |
+|---|---|
+| Writes are fast. | Replication lag occurs, so reads from a replica can be stale. |
+| A slow or stopped replica does not stop the writes. | If the primary fails, the latest writes can be lost. |
+
+**Use it when:** Read replicas for scaling reads.
+
+### Semi-synchronous
+
+![Semi-synchronous replication: the primary answers after one replica confirms](../images/concepts/replication-semi-sync.svg)
+
+The primary waits for one replica only, not all replicas.
+
+| Pros | Cons |
+|---|---|
+| A balance between the two modes above. | Writes are slower than asynchronous. |
+| Each write is on at least two servers before the client gets OK. | The other replicas can still be stale. |
+
+**Use it when:** You want no lost writes after a failover, but not the latency of fully synchronous replication.
 
 Most read replica setups use asynchronous replication.
 
 ## Replication topologies
 
-| Topology | How it works | Example |
-|---|---|---|
-| Single leader | One primary gets all writes. Replicas serve reads. | PostgreSQL, MySQL |
-| Multi-leader | Many nodes accept writes. They send their writes to each other. | Systems in many regions. Conflicts can occur, and you must resolve them. See [Real-time collaboration](real-time-collaboration.md) for merge methods. |
-| Leaderless | The client writes to many nodes and reads from many nodes. | Cassandra, DynamoDB |
+### Single leader
+
+![Single leader: the clients write to the primary, which copies to three replicas that serve reads](../images/concepts/single-leader.svg)
+
+One primary gets all writes. Replicas serve reads.
+
+| Pros | Cons |
+|---|---|
+| Simple. No write conflicts. | All writes go to one node, so the primary limits the write throughput. |
+|  | Failover is necessary when the primary fails. |
+
+**Use it when:** Most systems. Start here. Example: PostgreSQL, MySQL.
+
+### Multi-leader
+
+![Multi-leader: a leader in Europe and a leader in Asia accept writes and send them to each other](../images/concepts/multi-leader.svg)
+
+Many nodes accept writes. They send their writes to each other.
+
+| Pros | Cons |
+|---|---|
+| Fast writes in each region. | Conflicts can occur, and you must resolve them. See [Real-time collaboration](real-time-collaboration.md) for merge methods. |
+| A region can continue alone when the network between regions fails. |  |
+
+**Use it when:** Systems in many regions.
+
+### Leaderless
+
+![Leaderless quorum: the client writes to 2 of 3 nodes and reads from 2 of 3 nodes](../images/concepts/leaderless.svg)
+
+The client writes to many nodes and reads from many nodes.
+
+| Pros | Cons |
+|---|---|
+| No failover: any node can take a write. | Reads and writes go to many nodes. |
+| High availability for writes. | Conflicts are possible, and you must resolve them. |
+
+**Use it when:** High write availability matters more than simple consistency. Example: Cassandra, DynamoDB.
 
 **Leaderless quorum:** With N copies, a write goes to W nodes and a read goes to R nodes. If `W + R > N`, each read includes at least one node with the latest write.
 
 ## Problems from replication lag
 
-With asynchronous replication, a read can go to a replica before the write gets there:
+With asynchronous replication, a read can go to a replica before the write gets there.
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant P as Primary
-    participant R as Replica
-    U->>P: Write, name = Ann
-    P-->>U: OK
-    U->>R: Read the name
-    R-->>U: The old name, stale
-    P->>R: Send the write
-    Note over R: Now the replica has name = Ann
-```
+![Replication lag: the user reads a replica before the write arrives, and sees the old name](../images/concepts/replication-lag.svg)
 
 | Problem | Cause | Fix |
 |---|---|---|

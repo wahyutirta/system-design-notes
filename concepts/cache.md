@@ -11,25 +11,13 @@ A cache is temporary, fast storage for data that users read recently or frequent
 - **Hit ratio:** The number of hits divided by all reads. A higher hit ratio means fewer requests to the source.
 - **TTL (time to live):** The time after which a cached copy expires.
 
-```mermaid
-sequenceDiagram
-    participant A as App
-    participant C as Cache
-    participant D as Database
-    A->>C: Get user 42
-    alt Cache hit
-        C-->>A: Value
-    else Cache miss
-        C-->>A: Not found
-        A->>D: Read user 42
-        D-->>A: Value
-        A->>C: Set user 42 with a TTL
-    end
-```
+![Cache hit and cache miss: a hit returns the value; a miss reads the database and sets the cache](../images/concepts/cache-hit-miss.svg)
 
 ### Where caches are
 
 A request can pass through many cache layers. Each layer that has the data stops the request early.
+
+![Cache layers from the client to the database; the first layer with a hit answers](../images/concepts/cache-layers.svg)
 
 | Layer | Example | Advantage | Disadvantage | Good for |
 |---|---|---|---|---|
@@ -243,21 +231,7 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 - **Serve stale while you refresh:** Return the old value, and let one request refresh it in the background.
 - **TTL jitter:** Add a random part to each TTL. Then many keys do not expire at the same time.
 
-```mermaid
-sequenceDiagram
-    participant R1 as Request 1
-    participant R2 as Request 2
-    participant C as Cache
-    participant D as Database
-    R1->>C: Get post 42: miss
-    R1->>C: Get the lock: success
-    R2->>C: Get post 42: miss
-    R2->>C: Get the lock: failed
-    Note over R2: Wait a short time
-    R1->>D: Read post 42
-    R1->>C: Set post 42, release the lock
-    R2->>C: Get post 42: hit
-```
+![Request coalescing: only the request with the lock reads the database; the other request waits and then gets a hit](../images/concepts/cache-stampede-lock.svg)
 
 ### Stale data (cache consistency)
 

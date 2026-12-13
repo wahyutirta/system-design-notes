@@ -341,3 +341,40 @@ class Timeline:
                        f'stroke="{st["stroke"]}" stroke-width="2.5" filter="url(#shadow)"/>')
             out.append(text(x, self.top + 27, label, 15, C["ink"], 700, "middle"))
         return "\n".join(out)
+
+
+# ---------- decision trees ----------
+
+def decision(questions, final, x_q=260, x_r=720, top=110, q_w=380, r_w=330, step=96):
+    """A chain of yes/no questions.
+
+    questions: list of (question, branch_label, result, result_role). The branch goes right to the result.
+    The other answer goes down to the next question. final: (label, role) at the bottom.
+    Returns (svg, height_used).
+    """
+    out = []
+    y = top + 32
+    for i, (q, branch, result, role) in enumerate(questions):
+        out.append(f'<rect x="{x_q-q_w/2}" y="{y-28}" width="{q_w}" height="56" rx="12" fill="#F8FAFC" '
+                   f'stroke="#64748B" stroke-width="2" filter="url(#shadow)"/>')
+        out.append(num_badge(x_q - q_w / 2, y - 28, i + 1, "#64748B", r=12))
+        parts = textwrap.wrap(q, 46)
+        for j, p in enumerate(parts):
+            out.append(text(x_q, y + 5 + 17 * j - 8.5 * (len(parts) - 1), p, 14, C["ink"], 600, "middle"))
+        color = C[role]
+        out.append(f'<line x1="{x_q+q_w/2+4}" y1="{y}" x2="{x_r-r_w/2-8}" y2="{y}" stroke="{color}" stroke-width="3" '
+                   f'marker-end="url(#arr-{role})"/>')
+        out.append(text((x_q + q_w / 2 + x_r - r_w / 2) / 2, y - 8, branch, 13, color, 700, "middle", halo=True))
+        out.append(f'<rect x="{x_r-r_w/2}" y="{y-22}" width="{r_w}" height="44" rx="12" fill="white" stroke="{color}" '
+                   f'stroke-width="2.5"/>')
+        out.append(text(x_r, y + 5, result, 14, color, 700, "middle"))
+        other = "No" if branch.lower().startswith("yes") else "Yes"
+        out.append(f'<line x1="{x_q}" y1="{y+30}" x2="{x_q}" y2="{y+step-34}" stroke="#64748B" stroke-width="2.5" '
+                   f'marker-end="url(#arr-muted)"/>')
+        out.append(text(x_q + 10, y + step / 2 + 4, other, 13, C["muted"], 700))
+        y += step
+    label, role = final
+    out.append(f'<rect x="{x_q-q_w/2}" y="{y-24}" width="{q_w}" height="48" rx="12" fill="white" stroke="{C[role]}" '
+               f'stroke-width="2.5"/>')
+    out.append(text(x_q, y + 5, label, 14, C[role], 700, "middle"))
+    return "\n".join(out), y + 40

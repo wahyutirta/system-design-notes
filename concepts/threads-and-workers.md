@@ -59,6 +59,8 @@ Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 
 
 ## Worker pool (system level)
 
+![Worker pool: three worker processes with 4 slots each pull jobs from a queue when they have a free slot](../images/concepts/worker-pool.svg)
+
 - Each worker process has N slots (threads or coroutines).
 - Total capacity = number of workers × slots for each worker.
 - **Pull, not push:** A worker takes a new job only when it has a free slot. This gives [backpressure](message-queues.md#backpressure-producers-faster-than-consumers) automatically.

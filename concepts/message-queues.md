@@ -12,18 +12,7 @@ A message queue holds messages between a producer and a consumer.
 
 **Key word: decoupling.** The producer and the consumer do not need to know each other, run at the same time, or scale together.
 
-```mermaid
-flowchart LR
-    C[Client] -->|request| API[API server]
-    API -.->|respond immediately| C
-    API -->|message| Q[(Message queue)]
-    Q --> W1[Worker 1]
-    Q --> W2[Worker 2]
-    Q --> W3[Worker 3]
-    W1 --> DB[(Database)]
-    W2 --> DB
-    W3 --> DB
-```
+![Message queue: the API writes a message and answers; three workers read the queue and write to the database](../images/concepts/message-queue.svg)
 
 The API server stays small and fast. It only writes a message to the queue. The workers do the slow work at their own speed.
 
@@ -64,17 +53,7 @@ The API server stays small and fast. It only writes a message to the queue. The 
 
 The consumer tells the broker when it completed the work (an acknowledgement, or "ack").
 
-```mermaid
-sequenceDiagram
-    participant P as Producer
-    participant Q as Message queue
-    participant C as Consumer
-    P->>Q: Send message
-    Q->>C: Deliver message
-    Note over C: Do the work
-    C->>Q: Ack
-    Note over Q: Remove the message
-```
+![Ack: consumer 1 crashes before the ack, the queue gives the message to consumer 2, which acks it](../images/concepts/ack.svg)
 
 **Crash before the ack:**
 
@@ -93,11 +72,42 @@ Thus, the consumer must be idempotent. See [Idempotency: The crash window](idemp
 
 ## Delivery guarantees
 
-| Guarantee | Meaning | How | Use it when |
-|---|---|---|---|
-| At-most-once | The message arrives 0 or 1 time. It can be lost. | Fire and forget, or ack before the work | Loss is acceptable: metrics, logs, location updates |
-| At-least-once | The message arrives 1 or more times. Duplicates can occur. | Ack after the work | Most systems. The consumer must be [idempotent](idempotency.md). |
-| Exactly-once | Each message has its effect one time only. | Not possible across a network by delivery alone. See below. | |
+### At-most-once
+
+![At-most-once: the consumer acks first, then crashes, and the message is lost](../images/concepts/at-most-once.svg)
+
+The message arrives 0 or 1 time. It can be lost. How: fire and forget, or ack before the work.
+
+| Pros | Cons |
+|---|---|
+| The simplest and the fastest. | A crash loses the message. |
+| No duplicates. |  |
+
+**Use it when:** Loss is acceptable: metrics, logs, location updates.
+
+### At-least-once
+
+![At-least-once: the consumer crashes before the ack, so the message comes again and the work runs two times](../images/concepts/at-least-once.svg)
+
+The message arrives 1 or more times. Duplicates can occur. How: ack after the work.
+
+| Pros | Cons |
+|---|---|
+| No message is lost. | Duplicates can occur. The consumer must be [idempotent](idempotency.md). |
+
+**Use it when:** Most systems.
+
+### Exactly-once
+
+![Exactly-once processing: the second delivery finds the key already done, and skips the work](../images/concepts/exactly-once.svg)
+
+Each message has its effect one time only. This is not possible across a network by delivery alone. See below.
+
+| Pros | Cons |
+|---|---|
+| The effect occurs one time, also after a crash. | You must store a key for each message, and check it. |
+
+**Use it when:** Money, orders and other side effects that must not occur two times.
 
 **Exactly-once in practice:**
 
@@ -109,10 +119,30 @@ Thus, the consumer must be idempotent. See [Idempotency: The crash window](idemp
 
 ## Multiple consumers
 
-| Model | Each message goes to | Use it when |
-|---|---|---|
-| Competing consumers (work queue) | One consumer from the group | You want to divide jobs between workers. |
-| Publish/subscribe (pub/sub) | One copy to each subscriber group | Many services must react to the same event. Example: "order placed" goes to email, analytics and inventory. |
+### Competing consumers (work queue)
+
+![Competing consumers: three workers share one queue, and each message goes to one worker](../images/concepts/competing-consumers.svg)
+
+Each message goes to one consumer from the group.
+
+| Pros | Cons |
+|---|---|
+| Add consumers to process more jobs. | The order across consumers is not kept. |
+
+**Use it when:** You want to divide jobs between workers.
+
+### Publish/subscribe (pub/sub)
+
+![Pub/sub: one order placed event goes to the email, analytics and inventory subscriber groups](../images/concepts/pub-sub.svg)
+
+Each subscriber group gets one copy of each message.
+
+| Pros | Cons |
+|---|---|
+| The producer does not need to know the subscribers. | Each group must handle all messages at its own speed. |
+| Add a new subscriber without a change to the producer. |  |
+
+**Use it when:** Many services must react to the same event. Example: "order placed" goes to email, analytics and inventory.
 
 You can combine the two. Each service is one subscriber group, and inside each group, many consumers compete for the messages.
 
@@ -127,6 +157,8 @@ You can combine the two. Each service is one subscriber group, and inside each g
 - In a consumer group, one consumer processes each partition. Thus, messages in one partition stay in sequence.
 - There is no order across different partitions.
 - A **partition key** selects the partition: `partition = hash(key) mod N`. Messages with the same key go to the same partition, so they stay in sequence.
+
+![Partition key: both messages of user 42 go to partition 1, so one consumer processes them in sequence](../images/concepts/partition-key.svg)
 
 **Example:** User 42 deposits $100, and then withdraws $50.
 
@@ -175,14 +207,7 @@ This is the same problem as a hot key in a shard. See [02. Scale writes](../patt
 
 **Solution:** After N failed attempts, move the message to a dead-letter queue.
 
-```mermaid
-flowchart LR
-    P[Producer] --> Q[(Main queue)]
-    Q --> C[Consumer]
-    C -.->|after N failed attempts| DLQ[(Dead-letter queue)]
-    DLQ -.->|alert| OPS[On-call engineer]
-    DLQ -.->|redrive after the fix| Q
-```
+![Dead-letter queue: after N failed attempts the message moves to the DLQ, which alerts and can redrive it](../images/concepts/dead-letter-queue.svg)
 
 **What to do with dead messages (this shows seniority):**
 
@@ -204,6 +229,8 @@ flowchart LR
 - The producer can wait for the leader only (fast, but a message can be lost), or for all in-sync replicas (safe, but slower).
 
 **Retention:** Brokers have two models.
+
+![Queue or log: a queue deletes acked messages; a log keeps them, and each consumer group has its own offset](../images/concepts/queue-vs-log.svg)
 
 | Model | After the consumer acks | Replay | Examples |
 |---|---|---|---|

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Single leader</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="458" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Single leader</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">One primary gets all writes. Replicas copy it and serve reads.</text>
+<path d="M209.0,290.5 L369.0,210.5" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<text x="289.0" y="236.5" font-size="13" fill="#EA580C" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">all writes</text>
+<path d="M529.0,161.0 L719.0,139.3" fill="none" stroke="#7C3AED" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<text x="624.0" y="136.1" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">copy</text>
+<path d="M529.0,188.1 L719.0,231.5" fill="none" stroke="#7C3AED" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<path d="M529.0,215.1 L719.0,323.7" fill="none" stroke="#7C3AED" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<path d="M209.0,334.7 L719.0,365.2" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="438.5" y="334.4" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">reads</text>
+<rect x="55.0" y="287.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="112" y="298.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="112" y1="306.0" x2="148" y2="306.0" stroke="#2563EB" stroke-width="2"/><circle cx="117" cy="302.0" r="1.6" fill="#2563EB"/><circle cx="122" cy="302.0" r="1.6" fill="#2563EB"/>
+<text x="130.0" y="349.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Clients</text>
+<rect x="375.0" y="127.0" width="150" height="86" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<ellipse cx="450" cy="141.0" rx="16" ry="5" fill="white" stroke="#059669" stroke-width="2"/><path d="M434,141.0 L434,161.0 A16,5 0 0 0 466,161.0 L466,141.0" fill="white" stroke="#059669" stroke-width="2"/><path d="M434,151.0 A16,5 0 0 0 466,151.0" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="450.0" y="185.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Primary</text>
+<text x="450.0" y="202.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">accepts writes</text>
+<rect x="725.0" y="87.0" width="150" height="86" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<ellipse cx="800" cy="101.0" rx="16" ry="5" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,101.0 L784,121.0 A16,5 0 0 0 816,121.0 L816,101.0" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,111.0 A16,5 0 0 0 816,111.0" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="800.0" y="145.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Replica 1</text>
+<text x="800.0" y="162.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">serves reads</text>
+<rect x="725.0" y="207.0" width="150" height="86" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<ellipse cx="800" cy="221.0" rx="16" ry="5" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,221.0 L784,241.0 A16,5 0 0 0 816,241.0 L816,221.0" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,231.0 A16,5 0 0 0 816,231.0" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="800.0" y="265.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Replica 2</text>
+<text x="800.0" y="282.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">serves reads</text>
+<rect x="725.0" y="327.0" width="150" height="86" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<ellipse cx="800" cy="341.0" rx="16" ry="5" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,341.0 L784,361.0 A16,5 0 0 0 816,361.0 L816,341.0" fill="white" stroke="#059669" stroke-width="2"/><path d="M784,351.0 A16,5 0 0 0 816,351.0" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="800.0" y="385.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Replica 3</text>
+<text x="800.0" y="402.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">serves reads</text>
+</svg>

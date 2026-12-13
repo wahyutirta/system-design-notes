@@ -46,20 +46,7 @@ Without idempotency, a retry can charge a card two times or send two emails.
 
 Each system that retries a step has a short time when the side effect is complete, but the system does not know it.
 
-```mermaid
-sequenceDiagram
-    participant O as Orchestrator
-    participant W as Worker
-    participant P as Payment provider
-    O->>W: Job ChargeCard
-    W->>P: Charge the card
-    P-->>W: Charge successful
-    Note over W: Worker crashes before it reports the result
-    Note over O: Timeout without a result
-    O->>W: Give the job to a different worker
-    W->>P: Charge the card again
-    Note over P: Without an idempotency key, the customer pays two times
-```
+![The crash window: worker 1 charges the card and crashes, so worker 2 charges the card again](../images/concepts/crash-window.svg)
 
 The orchestrator can be a queue, a [workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) or an HTTP client that retries. This problem occurs with all of them.
 

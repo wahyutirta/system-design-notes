@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Retention: queue or log</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="458" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Retention: queue or log</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">A queue deletes acked messages. A log keeps them, so consumers can replay.</text>
+<text x="60.0" y="132.0" font-size="15" fill="#0F172A" font-weight="800" text-anchor="start">Queue: the broker removes each message after the ack</text>
+<rect x="60" y="150" width="82" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="101.0" y="177.0" font-size="14" fill="#94A3B8" font-weight="600" text-anchor="middle">m1</text>
+<rect x="152" y="150" width="82" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="193.0" y="177.0" font-size="14" fill="#94A3B8" font-weight="600" text-anchor="middle">m2</text>
+<rect x="244" y="150" width="82" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="285.0" y="177.0" font-size="14" fill="#94A3B8" font-weight="600" text-anchor="middle">m3</text>
+<rect x="336" y="150" width="82" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="377.0" y="177.0" font-size="14" fill="#94A3B8" font-weight="600" text-anchor="middle">m4</text>
+<rect x="428" y="150" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="469.0" y="177.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">m5</text>
+<rect x="520" y="150" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="561.0" y="177.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">m6</text>
+<rect x="612" y="150" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="653.0" y="177.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">m7</text>
+<rect x="704" y="150" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="745.0" y="177.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">m8</text>
+<text x="60.0" y="222.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">m1 to m4 are acked and gone. No replay.</text>
+<text x="60.0" y="282.0" font-size="15" fill="#0F172A" font-weight="800" text-anchor="start">Log: messages stay until the retention time ends</text>
+<rect x="60" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="101.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 0</text>
+<rect x="152" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="193.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 1</text>
+<rect x="244" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="285.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 2</text>
+<rect x="336" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="377.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 3</text>
+<rect x="428" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="469.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 4</text>
+<rect x="520" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="561.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 5</text>
+<rect x="612" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="653.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 6</text>
+<rect x="704" y="300" width="82" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="745.0" y="327.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">offset 7</text>
+<path d="M645,282 L661,282 L653,298" fill="#2563EB"/>
+<text x="653.0" y="276.0" font-size="13" fill="#2563EB" font-weight="700" text-anchor="middle">Consumer group A</text>
+<path d="M277,362 L293,362 L285,346" fill="#7C3AED"/>
+<text x="285.0" y="382.0" font-size="13" fill="#7C3AED" font-weight="700" text-anchor="middle">Consumer group B</text>
+<text x="60.0" y="420.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Each group keeps its own position (offset). A group can move back and read old messages again (replay).</text>
+</svg>

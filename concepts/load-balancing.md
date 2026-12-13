@@ -10,17 +10,7 @@ A load balancer is a component that receives all incoming requests and divides t
 - It sends traffic only to healthy servers (health checks).
 - It lets you add or remove servers without a change for the clients.
 
-```mermaid
-flowchart LR
-    U1[User] --> LB[Load balancer]
-    U2[User] --> LB
-    U3[User] --> LB
-    LB --> A1[App server 1]
-    LB --> A2[App server 2]
-    LB -.->|no traffic: health check failed| A3[App server 3]
-    A1 --> DB[(Database)]
-    A2 --> DB
-```
+![Load balancer: users send requests to one load balancer, which sends them only to the healthy app servers](../images/concepts/load-balancer.svg)
 
 ## Why?
 
@@ -81,6 +71,8 @@ Network communication is described in layers (the OSI model). Each layer adds in
 - An **L4 load balancer** reads only the address on the envelope (IP address and port). It does not open the envelope.
 - An **L7 load balancer** opens the envelope and reads the letter (the HTTP request: path, headers, cookies). Then it decides where to send it.
 
+![L4 reads only the address on the envelope; L7 opens it and reads the HTTP request](../images/concepts/l4-l7-envelope.svg)
+
 ### How each one operates
 
 **L4 load balancer:**
@@ -128,34 +120,13 @@ Yes. Each load balancer operates at L4 or at L7, and the choice changes what it 
 5. **Do you need extreme throughput or millions of connections, and only simple spreading?** If yes, use L4.
 6. **None of the above?** For a web app or an HTTP API, use L7. It is the usual default.
 
-```mermaid
-flowchart TD
-    Q1{HTTP, gRPC or WebSocket?} -->|No| L4A[L4]
-    Q1 -->|Yes| Q2{Routing by path, header or cookie, or a feature for each request?}
-    Q2 -->|Yes| L7A[L7]
-    Q2 -->|No| Q3{HTTP/2 or gRPC?}
-    Q3 -->|Yes| L7B[L7]
-    Q3 -->|No| Q4{TLS must stay encrypted until the server?}
-    Q4 -->|Yes| L4B[L4 with TLS passthrough]
-    Q4 -->|No| Q5{Extreme throughput and only simple spreading?}
-    Q5 -->|Yes| L4C[L4]
-    Q5 -->|No| L7C[L7, the usual default]
-```
+![How to choose L4 or L7: five yes/no questions in sequence; the default is L7](../images/concepts/l4-l7-choose.svg)
 
 ### Use both together
 
-Large systems frequently use both:
+Large systems frequently use both.
 
-```mermaid
-flowchart LR
-    C[Clients] --> L4[L4 load balancer]
-    L4 --> P1[L7 proxy 1]
-    L4 --> P2[L7 proxy 2]
-    P1 -->|/api| API[API servers]
-    P1 -->|/images| IMG[Image servers]
-    P2 -->|/api| API
-    P2 -->|/images| IMG
-```
+![An L4 load balancer spreads connections to two L7 proxies, which route /api and /images](../images/concepts/l4-plus-l7.svg)
 
 - The L4 load balancer is the fast entry point. It spreads connections across a group of L7 proxies.
 - The L7 proxies read each request and route it by path, header or cookie.
@@ -196,6 +167,8 @@ flowchart LR
 4. When you add a server, it takes only the keys between it and the previous server. Approximately 1/N of the keys move.
 
 **Virtual nodes:** Put each server on the ring many times (for example, 100 positions). This spreads the keys more equally, and a stronger server can get more positions.
+
+![Consistent hashing ring: servers A, B and C; new server D takes only the keys between A and D](../images/concepts/consistent-hashing.svg)
 
 ## Sticky sessions
 

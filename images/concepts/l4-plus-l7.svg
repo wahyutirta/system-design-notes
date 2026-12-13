@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Use L4 and L7 together</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="448" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Use L4 and L7 together</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The L4 load balancer spreads connections. The L7 proxies route each request.</text>
+<path d="M164.0,260.0 L209.0,260.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<path d="M389.0,230.3 L459.0,207.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="424.0" y="204.7" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">connections</text>
+<path d="M389.0,289.7 L459.0,313.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<path d="M619.0,180.0 L749.0,180.0" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<text x="658.0" y="166.0" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">/api</text>
+<path d="M619.0,223.6 L749.0,295.3" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<path d="M619.0,296.4 L749.0,224.7" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<path d="M619.0,340.0 L749.0,340.0" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<text x="658.0" y="326.0" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">/images</text>
+<rect x="40.0" y="217.0" width="120" height="86" rx="14" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="100" cy="235.0" r="6.5" fill="#334155"/><path d="M88,255.0 a12,11 0 0 1 24,0 z" fill="#334155"/>
+<text x="100.0" y="279.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Clients</text>
+<rect x="215.0" y="217.0" width="170" height="86" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="287" cy="241.0" r="4" fill="#4F46E5"/><line x1="291" y1="241.0" x2="310" y2="230.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="313" cy="230.0" r="3.2" fill="#4F46E5"/><line x1="291" y1="241.0" x2="310" y2="241.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="313" cy="241.0" r="3.2" fill="#4F46E5"/><line x1="291" y1="241.0" x2="310" y2="252.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="313" cy="252.0" r="3.2" fill="#4F46E5"/>
+<text x="300.0" y="275.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">L4 load balancer</text>
+<text x="300.0" y="292.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">fast entry point</text>
+<rect x="465.0" y="137.0" width="150" height="86" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="527" cy="161.0" r="4" fill="#4F46E5"/><line x1="531" y1="161.0" x2="550" y2="150.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="150.0" r="3.2" fill="#4F46E5"/><line x1="531" y1="161.0" x2="550" y2="161.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="161.0" r="3.2" fill="#4F46E5"/><line x1="531" y1="161.0" x2="550" y2="172.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="172.0" r="3.2" fill="#4F46E5"/>
+<text x="540.0" y="199.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">L7 proxy 1</text>
+<rect x="465.0" y="297.0" width="150" height="86" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="527" cy="321.0" r="4" fill="#4F46E5"/><line x1="531" y1="321.0" x2="550" y2="310.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="310.0" r="3.2" fill="#4F46E5"/><line x1="531" y1="321.0" x2="550" y2="321.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="321.0" r="3.2" fill="#4F46E5"/><line x1="531" y1="321.0" x2="550" y2="332.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="553" cy="332.0" r="3.2" fill="#4F46E5"/>
+<text x="540.0" y="359.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">L7 proxy 2</text>
+<rect x="755.0" y="137.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="812" y="148.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="812" y1="156.0" x2="848" y2="156.0" stroke="#2563EB" stroke-width="2"/><circle cx="817" cy="152.0" r="1.6" fill="#2563EB"/><circle cx="822" cy="152.0" r="1.6" fill="#2563EB"/>
+<text x="830.0" y="199.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">API servers</text>
+<rect x="755.0" y="297.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="812" y="308.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="812" y1="316.0" x2="848" y2="316.0" stroke="#2563EB" stroke-width="2"/><circle cx="817" cy="312.0" r="1.6" fill="#2563EB"/><circle cx="822" cy="312.0" r="1.6" fill="#2563EB"/>
+<text x="830.0" y="359.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Image servers</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Differential synchronization</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="498" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Differential synchronization</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">A loop of diff and patch, with a shadow copy on each side.</text>
+<path d="M130.0,247.0 L130.0,351.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<circle cx="130.0" cy="299.0" r="13" fill="#2563EB" stroke="white" stroke-width="3"/><text x="130.0" y="303.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="130.0" y="279.0" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">diff</text>
+<path d="M209.0,400.0 L559.0,400.0" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<circle cx="384.0" cy="400.0" r="13" fill="#EA580C" stroke="white" stroke-width="3"/><text x="384.0" y="404.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="384.0" y="380.0" font-size="13" fill="#EA580C" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">send the patch</text>
+<path d="M640.0,353.0 L640.0,249.0" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<circle cx="640.0" cy="301.0" r="13" fill="#7C3AED" stroke="white" stroke-width="3"/><text x="640.0" y="305.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="640.0" y="281.0" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">fuzzy patch</text>
+<path d="M561.0,231.0 Q385.0,300.0 211.0,231.8" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-reply)"/>
+<circle cx="385.5" cy="265.7" r="13" fill="#94A3B8" stroke="white" stroke-width="3"/><text x="385.5" y="270.5" font-size="13" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="385.5" y="245.7" font-size="13" fill="#475569" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">same loop in the other direction</text>
+<rect x="55.0" y="157.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="112" y="168.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="112" y1="176.0" x2="148" y2="176.0" stroke="#2563EB" stroke-width="2"/><circle cx="117" cy="172.0" r="1.6" fill="#2563EB"/><circle cx="122" cy="172.0" r="1.6" fill="#2563EB"/>
+<text x="130.0" y="219.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client document</text>
+<rect x="55.0" y="357.0" width="150" height="86" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="130.0" y="400.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client shadow</text>
+<text x="130.0" y="417.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">last synchronized</text>
+<rect x="565.0" y="357.0" width="150" height="86" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="640.0" y="400.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server shadow</text>
+<text x="640.0" y="417.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">last synchronized</text>
+<rect x="565.0" y="157.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="622" y="168.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="622" y1="176.0" x2="658" y2="176.0" stroke="#2563EB" stroke-width="2"/><circle cx="627" cy="172.0" r="1.6" fill="#2563EB"/><circle cx="632" cy="172.0" r="1.6" fill="#2563EB"/>
+<text x="640.0" y="219.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server document</text>
+<line x1="755" y1="117" x2="755" y2="470" stroke="#E2E8F0" stroke-width="2"/>
+<text x="780.0" y="130.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">STEPS</text>
+<circle cx="791" cy="153" r="11" fill="#2563EB"/>
+<text x="791.0" y="158.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="812.0" y="158.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Compare the document</text>
+<text x="812.0" y="176.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">with its shadow.</text>
+<circle cx="791" cy="201" r="11" fill="#EA580C"/>
+<text x="791.0" y="206.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="812.0" y="206.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Send the difference (a</text>
+<text x="812.0" y="224.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">patch).</text>
+<circle cx="791" cy="249" r="11" fill="#7C3AED"/>
+<text x="791.0" y="254.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="812.0" y="254.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Apply it exactly to</text>
+<text x="812.0" y="272.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">the shadow, and best</text>
+<text x="812.0" y="290.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">effort to the</text>
+<text x="812.0" y="308.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">document.</text>
+<circle cx="791" cy="333" r="11" fill="#94A3B8"/>
+<text x="791.0" y="338.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="812.0" y="338.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Repeat, in both</text>
+<text x="812.0" y="356.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">directions.</text>
+</svg>

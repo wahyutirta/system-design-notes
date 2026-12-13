@@ -43,6 +43,8 @@ Git-style merges, where a person resolves each conflict by hand, do not work her
 
 The client sends the full document. The server keeps the last version that it receives.
 
+![Last write wins: user A and user B send full documents, and the server keeps only the last one](../images/concepts/last-write-wins.svg)
+
 | Step | Result |
 |---|---|
 | Start | `Hello` |
@@ -56,6 +58,8 @@ The client sends the full document. The server keeps the last version that it re
 ### Send only the changes, without adjustment
 
 The client sends only the operation, for example "insert `X` at position 0". This solves the bandwidth problem. But a concurrent edit can make the position wrong.
+
+![Without adjustment, user A deletes the wrong character, and the two copies become different](../images/concepts/naive-operations.svg)
 
 | Step | Copy of user A | Copy of user B |
 |---|---|---|
@@ -75,19 +79,7 @@ The operation of user B refers to a position that changed. The three solutions b
 3. If an operation was made on an older version, the server transforms it against the operations before it. The transformation adjusts the position.
 4. The server sends the transformed operation to all clients. Each client also transforms its own pending operations.
 
-```mermaid
-sequenceDiagram
-    participant A as User A
-    participant S as Server
-    participant B as User B
-    A->>S: Insert X at 0, from version 1
-    B->>S: Delete at 2, from version 1
-    Note over S: Order: A first (version 2), then B
-    Note over S: Transform B: delete at 3
-    S-->>B: Insert X at 0
-    S-->>A: Delete at 3
-    Note over A,B: Both copies: Xab
-```
+![OT: the server orders the two operations, transforms the delete to position 3, and both copies become Xab](../images/concepts/operational-transformation.svg)
 
 Google Docs uses OT with a central server and a revision log.
 
@@ -108,6 +100,8 @@ Google Docs uses OT with a central server and a revision log.
 2. An operation refers to IDs, not to positions: "insert `X` after the character with ID `A1`", "delete the character with ID `A3`".
 3. Because the IDs never change, each copy can apply the operations in any order. All copies end in the same state (convergence).
 4. A delete does not remove the character. It marks it as deleted (a tombstone), because another copy can still refer to that ID.
+
+![CRDT: characters have IDs, the delete leaves a tombstone, and both copies become Xab](../images/concepts/crdt.svg)
 
 | Step | Copy of user A | Copy of user B |
 |---|---|---|
@@ -138,6 +132,8 @@ This is a loop of diff and patch:
 3. The server applies the patch to its shadow exactly, and to its document with a fuzzy patch (best effort).
 4. The server does the same in the other direction.
 5. The loop repeats, for example every few seconds or after each change.
+
+![Differential synchronization: diff against the shadow, send the patch, apply it, and repeat](../images/concepts/differential-sync.svg)
 
 ### Trade-offs
 
@@ -171,17 +167,7 @@ Answer these questions in sequence:
 3. **Is it text that many users edit at the same time, always online, with a central server?** Use OT. A CRDT library with a server is also a good modern choice.
 4. **Do you need the simplest solution for any data format, and can you accept that a conflicting edit is sometimes lost?** Use differential synchronization.
 
-```mermaid
-flowchart TD
-    Q1{Small separate values, rare conflicts?} -->|Yes| LWW[Last write wins for each field]
-    Q1 -->|No| Q2{Long offline or peer-to-peer?}
-    Q2 -->|Yes| CRDT[CRDT library]
-    Q2 -->|No| Q3{Text, always online, central server?}
-    Q3 -->|Yes| OT[OT, or a CRDT library with a server]
-    Q3 -->|No| Q4{Simplest, any format, some loss is acceptable?}
-    Q4 -->|Yes| DS[Differential synchronization]
-    Q4 -->|No| CRDT2[CRDT library]
-```
+![How to choose a merge method: four yes/no questions in sequence; the default is a CRDT library](../images/concepts/merge-method-choose.svg)
 
 **You can combine them.** One product can use OT or a CRDT for the text. It can use last write wins for object properties, for example the color of a shape.
 

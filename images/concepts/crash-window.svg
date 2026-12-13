@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 598" width="1000" height="598" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The crash window</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="596" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">The crash window</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The side effect is complete, but the system does not know it, so it retries.</text>
+<line x1="150.0" y1="148" x2="150.0" y2="558" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="373.33333333333337" y1="148" x2="373.33333333333337" y2="558" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="596.6666666666667" y1="148" x2="596.6666666666667" y2="558" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="820.0" y1="148" x2="820.0" y2="558" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="180.0" y1="184" x2="364.33333333333337" y2="184" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr-async)"/>
+<circle cx="166.0" cy="184.0" r="12" fill="#7C3AED" stroke="white" stroke-width="3"/><text x="166.0" y="188.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="272.2" y="175.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Job: ChargeCard</text>
+<line x1="403.33333333333337" y1="234" x2="811.0" y2="234" stroke="#EA580C" stroke-width="3" marker-end="url(#arr-write)"/>
+<circle cx="389.3" cy="234.0" r="12" fill="#EA580C" stroke="white" stroke-width="3"/><text x="389.3" y="238.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="607.2" y="225.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Charge the card</text>
+<line x1="812.0" y1="284" x2="382.33333333333337" y2="284" stroke="#15803D" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr-good)"/>
+<text x="597.2" y="275.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Charge successful</text>
+<circle cx="373.33333333333337" cy="334" r="14" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/><path d="M367.33333333333337,328 L379.33333333333337,340 M379.33333333333337,328 L367.33333333333337,340" stroke="#B91C1C" stroke-width="3" stroke-linecap="round"/>
+<text x="395.3" y="339.0" font-size="13" fill="#B91C1C" font-weight="700" text-anchor="start">crash before it reports the result</text>
+<rect x="42.80000000000001" y="367" width="214.39999999999998" height="30" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+<text x="150.0" y="387.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">timeout without a result</text>
+<line x1="180.0" y1="430" x2="587.6666666666667" y2="430" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr-async)"/>
+<circle cx="166.0" cy="430.0" r="12" fill="#7C3AED" stroke="white" stroke-width="3"/><text x="166.0" y="434.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="383.8" y="421.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Give the job to another worker</text>
+<line x1="626.6666666666667" y1="480" x2="811.0" y2="480" stroke="#B91C1C" stroke-width="3" marker-end="url(#arr-bad)"/>
+<circle cx="612.7" cy="480.0" r="12" fill="#B91C1C" stroke="white" stroke-width="3"/><text x="612.7" y="484.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="718.8" y="471.0" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Charge the card again</text>
+<rect x="674.8" y="515" width="290.4000000000001" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="820.0" y="535.0" font-size="13" fill="#B91C1C" font-weight="600" text-anchor="middle">no idempotency key: pays two times</text>
+<rect x="75.0" y="104" width="150" height="44" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="150.0" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Orchestrator</text>
+<rect x="298.33333333333337" y="104" width="150" height="44" rx="12" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="373.3" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Worker 1</text>
+<rect x="521.6666666666667" y="104" width="150" height="44" rx="12" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="596.7" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Worker 2</text>
+<rect x="745.0" y="104" width="150" height="44" rx="12" fill="#ECFEFF" stroke="#0891B2" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="820.0" y="131.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Payment provider</text>
+</svg>

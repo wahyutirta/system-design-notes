@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Consistent hashing</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="538" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Consistent hashing</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Adding or removing a server moves only a small part of the keys.</text>
+<circle cx="300" cy="300" r="170" fill="none" stroke="#CBD5E1" stroke-width="10"/>
+<path d="M358.1,140.3 A170,170 0 0 1 467.4,270.5" fill="none" stroke="#7C3AED" stroke-width="10" opacity="0.35"/>
+<circle cx="397.5" cy="160.7" r="7" fill="white" stroke="#7C3AED" stroke-width="3"/>
+<circle cx="447.2" cy="215.0" r="7" fill="white" stroke="#7C3AED" stroke-width="3"/>
+<circle cx="467.4" cy="329.5" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="439.3" cy="397.5" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="329.5" cy="467.4" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="215.0" cy="447.2" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="152.8" cy="215.0" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="241.9" cy="140.3" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<rect x="334.1" y="122.3" width="48" height="36" rx="10" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="358.1" y="146.3" font-size="16" fill="white" font-weight="800" text-anchor="middle">A</text>
+<rect x="385.3" y="412.2" width="48" height="36" rx="10" fill="#15803D" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="409.3" y="436.2" font-size="16" fill="white" font-weight="800" text-anchor="middle">B</text>
+<rect x="116.3" y="340.1" width="48" height="36" rx="10" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="140.3" y="364.1" font-size="16" fill="white" font-weight="800" text-anchor="middle">C</text>
+<rect x="443.4" y="252.5" width="48" height="36" rx="10" fill="#7C3AED" stroke-dasharray="5 4" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="467.4" y="276.5" font-size="16" fill="white" font-weight="800" text-anchor="middle">D</text>
+<text x="481.9" y="172.7" font-size="13" fill="#7C3AED" font-weight="700" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keys that move to D</text>
+<path d="M270,300 A30,30 0 1 1 330,300" fill="none" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arr-reply)"/>
+<text x="300.0" y="330.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">clockwise</text>
+<line x1="535" y1="107" x2="535" y2="520" stroke="#E2E8F0" stroke-width="2"/>
+<text x="560.0" y="120.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">STEPS</text>
+<circle cx="571" cy="143" r="11" fill="#2563EB"/>
+<text x="571.0" y="148.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="592.0" y="148.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Put each server on a ring at</text>
+<text x="592.0" y="166.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">hash(server).</text>
+<circle cx="571" cy="191" r="11" fill="#2563EB"/>
+<text x="571.0" y="196.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="592.0" y="196.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Put each key on the ring at hash(key).</text>
+<text x="592.0" y="214.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">The key belongs to the next server</text>
+<text x="592.0" y="232.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">clockwise.</text>
+<circle cx="571" cy="257" r="11" fill="#7C3AED"/>
+<text x="571.0" y="262.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="592.0" y="262.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Add server D: it takes only the keys</text>
+<text x="592.0" y="280.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">between A and D. About 1/N of the keys</text>
+<text x="592.0" y="298.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">move.</text>
+<circle cx="571" cy="323" r="11" fill="#15803D"/>
+<text x="571.0" y="328.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="592.0" y="328.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Virtual nodes: put each server on the</text>
+<text x="592.0" y="346.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">ring many times, to spread the keys more</text>
+<text x="592.0" y="364.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">equally.</text>
+</svg>
