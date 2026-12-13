@@ -22,10 +22,12 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Cache | Fast storage, usually in memory, that holds a copy of data that users read frequently. |
 | [Cache hit](concepts/caching-patterns.md#what-it-is) | The data is in the cache, so the app does not read the slow source. |
 | [Cache miss](concepts/caching-patterns.md#what-it-is) | The data is not in the cache. The app reads the slow source, and usually puts a copy in the cache. |
-| [Cache stampede](concepts/caching-patterns.md#problems-and-fixes) | A hot key expires, and many requests go to the database at the same time. |
+| [Cache stampede](concepts/caching-patterns.md#cache-stampede) | A hot key expires, and many requests go to the database at the same time. |
+| [Cache warming](concepts/caching-patterns.md#cache-stampede) | Load or refresh hot keys before users request them, so that they do not expire at a busy time. |
 | [Cache-aside](concepts/caching-patterns.md) | The app reads the cache first. If the data is not there, the app reads the database and fills the cache. |
 | [CAP theorem](concepts/cap-and-pacelc.md) | During a network partition, a distributed system must select consistency or availability. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
+| [Change data capture (CDC)](concepts/caching-patterns.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
 | [Circuit breaker](concepts/retries-and-circuit-breakers.md#circuit-breaker) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
@@ -48,24 +50,27 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
 | [Deterministic](technologies/temporal.md#determinism) | The code gives the same result and the same commands each time for the same input. |
 | [Differential synchronization](concepts/real-time-collaboration.md#solution-3-differential-synchronization) | A loop of diff and patch between a client and a server, with a shadow copy on each side. |
+| [Distributed cache](concepts/caching-patterns.md#where-caches-are) | A cache on separate servers that all app servers share, for example Redis or Memcached. |
 | Distributed lock | A lock that many servers share, for example a Redis key with a TTL. |
+| [Dual-write problem](concepts/caching-patterns.md#the-dual-write-problem) | An app writes the same data to two systems without one transaction. If one write fails, the copies are different. |
 | [Durable execution](patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) | A process continues from its last completed step after a crash, because each step is recorded. |
 | [Event history](technologies/temporal.md) | The record of all events of one Temporal workflow execution. |
 | [Event loop](concepts/threads-and-workers.md#process-thread-and-coroutine) | One thread that runs many coroutines. When one coroutine waits for I/O, the loop runs a different one. |
 | [Eventual consistency](concepts/cap-and-pacelc.md#consistency-levels) | All nodes show the same data after some time, if no new writes occur. |
-| [Eviction](concepts/redis-eviction.md) | The cache removes keys because its memory is full. |
+| [Eviction](concepts/caching-patterns.md#eviction-policies) | The cache removes keys because its memory is full. |
 | [Exactly-once processing](concepts/message-queues.md#delivery-guarantees) | Each message has its effect one time only. In practice: at-least-once delivery and an idempotent consumer. |
 | [Exchange (RabbitMQ)](technologies/rabbitmq.md#main-parts) | A component that gets messages from producers and routes them to queues. |
 | Expiration | The cache removes a key because its TTL is complete. |
 | [Exponential backoff](concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
 | Fan-out | One job creates many smaller jobs. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number that increases with each new lock. The database rejects writes with an older number. |
+| [FIFO (first in, first out)](concepts/caching-patterns.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
 | [Hit ratio](concepts/caching-patterns.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
-| Hot key | One key that gets many more requests than other keys. |
+| [Hot key](concepts/caching-patterns.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
@@ -76,13 +81,13 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
 | Latency | The time between a request and its response. |
 | [Least connections](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends the new request to the server with the fewest active connections. |
-| [LFU (least frequently used)](concepts/redis-eviction.md) | An eviction method that removes the key with the fewest requests. |
+| [LFU (least frequently used)](concepts/caching-patterns.md#eviction-policies) | An eviction method that removes the key with the fewest requests. |
 | [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
 | [Load shedding](patterns/02-scale-writes.md#step-3-use-load-shedding) | The system drops the least important requests when it is overloaded. |
 | [Local cache](concepts/caching-patterns.md#where-caches-are) | A cache in the memory of each app process. Each server has its own copy. |
 | Long polling | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
-| [LRU (least recently used)](concepts/redis-eviction.md) | An eviction method that removes the key that users read or wrote longest ago. |
+| [LRU (least recently used)](concepts/caching-patterns.md#eviction-policies) | An eviction method that removes the key that users read or wrote longest ago. |
 | [Message group (SQS FIFO)](technologies/sqs.md#standard-and-fifo-queues) | Messages with the same MessageGroupId. SQS keeps them in sequence. |
 | [Message queue](concepts/message-queues.md) | A component that holds messages between producers and consumers. |
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
@@ -120,6 +125,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Refresh-ahead](concepts/caching-patterns.md#patterns) | The cache refreshes hot keys before their TTL expires. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
+| [Request coalescing](concepts/caching-patterns.md#cache-stampede) | Only one request loads a missing key from the database. The other requests wait for that result. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
 | [Retry policy](technologies/temporal.md#retries) | The rules for retries: the wait time, the backoff, the maximum attempts and the errors not to retry. |
 | [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
@@ -147,6 +153,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
+| [Versioned key](concepts/caching-patterns.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Virtual node](concepts/load-balancing.md#consistent-hashing) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
 | [WebSocket](patterns/06-real-time-updates.md) | A persistent, two-way connection between a client and a server. |

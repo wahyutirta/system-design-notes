@@ -14,6 +14,24 @@ RabbitMQ is a message broker. Producers send messages to an exchange. The exchan
 - **With it:** Exchanges route the messages by rules. Each message gets its own ack, retries and dead lettering.
 - **Simple idea:** A post office for messages: it routes each message to the correct queues and tracks its delivery.
 
+## When to bring it up?
+
+**Use it when:**
+
+- You need flexible routing (by type, by pattern).
+- You need per-message acks, retries and priorities.
+- The throughput is moderate.
+
+**Do not use it when:** You need very high throughput with a long history and replay. [Kafka](kafka.md) is a better fit, or RabbitMQ streams.
+
+## How to introduce it?
+
+1. **Say the exchange type and the routing:** direct, fanout or topic.
+2. **Use quorum queues** for important data.
+3. **Ack after the work,** and make the consumers [idempotent](../concepts/idempotency.md).
+4. **Set the prefetch limit** for each consumer.
+5. **Configure a dead letter exchange** for poison messages.
+
 ## Generic concepts and how RabbitMQ implements them
 
 | Generic concept | Generic note | In RabbitMQ |
@@ -78,20 +96,6 @@ A message also goes to the DLX when a consumer rejects it with `requeue=false`, 
 ## Other limits
 
 - Since RabbitMQ 4.0, the default maximum message size is 16 MiB. For large data, store the data in object storage and send a reference. See [04. Large blobs](../patterns/04-large-blobs.md).
-
-## When to use RabbitMQ in an interview
-
-**Use it when:**
-
-- You need flexible routing (by type, by pattern).
-- You need per-message acks, retries and priorities.
-- The throughput is moderate.
-
-**Do not use it when:** You need very high throughput with a long history and replay. [Kafka](kafka.md) is a better fit, or RabbitMQ streams.
-
-## Interview tip
-
-Tell which queue type you use (quorum queue for important data), the prefetch limit, and where poison messages go (DLX).
 
 ## Related
 

@@ -15,6 +15,23 @@ An operation is idempotent when two or more runs give the same result as one run
 - **With it:** You can retry each operation safely, as many times as necessary.
 - **Simple idea:** Two runs must give the same result as one run. This is what makes retries safe.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| Any retry | Client retries, queue redelivery, workflow retries |
+| Money or side effects | Payments, emails, orders, stock changes |
+| At-least-once delivery | Most [message queues](message-queues.md) |
+| Webhooks | A provider can send the same event two times. |
+
+## How to introduce it?
+
+1. **Find the steps with side effects:** a charge, an email, a write.
+2. **Select where the key comes from:** a business ID (`order_id`), or a key that the client makes one time for each operation.
+3. **Select the method:** an idempotency key table, a unique constraint or a conditional write.
+4. **Tell how long you keep the key,** and what occurs if the same key comes with different parameters.
+5. **Mention the crash window:** the work is complete, but the result is not reported.
+
 ## Where duplicates come from
 
 Retries are necessary in distributed systems, and retries cause duplicate operations:
@@ -79,10 +96,6 @@ Each provider has its own rules. Read them before you design the retries. Stripe
 | [Message queue](message-queues.md) (for example, [Amazon SQS](../technologies/sqs.md)) | The queue delivers the message again after its visibility timeout. | A business ID in the message, for example `order_id` |
 | [Workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) (for example, Temporal) | The engine retries the step after a timeout. | A business ID, or the workflow ID and the step ID. See [Temporal: The payment window](../technologies/temporal.md#the-payment-window-in-temporal). |
 | HTTP client | The client sends the request again after a timeout. | A key that the client makes one time for each operation, and sends in a header |
-
-## Interview tip
-
-When you add a retry, a queue or a workflow, tell how each step stays idempotent. Also tell where the key comes from.
 
 ## Related
 

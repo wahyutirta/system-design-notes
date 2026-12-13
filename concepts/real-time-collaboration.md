@@ -21,6 +21,22 @@ Git-style merges, where a person resolves each conflict by hand, do not work her
 - **With it:** All users see the same document, and the edits of each user stay in it.
 - **Simple idea:** Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| Many users edit the same data at the same time | Google Docs, Figma, Miro, shared spreadsheets |
+| Offline editing | "Users can edit on a plane and synchronize later." |
+| The interviewer asks about conflicts | "What if two users edit the same line?" |
+
+## How to introduce it?
+
+1. **Split the problem:** transport and merge.
+2. **Transport:** WebSocket, and route all editors of one document to the same server.
+3. **Merge:** select the method and tell why. OT for online text with a central server, CRDT for offline or peer-to-peer, last write wins for separate fields.
+4. **Storage:** an operation log and regular snapshots.
+5. **Presence and cursors:** a separate channel. Do not store them.
+
 ## Two approaches that fail
 
 ### Last write wins
@@ -176,10 +192,6 @@ flowchart TD
 3. **Storage:** Store the operation log, and save a snapshot of the document regularly. A client that opens the document loads the latest snapshot and the operations after it.
 4. **Cursors and presence:** Send them on a separate channel. Do not store them. Last write wins is sufficient.
 5. **Alternative:** If offline editing or peer-to-peer is a requirement, use a CRDT instead of OT.
-
-## Interview tip
-
-Separate the two problems first: transport (WebSocket) and merge (OT, CRDT or differential sync). Then tell why you selected the merge method, and what it costs.
 
 ## Related
 

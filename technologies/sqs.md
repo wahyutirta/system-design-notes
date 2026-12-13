@@ -14,6 +14,28 @@ Amazon Simple Queue Service (SQS) is a message queue that AWS operates for you. 
 - **With it:** AWS operates the queue. You send, receive and delete messages through an API, and the queue scales automatically.
 - **Simple idea:** A job queue with no servers to operate.
 
+## When to bring it up?
+
+**Use it when:**
+
+- The system runs on AWS.
+- You need a simple job queue with no servers to operate.
+- Each message is a separate job.
+
+**Do not use it when:**
+
+- You need replay or a history of messages. Use [Kafka](kafka.md).
+- You need very high throughput with strict order. FIFO queues have throughput limits.
+
+## How to introduce it?
+
+1. **Select a standard queue or a FIFO queue.** FIFO gives order and deduplication, but lower throughput.
+2. **Set the visibility timeout** longer than the processing time.
+3. **Delete the message after the work,** and make the consumer [idempotent](../concepts/idempotency.md).
+4. **Set a [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq)** with `maxReceiveCount`.
+5. **Use long polling,** and batches of up to 10 messages.
+6. **For pub/sub,** put an SNS topic in front of many queues.
+
 ## Generic concepts and how SQS implements them
 
 | Generic concept | Generic note | In SQS |
@@ -69,23 +91,6 @@ Amazon Simple Queue Service (SQS) is a message queue that AWS operates for you. 
 - When a message is received more times than this number without a delete, SQS moves it to the [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq).
 - After you fix the cause, you can move the messages from the DLQ back to the source queue (DLQ redrive).
 - Set the DLQ retention longer than the source queue retention.
-
-## When to use SQS in an interview
-
-**Use it when:**
-
-- The system runs on AWS.
-- You need a simple job queue with no servers to operate.
-- Each message is a separate job.
-
-**Do not use it when:**
-
-- You need replay or a history of messages. Use [Kafka](kafka.md).
-- You need very high throughput with strict order. FIFO queues have throughput limits.
-
-## Interview tip
-
-Tell the visibility timeout and how it compares with the processing time. Then tell the `maxReceiveCount` for the [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq), and how the consumer stays [idempotent](../concepts/idempotency.md).
 
 ## Related
 

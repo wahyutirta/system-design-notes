@@ -12,6 +12,23 @@ A worker is a process that takes jobs from a queue and runs them. Inside a worke
 - **With it:** You size the workers for the type of work, and you know what occurs when a worker crashes.
 - **Simple idea:** Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| You add a worker pool or queue consumers | "Workers process the uploads." |
+| CPU-heavy work | Video transcoding, image processing |
+| I/O-heavy work | Calls to slow external APIs |
+| The interviewer asks about capacity | "How many workers do you need?" |
+
+## How to introduce it?
+
+1. **Say if the work is CPU-bound or I/O-bound.**
+2. **Size the slots for each worker.** Approximately one thread for each core for CPU-bound work. More threads for I/O-bound work (use the formula below).
+3. **Calculate the capacity:** workers × slots, compared with the jobs each second that you need. Show the number.
+4. **Scale on queue depth,** and use separate pools for different work types.
+5. **Tell what occurs when a worker crashes:** a lease timeout, a retry, [idempotency](idempotency.md), graceful shutdown.
+
 ## Process, thread and coroutine
 
 | Unit | Memory | Cost | If it crashes |
@@ -81,14 +98,6 @@ These topics are in [Message queues](message-queues.md):
 | Job that fails too many times | Moves to a DLQ | The retry policy stops. The workflow gets the error. |
 
 For Temporal details, see [Temporal: Workers and threads](../technologies/temporal.md#workers-and-threads).
-
-## Interview tip
-
-When you add workers, tell the interviewer:
-
-1. Is the work CPU-bound or I/O-bound? This decides the slots for each worker.
-2. How do you scale the workers? (Queue depth.)
-3. What occurs if a worker crashes during a job? (Timeout, retry, [idempotency](idempotency.md).)
 
 ## Related
 

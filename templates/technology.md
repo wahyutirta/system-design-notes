@@ -14,6 +14,20 @@ Tell what the technology does in 1 or 2 sentences. Tell which pattern it helps w
 - **With it:** What you get with it.
 - **Simple idea:** The core idea in one sentence that a beginner understands.
 
+## When to bring it up?
+
+**Use it when:**
+
+- Condition.
+
+**Do not use it when:** Condition.
+
+## How to introduce it?
+
+1. **First decision,** for example the main setting.
+2. **How failures are handled.**
+3. **The limits** of this tool.
+
 ## Generic concepts and how TOOL implements them
 
 | Generic concept | Generic note | In TOOL |
@@ -45,18 +59,6 @@ Defaults can change. Add the source for each value.
 | Failure | What occurs | What you must do |
 |---|---|---|
 | | | |
-
-## When to use it in an interview
-
-**Use it when:**
-
-- Condition.
-
-**Do not use it when:** Condition.
-
-## Interview tip
-
-Tell what to say first, and what to say next.
 
 ## Related
 

@@ -17,6 +17,22 @@ This note explains both, and how to select a policy. For the general idea of cac
 - **With it:** Redis removes the keys that you need least, and keeps the hot keys.
 - **Simple idea:** Memory is limited. Decide in advance what to remove when it is full.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| You add a Redis cache | "We cache the posts in Redis." |
+| The memory estimate | The data is larger than the memory of the cache. |
+| The interviewer asks about a full cache | "What occurs when the cache is full?" |
+| Mixed data in one instance | One Redis instance holds cache keys and sessions that you must not lose. |
+
+## How to introduce it?
+
+1. **Estimate the memory:** number of keys × size of each key. Set `maxmemory` below the memory of the server.
+2. **Select the policy.** `allkeys-lru` for a usual cache. `allkeys-lfu` if scans or one-time reads can push out popular keys. `noeviction` for data that you must not lose.
+3. **Set a TTL on each cache key.**
+4. **Monitor** the hit ratio and `evicted_keys`.
+
 ## Two different mechanisms
 
 - **Expiration:** Redis removes a key when its TTL is complete. Redis finds expired keys when a client reads them, and also with a periodic random sample.
@@ -61,10 +77,6 @@ Each policy name has two parts:
 - Monitor the cache hit ratio.
 - Monitor the `evicted_keys` count in `INFO stats`.
 - If `evicted_keys` increases quickly, the cache is too small, or the policy is wrong.
-
-## Interview tip
-
-For a usual cache, say "`allkeys-lru` and a TTL on each key." Then say LFU if a scan or many one-time reads can push out popular keys.
 
 ## Related
 

@@ -12,6 +12,23 @@ A retry sends a failed request again. A circuit breaker stops all requests to a 
 - **With it:** Short failures recover automatically, and a long outage of one service does not cause failures in all services.
 - **Simple idea:** Retry what can recover, stop what cannot, and give a failing service time to recover.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| Calls to other services over the network | Microservices, databases |
+| Third-party APIs | Payment providers, email providers |
+| Strict availability | "A short failure must not fail the user request." |
+| The interviewer asks about failures | "What if the payment provider is down?" |
+
+## How to introduce it?
+
+1. **Classify the errors.** Retry temporary errors. Fail immediately on permanent errors.
+2. **Set the backoff:** exponential backoff with jitter, a maximum interval, and a maximum number of attempts or a total time.
+3. **Make each retried operation [idempotent](idempotency.md).**
+4. **Add a circuit breaker for long outages,** and a fallback: cached data, a queue for later, or a smaller feature.
+5. **Tell what occurs after the last attempt:** a [DLQ](message-queues.md#dead-letter-queue-dlq), compensation or an alert.
+
 ## Which errors to retry
 
 | Error type | Examples | Retry? |
@@ -67,10 +84,6 @@ Each tool has its own names and settings for these ideas.
 | AWS Step Functions | `Retry` and `Catch` fields on each state | Not built in |
 | Temporal | A retry policy on each activity. See [Temporal: Retries](../technologies/temporal.md#retries). | Not built in |
 | Libraries (for example, Resilience4j for Java, Polly for .NET) | Retry with backoff | Built in |
-
-## Interview tip
-
-When you add a retry, tell the interviewer three things: which errors you retry, how long you wait, and when you stop.
 
 ## Related
 

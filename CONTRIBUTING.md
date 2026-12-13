@@ -56,17 +56,25 @@ All notes use ASD-STE100 Simplified Technical English (STE). These are the most 
 | `technologies/` | A deep dive into one tool or product, for example Temporal or Kafka | [templates/technology.md](templates/technology.md) |
 | `problems/` | A sample interview problem | [templates/problem.md](templates/problem.md) |
 
-## Note structure: what, then why, then how
+## Note structure: what, why, when, how
 
-Each note starts with the same two sections, in this sequence:
+Each note starts with the same sections, in this sequence:
+
+| File type | Sections at the start |
+|---|---|
+| Concept and technology | What it is → Why? → When to bring it up? → How to introduce it? |
+| Pattern | Problem → Why? → Solution |
+| Sample problem | Why? → Requirements |
 
 1. **What it is** (or **Problem** for a pattern): Explain the idea before the details. Do not start with a list of options.
 2. **Why?**: Tell why we use it. Use these three bullets:
    - **Without it:** What goes wrong without it. Give a concrete example.
    - **With it:** What you get with it.
    - **Simple idea:** The core idea in one sentence that a beginner understands.
+3. **When to bring it up?**: The signals in an interview that make this idea necessary: a requirement, a number or a question. Use a table: "Signal in the interview" and "Example". For a technology, use "Use it when" and "Do not use it when".
+4. **How to introduce it?**: Numbered steps that tell what to say in an interview, in sequence. Include the main decisions and the downsides. This replaces the old "Interview tip" section.
 
-Then write the details (how it works, options, trade-offs). A sample problem uses different bullets: "Why interviewers ask it", "What it tests" and "Simple idea".
+Then write the details (how it works, options, trade-offs). A sample problem uses different bullets in "Why?": "Why interviewers ask it", "What it tests" and "Simple idea".
 
 Copy each new "Simple idea" to [cheatsheet.md](cheatsheet.md).
 
@@ -107,8 +115,8 @@ Use Mermaid diagrams in a `mermaid` code block. GitLab shows them as pictures.
 ## Checklist before you commit
 
 - [ ] The note follows the writing rules.
-- [ ] The note starts with "What it is" (or "Problem"), and then "Why?".
-- [ ] The note has an interview tip and related links.
+- [ ] The note starts with the sections in "Note structure" for its file type.
+- [ ] A pattern has an interview tip. A concept or technology has "How to introduce it?". Each note has related links.
 - [ ] Facts that can change have a source.
 - [ ] `README.md` has a link to the note.
 - [ ] `glossary.md` has each new technical name.

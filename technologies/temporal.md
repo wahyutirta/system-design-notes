@@ -16,6 +16,28 @@ Use it for [07. Multi-step processes](../patterns/07-multi-step-processes.md): p
 - **With it:** You write the full process as one piece of code. Temporal records each step and continues after a crash.
 - **Simple idea:** Write the workflow as usual code, and let the engine remember where it stopped.
 
+## When to bring it up?
+
+**Use it when:**
+
+- The process has many steps across services.
+- The process must continue after a crash.
+- Some steps need compensation ([saga](../patterns/03-contention.md#saga)).
+- The process waits for a long time (hours or days), for example for a user action.
+
+**Do not use it when:** The job has one step. A queue and workers are sufficient.
+
+**Alternatives:** Other workflow engines, for example AWS Step Functions. See [07. Multi-step processes](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended).
+
+## How to introduce it?
+
+1. **Say why you need a [workflow engine](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended):** many steps, crashes, compensation.
+2. **Workflows decide, and activities do the work.**
+3. **Each activity is [idempotent](../concepts/idempotency.md),** and has a retry policy and timeouts.
+4. **Permanent errors are non-retryable,** and they start compensation.
+5. **Workflow code is deterministic.** Code changes use versioning.
+6. **Task queues let you scale the workers separately.**
+
 ## Generic concepts and how Temporal implements them
 
 | Generic concept | Generic note | In Temporal |
@@ -195,29 +217,6 @@ The general concepts (processes, threads, CPU-bound and I/O-bound work, worker p
 | `temporal_activity_schedule_to_start_latency` | Activity tasks wait in the queue. Add activity workers or slots. |
 | `temporal_worker_task_slots_available` near 0 | All slots are in use. Add slots or workers. |
 | `temporal_sticky_cache_total_forced_eviction` | The cache is too small. Workflows replay too frequently. |
-
-## When to use Temporal in an interview
-
-**Use it when:**
-
-- The process has many steps across services.
-- The process must continue after a crash.
-- Some steps need compensation ([saga](../patterns/03-contention.md#saga)).
-- The process waits for a long time (hours or days), for example for a user action.
-
-**Do not use it when:** The job has one step. A queue and workers are sufficient.
-
-**Alternatives:** Other workflow engines, for example AWS Step Functions. See [07. Multi-step processes](../patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended).
-
-## Interview tip
-
-Say these points in this sequence:
-
-1. Workflows decide, and activities do the work.
-2. Each activity is [idempotent](../concepts/idempotency.md), and has a retry policy and timeouts.
-3. Permanent errors are non-retryable, and they start compensation.
-4. Workflow code is deterministic. Code changes use versioning.
-5. Task queues let you scale the workers separately.
 
 ## Related
 

@@ -14,6 +14,26 @@ Apache Kafka is a distributed log. Producers append messages to topics. Consumer
 - **With it:** Producers write each event one time. Many consumer groups read it at their own speed, and can read it again later.
 - **Simple idea:** A durable, ordered log that many readers can read, and read again.
 
+## When to bring it up?
+
+**Use it when:**
+
+- The throughput is very high (event streams, logs, clicks).
+- Many services must read the same events (pub/sub).
+- You need replay, or a history of events.
+- You need order for each key.
+
+**Do not use it when:** You need a simple job queue with per-message retries and delays. [Amazon SQS](sqs.md) or [RabbitMQ](rabbitmq.md) is easier, unless you use share groups.
+
+## How to introduce it?
+
+1. **Name the topics,** and what each message is.
+2. **Select the [partition key](../concepts/message-queues.md#partitions-and-ordering)** (order for each key) and the number of partitions (the maximum number of consumers in a group).
+3. **Use one consumer group for each service** that reads the topic.
+4. **Commit the offset after the work,** and make the consumer [idempotent](../concepts/idempotency.md).
+5. **Send poison messages to a retry topic,** and then to a dead-letter topic.
+6. **Say the replication factor, `acks=all`, and the retention time.**
+
 ## Generic concepts and how Kafka implements them
 
 | Generic concept | Generic note | In Kafka |
@@ -116,21 +136,6 @@ Some frameworks do this for you, for example Spring for Apache Kafka, and Kafka 
 - Monitor the consumer lag for each consumer group.
 - Add consumers up to the number of partitions. After that, add partitions, or use share groups.
 - Kafka can also limit the rate of each client (quotas).
-
-## When to use Kafka in an interview
-
-**Use it when:**
-
-- The throughput is very high (event streams, logs, clicks).
-- Many services must read the same events (pub/sub).
-- You need replay, or a history of events.
-- You need order for each key.
-
-**Do not use it when:** You need a simple job queue with per-message retries and delays. [Amazon SQS](sqs.md) or [RabbitMQ](rabbitmq.md) is easier, unless you use share groups.
-
-## Interview tip
-
-Say the [partition key](../concepts/message-queues.md#partitions-and-ordering) and the number of partitions. Then tell how you handle a consumer crash (commit after the work, [idempotent](../concepts/idempotency.md) consumer) and a poison message (dead-letter topic).
 
 ## Related
 

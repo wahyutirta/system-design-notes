@@ -35,6 +35,24 @@ flowchart LR
 | Deployments without downtime | Remove a server from the traffic, update it, and add it back. |
 | One entry point | TLS termination, routing and rate limits in one place |
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| More than one app server | "We scale the API horizontally." |
+| High availability | "One server failure must not stop the system." |
+| Traffic increases | The traffic is more than one server can handle. |
+| Deployments without downtime | Update the servers one at a time. |
+| Users in many regions | Send each user to the nearest region. |
+
+## How to introduce it?
+
+1. **Draw a load balancer in front of stateless app servers** early in the design.
+2. **Say L4 or L7, and why.** See [How to choose](#do-you-need-to-choose-how-to-choose).
+3. **Say the algorithm:** least connections for most APIs, consistent hashing when a server keeps data for a key.
+4. **Tell how health checks remove failed servers,** and how the load balancer itself is not a single point of failure.
+5. **Say clearly:** "The load balancer scales the app tier. For the database, I use replicas, a cache or shards."
+
 ## Where load balancers are
 
 A request can pass through many levels of load balancing.
@@ -238,13 +256,6 @@ Algorithm names differ between tools. Examples:
 
 - NGINX: round robin, least connections, IP hash, hash with a `consistent` option, and random with two choices.
 - Envoy: weighted round robin, least request (power of two choices when all weights are equal), ring hash and Maglev (both consistent hashing).
-
-## Interview tip
-
-1. Draw a load balancer in front of stateless app servers early in the design.
-2. Say L4 or L7, and why (see [How to choose](#do-you-need-to-choose-how-to-choose)). Then say the algorithm (least connections for most APIs).
-3. Tell how health checks remove failed servers, and how the load balancer itself is not a single point of failure.
-4. Then say clearly: "The load balancer scales the app tier. For the database, I use replicas, a cache or shards."
 
 ## Related
 

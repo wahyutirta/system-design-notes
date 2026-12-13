@@ -10,7 +10,7 @@ This repo holds system design study notes. The owner sends short, rough notes. Y
 4. For a new file, start from the correct file in `templates/`.
 5. Separate the generic knowledge from the tool-specific knowledge. Follow "Generic or tool-specific" in CONTRIBUTING.md. A note from a video about one tool usually needs changes in two places: the generic note and the `technologies/` file.
 6. Fill the gaps:
-   - Start each note with "What it is" (or "Problem"), and then "Why?". Explain the idea before the details. Follow "Note structure" in CONTRIBUTING.md.
+   - Start each note with the sections in "Note structure" in CONTRIBUTING.md. For a concept or a technology: What it is, Why?, When to bring it up?, How to introduce it?. Explain the idea before the details.
    - Complete the shorthand.
    - Add the reason for each choice.
    - Add the trade-offs, an interview tip and the related notes.

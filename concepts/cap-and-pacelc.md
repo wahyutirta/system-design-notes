@@ -15,6 +15,22 @@ CAP and PACELC are two models for a distributed database that keeps copies of th
 - **With it:** For each feature, you decide in advance what occurs when nodes do not agree: show an error, or show old data.
 - **Simple idea:** When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| The data has copies on many nodes or regions | Read replicas, a multi-region database |
+| The interviewer asks about consistency | "What if two users read different values?" |
+| Money, stock or bookings | Ticket booking, payments, inventory |
+| A failure scenario | "What occurs if one region loses its network?" |
+
+## How to introduce it?
+
+1. **Do not label the full system.** List the main features.
+2. **For each feature, select consistency or availability,** and tell why.
+3. **Connect each choice to a mechanism.** Consistency: read from the primary, synchronous replication or a quorum. Availability: asynchronous replicas or a cache.
+4. **Tell what the user sees during a failure:** an error, or old data.
+
 ## CAP theorem
 
 A distributed system has three properties:
@@ -61,10 +77,6 @@ From strongest to weakest:
 | Ticket booking, bank balance, inventory | Consistency | Stale data can cause a double sale or a negative balance. |
 | Social feed, likes, view count | Availability and low latency | Data that is some seconds old is acceptable. |
 | User profile after an edit | Read-your-writes | The user must see the change immediately. Other users can see it some seconds later. |
-
-## Interview tip
-
-Do not say "my system is CP" for the full system. Select C or A for each feature, and tell why.
 
 ## Related
 

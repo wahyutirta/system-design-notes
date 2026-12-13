@@ -12,6 +12,22 @@ Replication keeps a copy of the same data on more than one node. It gives more r
 - **With it:** Copies on other servers serve reads, and one of them takes over when the primary fails.
 - **Simple idea:** Never keep only one copy of important data. The cost is that a copy can be behind the primary.
 
+## When to bring it up?
+
+| Signal in the interview | Example |
+|---|---|
+| Read-heavy load | Reads are more than one database server can serve. |
+| High availability | "The system must continue if one database server fails." |
+| Users in many regions | Users in Asia and in Europe need fast reads. |
+| Durability | The data must not be lost if one server or disk fails. |
+
+## How to introduce it?
+
+1. **Say the topology.** For most systems: one primary and N read replicas (single leader).
+2. **Say the replication mode.** Asynchronous for most data. Synchronous or semi-synchronous for data that you must not lose.
+3. **Say how reads go to the replicas,** and how you handle replication lag (read-your-writes, monotonic reads).
+4. **Say what occurs when the primary fails.** A replica becomes the primary. With asynchronous replication, the latest writes can be lost.
+
 ## Replication modes
 
 | Mode | How it works | Trade-off |
@@ -45,10 +61,6 @@ When the primary fails, the system promotes a replica to primary.
 
 - With asynchronous replication, the new primary can lack the latest writes. These writes are lost.
 - **Split brain:** Two nodes think that they are the primary, and both accept writes. Fix: use a fencing token, or let a consensus system (for example, etcd or ZooKeeper) select the primary.
-
-## Interview tip
-
-Tell the interviewer which replication mode you use, and what occurs to the data if the primary fails.
 
 ## Related
 

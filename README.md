@@ -7,7 +7,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 ## How to use these notes
 
 1. For a quick revision, read the [cheatsheet](cheatsheet.md). It has the simple idea of each note in one line.
-2. In each note, read "What it is" and "Why?" first. They tell you what the idea is and why we use it. The details come after.
+2. In each note, read "What it is" and "Why?" first. They tell you what the idea is and why we use it. Before an interview, read "When to bring it up?" and "How to introduce it?" in each concept and technology note. The details come after.
 3. To learn a pattern, read the files in `patterns/` in sequence.
 4. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
 5. For a deep dive into one tool (for example, Temporal), read `technologies/`.

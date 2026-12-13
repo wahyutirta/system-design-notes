@@ -33,7 +33,9 @@ The API server stays small and fast. It only writes a message to the queue. The 
 - **With it:** The sender writes a message and continues. The receiver processes it at its own speed, and the queue keeps the message if the receiver fails.
 - **Simple idea:** Put a buffer between the service that makes the work and the service that does the work.
 
-## When to use a queue
+## When to bring it up?
+
+### Use a queue when
 
 | Reason | What the queue does | Examples |
 |---|---|---|
@@ -42,12 +44,21 @@ The API server stays small and fast. It only writes a message to the queue. The 
 | Decoupling | Services scale and fail separately. If the consumer stops, the producer continues. | Order service and email service |
 | Reliability | The queue keeps the work until a consumer completes it. | Payments, order processing |
 
-## When not to use a queue
+### Do not use a queue when
 
 - **The user waits for the answer, and latency is strict.** A queue adds delay and more parts that can fail. Use a direct call.
 - **The task is fast.** If it is complete in less than approximately 1 second, keep it synchronous. See [05. Long-running tasks](../patterns/05-long-running-tasks.md).
 - **The consumer is too slow for the average load.** A queue absorbs short peaks only. If producers are faster than consumers all the time, the backlog increases without a limit.
 - **The system is small.** A queue is one more system to operate and monitor.
+
+## How to introduce it?
+
+1. **Tell why you need the queue:** async work, peaks, decoupling or reliability. Do not only say "for scale".
+2. **Select the delivery guarantee** (usually at-least-once), and make the consumers [idempotent](idempotency.md).
+3. **Select the partition key** for order, and the number of partitions for the peak.
+4. **Tell how you handle backpressure:** scale the consumers on queue depth, or slow down the producers.
+5. **Add retries with a delay, and a DLQ** for poison messages.
+6. **Say the durability** (replication, retention), and select a tool ([Amazon SQS](../technologies/sqs.md), [Kafka](../technologies/kafka.md) or [RabbitMQ](../technologies/rabbitmq.md)).
 
 ## Acknowledgement
 
@@ -212,11 +223,6 @@ flowchart LR
 | Retention after the ack | Yes (log) | No for queues. Yes for streams. | No |
 
 Tool details: [Kafka](../technologies/kafka.md), [RabbitMQ](../technologies/rabbitmq.md), [Amazon SQS](../technologies/sqs.md).
-
-## Interview tip
-
-1. Tell why you need the queue: async work, peaks, decoupling or reliability. Do not only say "for scale".
-2. Then cover the deep dives: the delivery guarantee and [idempotency](idempotency.md), ordering and the partition key, backpressure, the DLQ, and durability.
 
 ## Related
 
