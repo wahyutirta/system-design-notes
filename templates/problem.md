@@ -28,11 +28,9 @@ Ask the interviewer for the scale.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    C[Client] --> API[API servers]
-    API --> DB[(Database)]
-```
+![Architecture: client, API servers and database](../images/problems/problem-name-architecture.svg)
+
+Make the picture with `scripts/pictures/problems.py`. See "Pictures" in CONTRIBUTING.md.
 
 ## Main flows
 

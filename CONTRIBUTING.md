@@ -104,16 +104,36 @@ Keep general knowledge separate from the knowledge of one tool. Then the notes d
 - Each file starts with a navigation line to Home, Cheatsheet and Glossary.
 - Each pattern file ends with links to the previous and next pattern.
 
-## Diagrams
+## Pictures
 
-Use Mermaid diagrams in a `mermaid` code block. GitLab shows them as pictures.
+Use designed SVG pictures, not Mermaid.
 
-- Add a diagram when a flow, a change of state or an architecture is easier to see than to read. A table that already shows the idea does not need a diagram.
-- When a note compares options that work in different ways (for example, the caching patterns), give each option its own diagram, so the reader can compare them.
+- Add a picture when a flow, a change of state or an architecture is easier to see than to read. A table that already shows the idea does not need a picture.
+- Put each picture in `images/<folder>/`, for example `images/concepts/ack.svg`. Link it with `![Title: short description](../images/concepts/ack.svg)`. The text in the brackets describes the picture for readers who cannot see it.
+- Do not draw a picture by hand. Write a function in `scripts/pictures/<folder>.py`, and add it to `PICTURES` in that file. Then run `python3 scripts/make-pictures.py <folder>`. The caching pictures have their own script: `python3 scripts/make-caching-pictures.py images/caching`.
+- Look at each new picture in a browser before you commit. Text must not overlap lines or other text.
+- Use the same colors in all pictures:
 
-- Use `sequenceDiagram` for a flow between components over time.
-- Use `flowchart LR` for an architecture.
-- Do not start a label with a number and a period (for example "1. Upload"). Some Mermaid versions show this as a list error.
+| Color | Meaning |
+|---|---|
+| Blue | Read |
+| Orange | Write |
+| Purple | Background work: queues, workers, replication |
+| Grey, dashed | Response |
+| Red | Delete, failure or risk |
+| Green | Success |
+
+### Compare options with picture blocks
+
+When a note compares options that work in different ways (for example, the caching patterns or the shard methods), give each option its own block. Do not put the options in one table, with the pictures far from it. Each block has:
+
+1. A heading with the name of the option.
+2. A picture of that option.
+3. One or two sentences: how it works.
+4. A `| Pros | Cons |` table.
+5. `**Use it when:**` and the situation.
+
+Keep a table for reference data that does not need a picture, for example a list of tools, settings or algorithms.
 
 ## Checklist before you commit
 

@@ -30,10 +30,29 @@ Tell what the concept is in 1 or 2 sentences.
 
 ## Trade-offs
 
-| Option | Advantage | Disadvantage |
-|---|---|---|
-| Option A | | |
-| Option B | | |
+### Option A
+
+![Option A: short description](../images/concepts/option-a.svg)
+
+How option A works, in one or two sentences.
+
+| Pros | Cons |
+|---|---|
+| | |
+
+**Use it when:** The situation where option A is the best choice.
+
+### Option B
+
+![Option B: short description](../images/concepts/option-b.svg)
+
+How option B works, in one or two sentences.
+
+| Pros | Cons |
+|---|---|
+| | |
+
+**Use it when:** The situation where option B is the best choice.
 
 ## Related
 

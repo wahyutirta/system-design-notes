@@ -80,7 +80,8 @@ system-design-notes/
 ├── technologies/        Deep dives into one tool, for example Temporal
 ├── problems/            Sample interview problems
 ├── templates/           Start files for new notes
-└── scripts/             Checks, for example check-links.py
+├── images/              SVG pictures, one folder for each note folder
+└── scripts/             check-links.py, and the scripts that make the pictures (pictures/)
 ```
 
 ## Add a new note
