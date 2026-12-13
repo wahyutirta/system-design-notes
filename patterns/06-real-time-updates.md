@@ -44,12 +44,17 @@ flowchart LR
 - **Missed messages.** Pub/sub does not keep messages for a client that is not connected. When the client reconnects, it must get the missed data from the database. SSE can send the last event ID to help with this.
 - **[Load balancer](../concepts/load-balancing.md).** The load balancer must support long-lived connections.
 
+## Many users edit the same data
+
+This pattern moves the changes to the users. If many users edit the same document at the same time, you also need a rule to merge their changes: last write wins, OT, CRDT or differential synchronization. See [Real-time collaboration](../concepts/real-time-collaboration.md).
+
 ## Interview tip
 
 Start with polling. Then tell the interviewer which requirement makes polling not sufficient.
 
 ## Related
 
+- [Real-time collaboration](../concepts/real-time-collaboration.md): merge concurrent edits.
 - [05. Manage long-running tasks](05-long-running-tasks.md): send the job status to the client.
 
 ## Sources

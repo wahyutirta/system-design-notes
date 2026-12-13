@@ -42,6 +42,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Keep contended data on one shard.
 - A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
 - Use an L7 load balancer for HTTP APIs (routing by path, balance for each request). Use L4 for non-HTTP traffic, TLS passthrough or extreme throughput.
+- For collaborative editing: [last write wins](concepts/real-time-collaboration.md) for separate fields, OT for online text with a central server, CRDT for offline or peer-to-peer.
 - Do not put blobs in the database.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 
@@ -65,6 +66,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Threads and workers](concepts/threads-and-workers.md): Work that waits (I/O) needs many threads. Work that computes (CPU) needs approximately one thread for each core.
 - [Load balancing](concepts/load-balancing.md): Put one front door in front of many identical servers, and send each request to a server that can handle it.
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
+- [Real-time collaboration](concepts/real-time-collaboration.md): Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
 
 ## Technologies
 

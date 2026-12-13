@@ -42,6 +42,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
+| [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
 
 ### Technologies
 
@@ -100,6 +101,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | Video: [Temporal In System Design Interviews](https://www.youtube.com/watch?v=xKgx4XykUp0) | Temporal, 07 |
 | [Temporal documentation](https://docs.temporal.io/) | Temporal |
 | [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests) | Temporal, Idempotency |
+| Video: [Real-Time Collaboration Explained - System Design](https://www.youtube.com/watch?v=EX5uZV3Tzss) | Real-time collaboration |
 | Video: [Message Queues in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=1ISRd0bS714) | Message queues |
 | [Apache Kafka documentation and KIPs](https://kafka.apache.org/) | Kafka |
 | [RabbitMQ documentation](https://www.rabbitmq.com/docs) | RabbitMQ |

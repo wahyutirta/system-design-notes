@@ -37,14 +37,17 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Consumer lag](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | The number of messages that are in the queue but not processed yet. Also called queue depth. |
 | Contention | Many users try to change the same data at the same time. |
 | Context switch | The CPU stops one thread and starts a different thread. Too many context switches make a system slow. |
+| [Convergence](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | All copies of the data become the same after they receive the same changes. |
 | [Coroutine](concepts/threads-and-workers.md#process-thread-and-coroutine) | A very light task that the language runtime schedules, not the operating system. Examples: goroutine, async task. |
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
+| [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
 | [Deadlock](concepts/threads-and-workers.md#concurrency-problems) | Two threads wait for locks that the other thread holds. Neither thread can continue. |
 | [Decoupling](concepts/message-queues.md#what-it-is) | Two services communicate without a direct dependency, so they can scale and fail separately. |
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
 | [Deterministic](technologies/temporal.md#determinism) | The code gives the same result and the same commands each time for the same input. |
+| [Differential synchronization](concepts/real-time-collaboration.md#solution-3-differential-synchronization) | A loop of diff and patch between a client and a server, with a shadow copy on each side. |
 | Distributed lock | A lock that many servers share, for example a Redis key with a TTL. |
 | [Durable execution](patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) | A process continues from its last completed step after a crash, because each step is recorded. |
 | [Event history](technologies/temporal.md) | The record of all events of one Temporal workflow execution. |
@@ -70,6 +73,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Jitter](concepts/retries-and-circuit-breakers.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
+| [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
 | Latency | The time between a request and its response. |
 | [Least connections](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends the new request to the server with the fewest active connections. |
 | [LFU (least frequently used)](concepts/redis-eviction.md) | An eviction method that removes the key with the fewest requests. |
@@ -86,6 +90,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
 | [Non-retryable error](concepts/retries-and-circuit-breakers.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
+| [Operational transformation (OT)](concepts/real-time-collaboration.md#solution-1-operational-transformation-ot) | A central server orders concurrent operations and adjusts their positions, so that all copies become the same. |
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
@@ -97,6 +102,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Polling | The client sends a request at a fixed interval to get new data. |
 | [Power of two choices](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that selects 2 servers at random and uses the one with fewer active requests. |
 | [Prefetch (RabbitMQ)](technologies/rabbitmq.md#prefetch-backpressure) | The maximum number of unacked messages that a consumer can hold. |
+| [Presence](concepts/real-time-collaboration.md#in-an-interview-design-google-docs) | Live information about other users, for example their cursors. Usually not stored. |
 | [Presigned URL](patterns/04-large-blobs.md) | A URL that gives temporary permission for one operation on one object in object storage. |
 | Primary | The database node that accepts writes. |
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
@@ -136,6 +142,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Throughput | The number of operations that a system does each second. |
 | [TLS passthrough](concepts/load-balancing.md#what-each-one-can-do) | A load balancer sends the encrypted traffic to the server without decrypting it. |
 | [TLS termination](concepts/load-balancing.md#what-each-one-can-do) | A load balancer decrypts the TLS traffic, so that it can read the requests. |
+| [Tombstone](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A marker that shows that an item is deleted. The item stays in the structure, because other copies can still refer to it. |
 | Topic | A named stream of messages that producers write to and consumers read from. |
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
 | TTL (time to live) | The time after which a key or a lock expires. |

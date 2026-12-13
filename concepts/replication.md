@@ -27,7 +27,7 @@ Most read replica setups use asynchronous replication.
 | Topology | How it works | Example |
 |---|---|---|
 | Single leader | One primary gets all writes. Replicas serve reads. | PostgreSQL, MySQL |
-| Multi-leader | Many nodes accept writes. They send their writes to each other. | Systems in many regions. Conflicts can occur, and you must resolve them. |
+| Multi-leader | Many nodes accept writes. They send their writes to each other. | Systems in many regions. Conflicts can occur, and you must resolve them. See [Real-time collaboration](real-time-collaboration.md) for merge methods. |
 | Leaderless | The client writes to many nodes and reads from many nodes. | Cassandra, DynamoDB |
 
 **Leaderless quorum:** With N copies, a write goes to W nodes and a read goes to R nodes. If `W + R > N`, each read includes at least one node with the latest write.
