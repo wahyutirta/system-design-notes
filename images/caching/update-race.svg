@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Why a write deletes the key, and does not update it</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="498" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40" y="40" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Why a write deletes the key, and does not update it</text>
+<text x="40" y="64" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Two updates to the cache can arrive in the wrong order. The cache then keeps the old value.</text>
+<rect x="45" y="100" width="150" height="44" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="120" y="128" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">App server A</text>
+<line x1="120" y1="144" x2="120" y2="440" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="235" y="100" width="150" height="44" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="310" y="128" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">App server B</text>
+<line x1="310" y1="144" x2="310" y2="440" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="425" y="100" width="150" height="44" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="500" y="128" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Database</text>
+<line x1="500" y1="144" x2="500" y2="440" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="615" y="100" width="150" height="44" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="690" y="128" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Cache</text>
+<line x1="690" y1="144" x2="690" y2="440" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M940,160 L940,430" stroke="#475569" stroke-width="2" marker-end="url(#arr-muted)"/>
+<text x="930" y="300" font-size="13" fill="#475569" font-weight="600" text-anchor="end">time</text>
+<line x1="154" y1="185" x2="492" y2="185" stroke="#2563EB" stroke-width="3" marker-end="url(#arr-read)"/>
+<circle cx="142" cy="185" r="12" fill="#2563EB" stroke="white" stroke-width="2.5"/>
+<text x="142" y="189.5" font-size="12" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="320.0" y="176" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">price = 10</text>
+<line x1="344" y1="225" x2="492" y2="225" stroke="#EA580C" stroke-width="3" marker-end="url(#arr-write)"/>
+<circle cx="332" cy="225" r="12" fill="#EA580C" stroke="white" stroke-width="2.5"/>
+<text x="332" y="229.5" font-size="12" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="415.0" y="216" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">price = 12</text>
+<line x1="344" y1="275" x2="682" y2="275" stroke="#EA580C" stroke-width="3" marker-end="url(#arr-write)"/>
+<circle cx="332" cy="275" r="12" fill="#EA580C" stroke="white" stroke-width="2.5"/>
+<text x="332" y="279.5" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="510.0" y="266" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">set price = 12</text>
+<line x1="154" y1="325" x2="682" y2="325" stroke="#2563EB" stroke-width="3" marker-end="url(#arr-read)"/>
+<circle cx="142" cy="325" r="12" fill="#2563EB" stroke="white" stroke-width="2.5"/>
+<text x="142" y="329.5" font-size="12" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="415.0" y="316" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">set price = 10 (arrives late)</text>
+<rect x="438" y="372" width="124" height="44" rx="10" fill="#ECFDF5" stroke="#15803D" stroke-width="2"/>
+<text x="500" y="393" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">price = 12</text>
+<text x="500" y="409" font-size="12" fill="#15803D" font-weight="400" text-anchor="middle">correct</text>
+<rect x="610" y="372" width="160" height="44" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+<text x="690" y="393" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">price = 10</text>
+<text x="690" y="409" font-size="12" fill="#B91C1C" font-weight="400" text-anchor="middle">wrong until the TTL ends</text>
+<text x="40" y="472" font-size="15" fill="#0F172A" font-weight="600" text-anchor="start">Fix: on each write, delete the key. The next read loads price = 12 from the database.</text>
+</svg>
