@@ -77,28 +77,7 @@ Since Kafka 4.0, Kafka runs without ZooKeeper. The brokers manage the cluster me
 - When a consumer joins or leaves, Kafka moves partitions between consumers (a rebalance). Kafka 4.0 made a new rebalance protocol generally available. It makes rebalances faster and more stable.
 - For pub/sub, use one consumer group for each service. Each group gets all the messages.
 
-```mermaid
-flowchart LR
-    PR[Producer] -->|key = user_id| T
-    subgraph T[Topic: orders]
-        P0[Partition 0]
-        P1[Partition 1]
-        P2[Partition 2]
-    end
-    subgraph GA[Consumer group: email service]
-        A1[Consumer 1]
-        A2[Consumer 2]
-    end
-    subgraph GB[Consumer group: analytics]
-        B1[Consumer 1]
-    end
-    P0 --> A1
-    P1 --> A1
-    P2 --> A2
-    P0 --> B1
-    P1 --> B1
-    P2 --> B1
-```
+![Kafka: a producer writes to 3 partitions; consumer 1 of the email group reads P0 and P1, consumer 2 reads P2, and the analytics consumer reads all three](../images/technologies/kafka-consumer-groups.svg)
 
 Each group gets all 3 partitions. Inside a group, each partition goes to one consumer only.
 

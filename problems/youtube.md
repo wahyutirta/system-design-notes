@@ -42,22 +42,7 @@ This design does not use [03. Contention](../patterns/03-contention.md) or [08. 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    C[Uploader] -->|get upload URL| LB[Load balancer]
-    LB --> API[API servers]
-    API --> MDB[(Metadata DB)]
-    API --> CACHE[(Redis cache)]
-    C -->|multipart upload| RAW[(S3 raw videos)]
-    RAW -->|upload event| Q[Queue]
-    Q --> WF[Workflow engine]
-    WF --> TW[Transcode workers]
-    TW --> OUT[(S3 video segments)]
-    WF -->|update status| MDB
-    OUT --> CDN[CDN]
-    V[Viewer] -->|video segments| CDN
-    V -->|metadata| LB
-```
+![YouTube architecture: uploads go to S3, a queue and a workflow engine start transcode workers, and viewers watch from the CDN](../images/problems/youtube-architecture.svg)
 
 ## Upload and processing flow
 
