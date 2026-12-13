@@ -141,14 +141,14 @@ When the primary fails, the system promotes a replica to primary. Failover has t
 |---|---|---|
 | Lost writes | With asynchronous replication, the new primary can lack the latest writes of the old primary. | Semi-synchronous replication. Then each confirmed write is on at least one replica. |
 | False failover | The primary is only slow, for example during a long garbage-collection pause. The timeout is too short. | Set the timeout a little longer than the normal pauses. A short timeout causes unnecessary failovers. |
-| Split brain | The old primary is not dead. It is cut off by a network partition, and it continues to accept writes. Now two nodes accept writes. | A leader lease, and a fencing token. See below. |
+| Split brain | The old primary is not dead. A network partition separates it from the other nodes, and it continues to accept writes. Now two nodes accept writes. | A leader lease, and a fencing token. See below. |
 
 ### Prevent split brain
 
 ![Failover without split brain: the old primary stops writes when its lease ends, and only then the replica becomes the primary](../images/concepts/failover-lease.svg)
 
 - **Leader lease:** The primary holds a lease for a short time, for example 10 seconds, and renews it again and again. If it cannot renew the lease, it stops accepting writes. A new primary starts only after the old lease expires.
-- **Fencing token (term):** Each new primary gets a number that is larger than the previous one. The storage and the replicas reject writes with an older number. This also stops a late write from an old primary that was paused.
+- **Fencing token (term):** Each new primary gets a number that is larger than the previous one. The storage and the replicas reject writes with an older number. This also stops a late write from an old primary after a long pause.
 - **Quorum:** A primary must reach a majority of the nodes to accept a write. During a partition, only one side can have a majority.
 
 The lease depends on clocks. If the clock of the old primary runs slow, it can think that its lease is still valid. Thus, use the lease together with a fencing token.

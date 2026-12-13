@@ -49,7 +49,7 @@ A worker is a process that takes jobs from a queue and runs them. Inside a worke
 **Formula for I/O-bound work:** threads ≈ cores × (1 + wait time / compute time).
 Example: 4 cores, 90 ms wait and 10 ms compute for each request: 4 × (1 + 9) = 40 threads.
 
-![CPU-bound threads keep each core busy, so a fifth thread only waits; I/O-bound threads wait 90% of the time, so 10 threads share one core](../images/concepts/cpu-vs-io.svg)
+![CPU-bound and I/O-bound threads: CPU-bound threads keep each core busy, so a fifth thread only waits; I/O-bound threads wait 90% of the time, so 10 threads share one core](../images/concepts/cpu-vs-io.svg)
 
 **Why the formula works:** A thread that waits for I/O does not use the core. While one thread waits, other threads can compute. With 10 ms compute and 90 ms wait, one thread uses the core 10% of the time. Thus, 10 threads keep one core busy.
 

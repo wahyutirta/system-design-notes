@@ -27,7 +27,7 @@ The name comes from the electrical circuit breaker in a house. It cuts the power
 ## How to introduce it?
 
 1. **Put one breaker around each remote dependency,** not one breaker for all of them.
-2. **Say what counts as a failure:** timeouts and `5xx` errors, also very slow calls. A `4xx` error is the fault of the caller, so it does not count.
+2. **Say what counts as a failure:** timeouts and `5xx` errors, also very slow calls. A `4xx` error is usually the fault of the caller, so it does not count. The exception is `429` (too many requests): it means that the service is overloaded.
 3. **Say the trip rule:** for example, more than 50% failures in the last 20 calls.
 4. **Say the open wait time and the half-open test,** for example 30 seconds, then 3 test calls.
 5. **Say the fallback:** cached data, a default value, a queue for later, or a smaller feature.
@@ -59,7 +59,7 @@ These ideas are the same in all tools. The names and default values differ.
 
 | Setting | What it controls | Trade-off |
 |---|---|---|
-| What is a failure | Timeouts, `5xx` errors, slow calls | If `4xx` errors count, one bad client can open the breaker for all users. |
+| What is a failure | Timeouts, `5xx` errors, `429`, slow calls | If the other `4xx` errors count, one bad client can open the breaker for all users. |
 | Trip rule | A failure count, or a failure rate in a window of recent calls | A rate with a minimum number of calls does not open on 2 failures out of 3 calls. |
 | Open wait time | How long the breaker rejects calls before a test | Too short: the service gets traffic before it recovers. Too long: users get the fallback for longer than necessary. |
 | Half-open test calls | How many calls test the service | One call is a weak test. Too many calls can overload a service that only partly recovered. |
@@ -114,7 +114,7 @@ The breaker lets a small number of test calls go to the service. If they are suc
 <details>
 <summary>3. Must a 404 error count as a failure for the breaker?</summary>
 
-No. A `4xx` error is the fault of the caller, not of the service. If `4xx` errors count, one bad client can open the breaker for all users.
+No. A `404` is the fault of the caller, not of the service. If such errors count, one bad client can open the breaker for all users. Only `429` is different among the `4xx` errors: it means that the service is overloaded.
 </details>
 
 <details>

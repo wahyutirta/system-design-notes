@@ -56,7 +56,7 @@ If the task is complete in less than approximately 1 second, keep it synchronous
 4. **Size and scale the workers.** Use a separate pool for each work type, and scale on queue depth.
 5. **Handle the failures:** an idempotent job, a heartbeat for long jobs, and a DLQ after N attempts.
 
-**Example answer:** "A transcode takes minutes, so the API only saves a job with `status = pending`, puts a message in SQS and returns the job ID. GPU workers take the jobs. Each job is idempotent, because SQS can deliver a message two times. After 5 failed attempts, the message goes to a DLQ. The client polls the status every 5 seconds."
+**Example answer:** "A transcode takes minutes. Thus, the API only saves a job with `status = pending`. Then it puts a message in SQS and returns the job ID. GPU workers take the jobs. Each job is idempotent, because SQS can deliver a message two times. After 5 failed attempts, the message goes to a DLQ. The client polls the status every 5 seconds."
 
 ## Check yourself
 

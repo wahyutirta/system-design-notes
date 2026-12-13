@@ -60,7 +60,7 @@ Let the client send the file directly to object storage (for example, S3). The a
 4. **Download through a CDN,** with signed URLs for private files.
 5. **Tell how the database learns that the upload is complete:** an event notification, and a reconciliation job for lost events.
 
-**Example answer:** "The client asks my API for an upload URL. I write a row with `status = pending`, and return a presigned URL that expires in 15 minutes. The client uploads directly to S3 in parts. S3 sends an event, and a worker sets `status = uploaded`. A job each hour fixes rows that stay pending."
+**Example answer:** "The client asks my API for an upload URL. I write a row with `status = pending`. For a large video, I start a multipart upload, and return one presigned URL for each part. The URLs expire in 15 minutes. The client uploads the parts directly to S3, in parallel. S3 sends an event, and a worker sets `status = uploaded`. A job each hour fixes rows that stay pending."
 
 ## Check yourself
 
