@@ -35,7 +35,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 |---|---|
 | [Replication](concepts/replication.md) | 01 |
 | [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
-| [Caching and caching patterns](concepts/caching-patterns.md) | 01 |
+| [Caching and caching patterns](concepts/cache.md) | 01 |
 | [Redis expiration and eviction](concepts/redis-eviction.md) | 01 |
 | [Idempotency](concepts/idempotency.md) | 05, 07 |
 | [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md) | 05, 07 |

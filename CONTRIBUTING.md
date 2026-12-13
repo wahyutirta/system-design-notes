@@ -100,7 +100,7 @@ Keep general knowledge separate from the knowledge of one tool. Then the notes d
 
 ## Links
 
-- Use relative links, for example `[Caching and caching patterns](../concepts/caching-patterns.md)`.
+- Use relative links, for example `[Caching and caching patterns](../concepts/cache.md)`.
 - Each file starts with a navigation line to Home, Cheatsheet and Glossary.
 - Each pattern file ends with links to the previous and next pattern.
 

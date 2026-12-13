@@ -9,7 +9,7 @@ A Redis cache has a memory limit. Redis removes keys in two ways:
 - **Expiration** removes a key when its TTL is complete.
 - **Eviction** removes keys when the memory is full. The eviction policy decides which keys.
 
-This note explains both, and how to select a policy. For the general idea of caching, see [Caching and caching patterns](caching-patterns.md).
+This note explains both, and how to select a policy. For the general idea of caching, see [Caching and caching patterns](cache.md).
 
 ## Why?
 
@@ -80,7 +80,7 @@ Each policy name has two parts:
 
 ## Related
 
-- [Caching and caching patterns](caching-patterns.md)
+- [Caching and caching patterns](cache.md)
 - [01. Scale reads](../patterns/01-scale-reads.md)
 
 ## Sources

@@ -96,7 +96,7 @@ More information:
 
 More information:
 
-- [Caching and caching patterns](../concepts/caching-patterns.md): cache-aside, read-through, write-through, write-behind, write-around and refresh-ahead.
+- [Caching and caching patterns](../concepts/cache.md): cache-aside, read-through, write-through, write-behind, write-around and refresh-ahead.
 - [Redis eviction](../concepts/redis-eviction.md): eviction policies, and how to select one.
 
 ### Step 5. Add a CDN

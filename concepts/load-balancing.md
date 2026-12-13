@@ -263,7 +263,7 @@ Algorithm names differ between tools. Examples:
 - [02. Scale writes](../patterns/02-scale-writes.md)
 - [06. Real-time updates](../patterns/06-real-time-updates.md): long-lived connections.
 - [Replication](replication.md)
-- [Caching and caching patterns](caching-patterns.md): consistent hashing for cache nodes.
+- [Caching and caching patterns](cache.md): consistent hashing for cache nodes.
 
 ## Sources
 

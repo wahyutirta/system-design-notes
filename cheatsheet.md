@@ -59,7 +59,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 
 - [Replication](concepts/replication.md): Never keep only one copy of important data. The cost is that a copy can be behind the primary.
 - [CAP and PACELC](concepts/cap-and-pacelc.md): When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
-- [Caching and caching patterns](concepts/caching-patterns.md): Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.
+- [Caching and caching patterns](concepts/cache.md): Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.
 - [Redis expiration and eviction](concepts/redis-eviction.md): Memory is limited. Decide in advance what to remove when it is full.
 - [Idempotency](concepts/idempotency.md): Two runs must give the same result as one run. This is what makes retries safe.
 - [Retries and circuit breakers](concepts/retries-and-circuit-breakers.md): Retry what can recover, stop what cannot, and give a failing service time to recover.
