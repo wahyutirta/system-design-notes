@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The problem with hash(key) mod N</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="478" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">The problem with hash(key) mod N</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">When N changes, almost every key gets a different server.</text>
+<text x="214.0" y="177.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="end">hash(key)</text>
+<rect x="230" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="255.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">0</text>
+<rect x="288" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="313.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">1</text>
+<rect x="346" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="371.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">2</text>
+<rect x="404" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="429.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">3</text>
+<rect x="462" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="487.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">4</text>
+<rect x="520" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="545.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">5</text>
+<rect x="578" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="603.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">6</text>
+<rect x="636" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="661.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">7</text>
+<rect x="694" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="719.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">8</text>
+<rect x="752" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="777.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">9</text>
+<rect x="810" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="835.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">10</text>
+<rect x="868" y="150" width="50" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="893.0" y="176.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">11</text>
+<text x="214.0" y="239.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="end">mod 3: 3 servers</text>
+<rect x="230" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="255.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S0</text>
+<rect x="288" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="313.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S1</text>
+<rect x="346" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="371.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S2</text>
+<rect x="404" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="429.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S0</text>
+<rect x="462" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="487.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S1</text>
+<rect x="520" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="545.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S2</text>
+<rect x="578" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="603.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S0</text>
+<rect x="636" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="661.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S1</text>
+<rect x="694" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="719.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S2</text>
+<rect x="752" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="777.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S0</text>
+<rect x="810" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="835.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S1</text>
+<rect x="868" y="212" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="893.0" y="238.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S2</text>
+<text x="214.0" y="301.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="end">mod 4: add 1 server</text>
+<rect x="230" y="274" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="255.0" y="300.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S0</text>
+<rect x="288" y="274" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="313.0" y="300.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S1</text>
+<rect x="346" y="274" width="50" height="42" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<text x="371.0" y="300.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">S2</text>
+<rect x="404" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="429.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S3</text>
+<rect x="462" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="487.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S0</text>
+<rect x="520" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="545.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S1</text>
+<rect x="578" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="603.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S2</text>
+<rect x="636" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="661.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S3</text>
+<rect x="694" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="719.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S0</text>
+<rect x="752" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="777.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S1</text>
+<rect x="810" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="835.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S2</text>
+<rect x="868" y="274" width="50" height="42" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+<text x="893.0" y="300.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">S3</text>
+<rect x="230" y="355" width="16" height="16" rx="4" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/><text x="254.0" y="368.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">the key moves to a different server</text>
+<rect x="530" y="355" width="16" height="16" rx="4" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="554.0" y="368.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">the key stays</text>
+<text x="40.0" y="420.0" font-size="15" fill="#0F172A" font-weight="400" text-anchor="start">9 of the 12 keys move when you add one server. If you remove a server, the same occurs.</text>
+<text x="40.0" y="444.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">For a cache, almost all reads become misses. For a database, almost all data must move.</text>
+</svg>

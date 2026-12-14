@@ -1012,6 +1012,162 @@ def bank_transfer():
                           ("2PC (TWO-PHASE COMMIT)", actors, tpc), ("SAGA WITH COMPENSATION", actors, saga), h_min=420)
 
 
+
+# ---------- consistent hashing ----------
+
+DBC = {"DB1": "#2563EB", "DB2": "#15803D", "DB3": "#D97706", "DB4": "#7C3AED"}
+
+
+def _ring(cx, cy, r, nodes, keys=(), arcs=(), box_w=56):
+    """A hash ring. nodes: (name, deg, style) with style solid, new or removed. keys: (deg, owner).
+    arcs: (from_deg, to_deg, color), clockwise."""
+    def pos(deg, rr=r):
+        a = math.radians(deg - 90)
+        return cx + rr * math.cos(a), cy + rr * math.sin(a)
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#E2E8F0" stroke-width="12"/>']
+    for d1, d2, col in arcs:
+        x1, y1 = pos(d1)
+        x2, y2 = pos(d2)
+        large = 1 if (d2 - d1) % 360 > 180 else 0
+        out.append(f'<path d="M{x1:.1f},{y1:.1f} A{r},{r} 0 {large} 1 {x2:.1f},{y2:.1f}" fill="none" stroke="{col}" '
+                   f'stroke-width="12" opacity="0.35"/>')
+    for deg, owner in keys:
+        x, y = pos(deg)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="white" stroke="{DBC[owner]}" stroke-width="3"/>')
+    for name, deg, style in nodes:
+        x, y = pos(deg)
+        base = name.split("-")[0]
+        col = DBC[base]
+        if style == "removed":
+            out.append(f'<rect x="{x-box_w/2:.1f}" y="{y-15:.1f}" width="{box_w}" height="30" rx="9" fill="#FEF2F2" '
+                       f'stroke="{C["bad"]}" stroke-width="2" stroke-dasharray="5 4"/>')
+            out.append(text(x, y + 5, base, 13, C["bad"], 800, "middle"))
+            out.append(f'<path d="M{x-box_w/2+4:.1f},{y-11:.1f} L{x+box_w/2-4:.1f},{y+11:.1f}" stroke="{C["bad"]}" stroke-width="2"/>')
+        else:
+            dash = ' stroke-dasharray="5 4"' if style == "new" else ""
+            out.append(f'<rect x="{x-box_w/2:.1f}" y="{y-15:.1f}" width="{box_w}" height="30" rx="9" fill="{col}" '
+                       f'stroke="white" stroke-width="3"{dash} filter="url(#shadow)"/>')
+            out.append(text(x, y + 5, base, 13, "white", 800, "middle"))
+    return out, pos
+
+
+def ch_mod_n():
+    out = []
+    hashes = list(range(12))
+    x0, y0, cw = 230, 150, 58
+    labels = [("hash(key)", None), ("mod 3: 3 servers", 3), ("mod 4: add 1 server", 4)]
+    for r, (label, n) in enumerate(labels):
+        y = y0 + r * 62
+        out.append(text(x0 - 16, y + 27, label, 14, C["ink"], 700, "end"))
+        for i, h in enumerate(hashes):
+            x = x0 + i * cw
+            if n is None:
+                fill, stroke, val, tc = "#F8FAFC", "#CBD5E1", str(h), C["ink"]
+            else:
+                val = f"S{h % n}"
+                moved = n == 4 and (h % 4) != (h % 3)
+                fill, stroke, tc = (("#FEF2F2", C["bad"], C["bad"]) if moved else ("#F0FDF4", C["good"], C["ink"]))
+            out.append(f'<rect x="{x}" y="{y}" width="{cw-8}" height="42" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>')
+            out.append(text(x + (cw - 8) / 2, y + 26, val, 14, tc, 700, "middle"))
+    out.append(f'<rect x="230" y="355" width="16" height="16" rx="4" fill="#FEF2F2" stroke="{C["bad"]}" stroke-width="1.8"/>'
+               + text(254, 368, "the key moves to a different server", 13, C["muted"]))
+    out.append(f'<rect x="530" y="355" width="16" height="16" rx="4" fill="#F0FDF4" stroke="{C["good"]}" stroke-width="1.8"/>'
+               + text(554, 368, "the key stays", 13, C["muted"]))
+    out.append(text(40, 420, "9 of the 12 keys move when you add one server. If you remove a server, the same occurs.", 15))
+    out.append(text(40, 444, "For a cache, almost all reads become misses. For a database, almost all data must move.", 15, C["muted"]))
+    return page("The problem with hash(key) mod N", "When N changes, almost every key gets a different server.",
+                "\n".join(out), h=480)
+
+
+def ch_ring():
+    nodes = [("DB1", 30, "solid"), ("DB2", 150, "solid"), ("DB3", 260, "solid")]
+    keys = [(70, "DB2"), (110, "DB2"), (190, "DB3"), (230, "DB3"), (300, "DB1"), (340, "DB1")]
+    out, pos = _ring(280, 310, 170, nodes, keys)
+    # event 42 at 70 -> DB2 at 150, clockwise arrow outside the ring
+    r2 = 205
+    x1, y1 = pos(74, r2)
+    x2, y2 = pos(144, r2)
+    out.append(f'<path d="M{x1:.1f},{y1:.1f} A{r2},{r2} 0 0 1 {x2:.1f},{y2:.1f}" fill="none" stroke="{C["ink"]}" '
+               f'stroke-width="2.5" marker-end="url(#arr-ink)"/>')
+    lx, ly = pos(70, 238)
+    out.append(text(lx, ly, "event 42", 13, C["ink"], 700, "middle", halo=True))
+    x1, y1 = pos(304, r2)
+    x2, y2 = pos(24, r2)
+    out.append(f'<path d="M{x1:.1f},{y1:.1f} A{r2},{r2} 0 0 1 {x2:.1f},{y2:.1f}" fill="none" stroke="{C["ink"]}" '
+               f'stroke-width="2.5" marker-end="url(#arr-ink)"/>')
+    lx, ly = pos(300, 240)
+    out.append(text(lx, ly, "event 7", 13, C["ink"], 700, "middle", halo=True))
+    out.append(text(280, 315, "hash space", 13, C["muted"], 600, "middle"))
+    out.append(text(280, 333, "0 → max, then 0 again", 12, C["muted"], 400, "middle"))
+    out.append(legend(560, 130, [
+        (1, "read", "Make a ring of all hash values. After the largest value, the ring starts at 0 again."),
+        (2, "read", "Put each database on the ring at hash(database name)."),
+        (3, "read", "Put each event on the ring at hash(event ID)."),
+        (4, "read", "Go clockwise from the event. The first database that you meet stores it."),
+    ], width=40, divider_bottom=520))
+    out.append(text(560, 470, "Each circle is a key. Its color is the database that owns it.", 13, C["muted"]))
+    return page("Consistent hashing: the hash ring", "Each key belongs to the next database clockwise on the ring.",
+                "\n".join(out), h=540)
+
+
+def _two_rings(title, idea, left, right, cap_l, cap_r, h=560):
+    out = []
+    for (label, nodes, keys, arcs), cx, cap in ((left, 250, cap_l), (right, 750, cap_r)):
+        out.append(text(cx, 118, label, 15, C["muted"], 800, "middle"))
+        o, _ = _ring(cx, 305, 150, nodes, keys, arcs)
+        out += o
+        for i, line in enumerate(cap):
+            out.append(text(cx, 500 + 20 * i, line, 14, C["ink"] if i == 0 else C["muted"], 600 if i == 0 else 400, "middle"))
+    out.append(f'<line x1="500" y1="100" x2="500" y2="{h-30}" stroke="{C["line"]}" stroke-width="2"/>')
+    return page(title, idea, "\n".join(out), h=h)
+
+
+def ch_add_node():
+    before = [("DB1", 30, "solid"), ("DB2", 150, "solid"), ("DB3", 260, "solid")]
+    after = before[:1] + [("DB4", 90, "new")] + before[1:]
+    keys_b = [(55, "DB2"), (75, "DB2"), (115, "DB2"), (190, "DB3"), (230, "DB3"), (300, "DB1"), (340, "DB1")]
+    keys_a = [(55, "DB4"), (75, "DB4")] + keys_b[2:]
+    return _two_rings("Add a database", "The new database takes keys from one neighbor only. All other keys stay.",
+                      ("BEFORE: 3 DATABASES", before, keys_b, []),
+                      ("AFTER: ADD DB4", after, keys_a, [(30, 90, DBC["DB4"])]),
+                      ["DB2 owns all keys from DB1 to DB2."], ["DB4 takes only the keys between DB1 and DB4.",
+                                                                "Approximately 1/N of the keys move."])
+
+
+def ch_remove_node():
+    before = [("DB1", 30, "solid"), ("DB2", 150, "solid"), ("DB3", 260, "solid")]
+    after = [("DB1", 30, "solid"), ("DB2", 150, "removed"), ("DB3", 260, "solid")]
+    keys_b = [(70, "DB2"), (110, "DB2"), (190, "DB3"), (230, "DB3"), (300, "DB1"), (340, "DB1")]
+    keys_a = [(70, "DB3"), (110, "DB3")] + keys_b[2:]
+    return _two_rings("Remove a database", "The keys of the removed database go to the next database clockwise.",
+                      ("BEFORE: 3 DATABASES", before, keys_b, []),
+                      ("AFTER: DB2 FAILS", after, keys_a, [(30, 150, DBC["DB3"])]),
+                      ["Each database owns one arc of the ring."], ["Only the keys of DB2 move, all to DB3.",
+                                                                    "Problem: DB3 now has 2 times more load."])
+
+
+def ch_virtual_nodes():
+    order = ["DB1", "DB2", "DB3", "DB2", "DB1", "DB3", "DB2", "DB1", "DB3"]
+    degs = [i * 40 + 10 for i in range(9)]
+    before = [(n, d, "solid") for n, d in zip(order, degs)]
+    after = [(n, d, "removed" if n == "DB2" else "solid") for n, d in zip(order, degs)]
+    keys_b = [((d - 20) % 360, n) for n, d in zip(order, degs)]
+    owner_after = {}
+    for i, (n, d) in enumerate(zip(order, degs)):
+        if n == "DB2":
+            j = (i + 1) % 9
+            while order[j] == "DB2":
+                j = (j + 1) % 9
+            owner_after[d] = order[j]
+    keys_a = [((d - 20) % 360, owner_after.get(d, n)) for n, d in zip(order, degs)]
+    arcs = [((d - 40) % 360, d, DBC[owner_after[d]]) for n, d in zip(order, degs) if n == "DB2"]
+    return _two_rings("Virtual nodes", "Put each database on the ring many times. Its keys then spread to many neighbors.",
+                      ("3 DATABASES, 3 POSITIONS EACH", before, keys_b, []),
+                      ("DB2 FAILS", after, keys_a, arcs),
+                      ["The positions of DB1, DB2 and DB3 alternate."], ["The keys of DB2 go to DB3 and to DB1,",
+                                                                         "so the extra load is shared."])
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -1062,4 +1218,9 @@ PICTURES = {
     "hot-key-hybrid.svg": hot_key_hybrid,
     "scatter-gather.svg": scatter_gather,
     "bank-transfer.svg": bank_transfer,
+    "ch-mod-n.svg": ch_mod_n,
+    "ch-ring.svg": ch_ring,
+    "ch-add-node.svg": ch_add_node,
+    "ch-remove-node.svg": ch_remove_node,
+    "ch-virtual-nodes.svg": ch_virtual_nodes,
 }

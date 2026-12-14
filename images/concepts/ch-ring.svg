@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Consistent hashing: the hash ring</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="538" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Consistent hashing: the hash ring</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Each key belongs to the next database clockwise on the ring.</text>
+<circle cx="280" cy="310" r="170" fill="none" stroke="#E2E8F0" stroke-width="12"/>
+<circle cx="439.7" cy="251.9" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="439.7" cy="368.1" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="250.5" cy="477.4" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="149.8" cy="419.3" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="132.8" cy="225.0" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="221.9" cy="150.3" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<rect x="337.0" y="147.8" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="365.0" y="167.8" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="337.0" y="442.2" width="56" height="30" rx="9" fill="#15803D" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="365.0" y="462.2" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB2</text>
+<rect x="84.6" y="324.5" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="112.6" y="344.5" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<path d="M477.1,253.5 A205,205 0 0 1 400.5,475.8" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-ink)"/>
+<text x="503.6" y="228.6" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">event 42</text>
+<path d="M110.0,195.4 A205,205 0 0 1 363.4,122.7" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-ink)"/>
+<text x="72.2" y="190.0" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">event 7</text>
+<text x="280.0" y="315.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">hash space</text>
+<text x="280.0" y="333.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">0 → max, then 0 again</text>
+<line x1="535" y1="117" x2="535" y2="520" stroke="#E2E8F0" stroke-width="2"/>
+<text x="560.0" y="130.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">STEPS</text>
+<circle cx="571" cy="153" r="11" fill="#2563EB"/>
+<text x="571.0" y="158.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="592.0" y="158.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Make a ring of all hash values. After</text>
+<text x="592.0" y="176.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">the largest value, the ring starts at 0</text>
+<text x="592.0" y="194.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">again.</text>
+<circle cx="571" cy="219" r="11" fill="#2563EB"/>
+<text x="571.0" y="224.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="592.0" y="224.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Put each database on the ring at</text>
+<text x="592.0" y="242.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">hash(database name).</text>
+<circle cx="571" cy="267" r="11" fill="#2563EB"/>
+<text x="571.0" y="272.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="592.0" y="272.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Put each event on the ring at hash(event</text>
+<text x="592.0" y="290.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">ID).</text>
+<circle cx="571" cy="315" r="11" fill="#2563EB"/>
+<text x="571.0" y="320.0" font-size="12" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="592.0" y="320.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Go clockwise from the event. The first</text>
+<text x="592.0" y="338.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">database that you meet stores it.</text>
+<text x="560.0" y="470.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Each circle is a key. Its color is the database that owns it.</text>
+</svg>

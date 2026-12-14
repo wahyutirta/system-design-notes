@@ -173,7 +173,7 @@ Answer these questions in sequence:
 
 ## In an interview: design Google Docs
 
-1. **Transport:** Each client keeps a WebSocket connection. All editors of one document connect to the same server. Route them by document ID, for example with [consistent hashing](load-balancing.md#consistent-hashing).
+1. **Transport:** Each client keeps a WebSocket connection. All editors of one document connect to the same server. Route them by document ID, for example with [consistent hashing](consistent-hashing.md).
 2. **Merge:** The document server orders the operations and transforms them (OT). It gives each operation a revision number.
 3. **Storage:** Store the operation log, and save a snapshot of the document regularly. A client that opens the document loads the latest snapshot and the operations after it.
 4. **Cursors and presence:** Send them on a separate channel. Do not store them. Last write wins is sufficient.

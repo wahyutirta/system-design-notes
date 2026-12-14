@@ -34,7 +34,7 @@ Say the numbers aloud in the interview. The result tells you which steps you nee
 
 - A [load balancer](../concepts/load-balancing.md) spreads write requests across many stateless app servers. This scales the app tier.
 - But all those app servers still write to one primary database. The load balancer cannot send a write to any database node, because each key belongs to one primary or one shard.
-- To spread the database writes, route each write by its shard key: hash routing or [consistent hashing](../concepts/load-balancing.md#consistent-hashing). This is step 1 below.
+- To spread the database writes, route each write by its shard key: hash routing or [consistent hashing](../concepts/consistent-hashing.md). This is step 1 below.
 
 | Tier | How to spread the writes |
 |---|---|
@@ -50,7 +50,7 @@ Say the numbers aloud in the interview. The result tells you which steps you nee
 Split the data across many database servers. Each [shard](../concepts/sharding.md) holds one part of the rows, and gets only the writes for its part.
 
 - **Select the shard key** from your most frequent query. Example: if most queries find data by `user_id`, shard by `user_id`. A good key has many distinct values and spreads the data equally.
-- **Select the distribution method.** Hash with consistent hashing is the usual default. Range sharding helps range queries, but an increasing key makes the last shard hot.
+- **Select the distribution method.** Hash with [consistent hashing](../concepts/consistent-hashing.md) is the usual default. Range sharding helps range queries, but an increasing key makes the last shard hot.
 - **Plan for the problems:** a hot key can overload one shard, and a query without the shard key must ask all shards (scatter-gather).
 
 | Method | In one line |
@@ -85,7 +85,7 @@ For the picture of each method, the shard key rules, hot spots, cross-shard quer
 ## Also know
 
 - **Write-optimized databases:** Databases with an LSM tree (log-structured merge tree), for example Cassandra, can accept more writes than a usual relational database. An LSM tree first writes to memory and to an append-only log. Later, it writes sorted files to disk in large blocks. Sequential writes are much faster than the random writes of a B-tree. The cost: a read can need to look in many files.
-- **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/load-balancing.md#consistent-hashing) decreases the quantity of data that moves. See [Sharding: Add shards](../concepts/sharding.md#add-shards-rebalancing).
+- **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/consistent-hashing.md) decreases the quantity of data that moves. See [Sharding: Add shards](../concepts/sharding.md#add-shards-rebalancing).
 
 ## Interview tip
 

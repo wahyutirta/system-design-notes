@@ -42,7 +42,7 @@ Bring it up in the deep dive about scale. Justify it with a number. Do not shard
 
 1. **Justify it:** the storage, the write throughput or the read throughput, with numbers.
 2. **Propose a shard key** from the access patterns. Say its cardinality, its distribution and which queries it serves.
-3. **Select the distribution method.** Hash with consistent hashing is the usual default. Range if range queries are frequent. A directory if you need full control.
+3. **Select the distribution method.** Hash with [consistent hashing](consistent-hashing.md) is the usual default. Range if range queries are frequent. A directory if you need full control.
 4. **Call out the trade-offs:** hot shards, cross-shard queries and cross-shard transactions. Tell how you handle each one.
 5. **Tell how you handle growth:** how you add a shard, and how much data moves.
 
@@ -103,7 +103,7 @@ Each shard holds a range of keys, for example user IDs 1 to 1,000,000.
 
 ![Consistent hashing ring: servers A, B and C; new server D takes only the keys between A and D](../images/concepts/consistent-hashing.svg)
 
-Put the shards and the keys on a ring. Each key belongs to the next shard clockwise. A new shard takes keys only from its neighbor. Full explanation: [Load balancing: Consistent hashing](load-balancing.md#consistent-hashing).
+Put the shards and the keys on a ring. Each key belongs to the next shard clockwise. A new shard takes keys only from its neighbor. Full explanation: [Consistent hashing](consistent-hashing.md).
 
 | Pros | Cons |
 |---|---|
@@ -153,7 +153,7 @@ The data grows, so you add shards. Then some data must move.
 |---|---|---|
 | Compound shard key | Add a second column to the key, for example `user_id` and `month`. | A read of all the data of that user asks many shards. |
 | Key suffix | Add a suffix to the hot key: `user7_0` to `user7_9`. The data spreads across 10 shards. | A read must get all 10 parts and merge them. |
-| Dedicated shard | Give the hot key its own shard on a bigger server. Use a small directory for the hot keys, and consistent hashing for all other keys. | You must find the hot keys, and keep the directory up to date. |
+| Dedicated shard | Give the hot key its own shard on a bigger server. Use a small directory for the hot keys, and [consistent hashing](consistent-hashing.md) for all other keys. | You must find the hot keys, and keep the directory up to date. |
 | Cache | For hot reads, put a [cache](cache.md#hot-keys) in front of the shard. | Stale data. It does not help hot writes. |
 
 ![Hot keys: the router looks up the hot-key directory first and sends user 7 to the celebrity shard; all other keys use consistent hashing](../images/concepts/hot-key-hybrid.svg)
@@ -244,7 +244,8 @@ Use a saga: deduct $5 from Bob, then add $5 to Alice. If the second step fails, 
 - [02. Scale writes](../patterns/02-scale-writes.md)
 - [03. Deal with contention](../patterns/03-contention.md): keep contended data on one shard, 2PC and sagas.
 - [Replication](replication.md): replicas for each shard.
-- [Load balancing](load-balancing.md#consistent-hashing): consistent hashing.
+- [Consistent hashing](consistent-hashing.md)
+- [Load balancing](load-balancing.md)
 - [Caching and caching patterns](cache.md): hot keys.
 - [Message queues](message-queues.md#partitions-and-ordering): topic partitions have the same hot-key problem.
 

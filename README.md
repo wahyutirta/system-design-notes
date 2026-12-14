@@ -45,6 +45,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
 | [Sharding](concepts/sharding.md) | 02, 03, YouTube |
+| [Consistent hashing](concepts/consistent-hashing.md) | 02, Sharding, Load balancing, Caching |
 | [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
 
 ### Technologies
@@ -114,9 +115,12 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Google SRE book: Handling overload](https://sre.google/sre-book/handling-overload/) | Retries |
 | [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) | Circuit breakers |
 | [Envoy: Circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) | Circuit breakers |
-| [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication |
+| [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication, Consistent hashing |
 | [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | Replication, 03 |
 | [Amazon S3: Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) | 04 |
 | Video: [Sharding in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=L521gizea4s) | Sharding |
 | [MongoDB documentation: Sharding](https://www.mongodb.com/docs/manual/sharding/) | Sharding |
-| [Apache Cassandra documentation: Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) | Sharding |
+| [Apache Cassandra documentation: Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) | Sharding, Consistent hashing |
+| Video: [Consistent Hashing: Easy Explanation for System Design Interviews](https://www.youtube.com/watch?v=vccwdhfqIrI) | Consistent hashing |
+| [Amazon Dynamo paper (SOSP 2007)](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) | Consistent hashing |
+| [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | Consistent hashing |

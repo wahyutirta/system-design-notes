@@ -36,7 +36,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Compound shard key](concepts/sharding.md#choose-a-shard-key) | A shard key made from two or more columns, for example `user_id` and `month`. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
 | Consistency (CAP) | Each read gets the most recent write, or an error. Also called linearizability. |
-| [Consistent hashing](concepts/load-balancing.md#consistent-hashing) | A hash method that moves only a small part of the data when you add or remove a shard. |
+| [Consistent hashing](concepts/consistent-hashing.md) | A hash method that moves only a small part of the data when you add or remove a shard. |
 | Consumer | A process that reads messages from a queue or a topic and processes them. |
 | [Consumer group (Kafka)](technologies/kafka.md#how-consumers-read) | A set of consumers that share the partitions of a topic. Each partition goes to one consumer in the group. |
 | [Consumer lag](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | The number of messages that are in the queue but not processed yet. Also called queue depth. |
@@ -74,6 +74,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
+| [Hash ring](concepts/consistent-hashing.md#how-it-works) | All hash values arranged in a circle. Consistent hashing puts servers and keys on it. |
+| [Hash slot](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | One of a fixed number of slots, for example `hash(key) mod 16384`. A table maps each slot to a server. |
 | [Hash-based sharding](concepts/sharding.md#hash-based-sharding) | A hash of the shard key selects the shard, for example `hash(key) mod N`. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
@@ -139,6 +141,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Rebalancing](concepts/sharding.md#add-shards-rebalancing) | Moving data between shards, for example after you add a shard. |
 | [Redrive](concepts/message-queues.md#dead-letter-queue-dlq) | Move messages from a dead-letter queue back to the main queue after a fix. |
 | [Refresh-ahead](concepts/cache.md#patterns) | The cache refreshes hot keys before their TTL expires. |
+| [Rendezvous hashing](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | Each server gets a score for each key. The server with the highest score owns the key. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Request coalescing](concepts/cache.md#cache-stampede) | Only one request loads a missing key from the database. The other requests wait for that result. |
@@ -177,7 +180,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
-| [Virtual node](concepts/load-balancing.md#consistent-hashing) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
+| [Virtual node](concepts/consistent-hashing.md#virtual-nodes) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
 | [WebSocket](patterns/06-real-time-updates.md) | A persistent, two-way connection between a client and a server. |
 | [Worker](concepts/threads-and-workers.md) | A process that takes jobs or tasks from a queue and runs them. |

@@ -39,7 +39,7 @@ A load balancer is a component that receives all incoming requests and divides t
 
 1. **Draw a load balancer in front of stateless app servers** early in the design.
 2. **Say L4 or L7, and why.** See [How to choose](#do-you-need-to-choose-how-to-choose).
-3. **Say the algorithm:** least connections for most APIs, consistent hashing when a server keeps data for a key.
+3. **Say the algorithm:** least connections for most APIs, [consistent hashing](consistent-hashing.md) when a server keeps data for a key.
 4. **Tell how health checks remove failed servers,** and how the load balancer itself is not a single point of failure.
 5. **Say clearly:** "The load balancer scales the app tier. For the database, I use replicas, a cache or shards."
 
@@ -147,7 +147,7 @@ Large systems frequently use both.
 | Random | Each request goes to a random server. | Simple. Many load balancers that do not share state. | The distribution is not equal for a small number of requests. |
 | Power of two choices | Select 2 servers at random. Send the request to the one with fewer active requests. | Many load balancer instances. Almost as good as least connections, with a very small cost. | |
 | Hash (IP hash or key hash) | `hash(client IP or key) mod N` selects the server. The same client always goes to the same server. | Servers that keep data for a key, for example a local cache | When you add or remove a server, most keys move to a different server. |
-| Consistent hashing | See [below](#consistent-hashing). | Caches and shards: each key stays on the same node. | Hot keys still overload one node. |
+| Consistent hashing | See [Consistent hashing](consistent-hashing.md). | Caches and shards: each key stays on the same node. | Hot keys still overload one node. |
 
 **Which one to select:**
 
@@ -157,18 +157,13 @@ Large systems frequently use both.
 
 ### Consistent hashing
 
-**Problem:** With `hash(key) mod N`, a change of N (one server added or removed) moves almost all keys to a different server. For a cache, this empties the cache. For a database, this moves almost all the data.
+**Problem:** With `hash(key) mod N`, a change of N (one server added or removed) moves almost all keys to a different server. For a cache, this empties the cache.
 
-**How it works:**
-
-1. Put the servers on a ring, at the position `hash(server)`.
-2. Put each key on the same ring, at the position `hash(key)`.
-3. Each key belongs to the next server clockwise on the ring.
-4. When you add a server, it takes only the keys between it and the previous server. Approximately 1/N of the keys move.
-
-**Virtual nodes:** Put each server on the ring many times (for example, 100 positions). This spreads the keys more equally, and a stronger server can get more positions.
+**Fix:** Put the servers and the keys on a ring. Each key belongs to the next server clockwise. When you add a server, only approximately 1/N of the keys move. Virtual nodes spread the keys more equally.
 
 ![Consistent hashing ring: servers A, B and C; new server D takes only the keys between A and D](../images/concepts/consistent-hashing.svg)
+
+Full explanation, with a picture for each step: [Consistent hashing](consistent-hashing.md).
 
 ## Sticky sessions
 
@@ -263,6 +258,7 @@ No. All writes go to the primary, or to the shard that owns the key. Route each 
 - [06. Real-time updates](../patterns/06-real-time-updates.md): long-lived connections.
 - [Replication](replication.md)
 - [Caching and caching patterns](cache.md): consistent hashing for cache nodes.
+- [Consistent hashing](consistent-hashing.md)
 
 ## Sources
 

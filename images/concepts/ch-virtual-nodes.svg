@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Virtual nodes</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="558" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Virtual nodes</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Put each database on the ring many times. Its keys then spread to many neighbors.</text>
+<text x="250.0" y="118.0" font-size="15" fill="#475569" font-weight="800" text-anchor="middle">3 DATABASES, 3 POSITIONS EACH</text>
+<circle cx="250" cy="305" r="150" fill="none" stroke="#E2E8F0" stroke-width="12"/>
+<circle cx="224.0" cy="157.3" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="325.0" cy="175.1" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="391.0" cy="253.7" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="391.0" cy="356.3" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="325.0" cy="434.9" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="224.0" cy="452.7" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="135.1" cy="401.4" r="7" fill="white" stroke="#15803D" stroke-width="3"/>
+<circle cx="100.0" cy="305.0" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="135.1" cy="208.6" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<rect x="248.0" y="142.3" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="276.0" y="162.3" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="336.9" y="193.6" width="56" height="30" rx="9" fill="#15803D" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="364.9" y="213.6" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB2</text>
+<rect x="372.0" y="290.0" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="400.0" y="310.0" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<rect x="336.9" y="386.4" width="56" height="30" rx="9" fill="#15803D" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="364.9" y="406.4" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB2</text>
+<rect x="248.0" y="437.7" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="276.0" y="457.7" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="147.0" y="419.9" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="175.0" y="439.9" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<rect x="81.0" y="341.3" width="56" height="30" rx="9" fill="#15803D" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="109.0" y="361.3" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB2</text>
+<rect x="81.0" y="238.7" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="109.0" y="258.7" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="147.0" y="160.1" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="175.0" y="180.1" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<text x="250.0" y="500.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">The positions of DB1, DB2 and DB3 alternate.</text>
+<text x="750.0" y="118.0" font-size="15" fill="#475569" font-weight="800" text-anchor="middle">DB2 FAILS</text>
+<circle cx="750" cy="305" r="150" fill="none" stroke="#E2E8F0" stroke-width="12"/>
+<path d="M776.0,157.3 A150,150 0 0 1 864.9,208.6" fill="none" stroke="#D97706" stroke-width="12" opacity="0.35"/>
+<path d="M900.0,305.0 A150,150 0 0 1 864.9,401.4" fill="none" stroke="#2563EB" stroke-width="12" opacity="0.35"/>
+<path d="M675.0,434.9 A150,150 0 0 1 609.0,356.3" fill="none" stroke="#2563EB" stroke-width="12" opacity="0.35"/>
+<circle cx="724.0" cy="157.3" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="825.0" cy="175.1" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="891.0" cy="253.7" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="891.0" cy="356.3" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="825.0" cy="434.9" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="724.0" cy="452.7" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<circle cx="635.1" cy="401.4" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="600.0" cy="305.0" r="7" fill="white" stroke="#2563EB" stroke-width="3"/>
+<circle cx="635.1" cy="208.6" r="7" fill="white" stroke="#D97706" stroke-width="3"/>
+<rect x="748.0" y="142.3" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="776.0" y="162.3" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="836.9" y="193.6" width="56" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="864.9" y="213.6" font-size="13" fill="#B91C1C" font-weight="800" text-anchor="middle">DB2</text>
+<path d="M840.9,197.6 L888.9,219.6" stroke="#B91C1C" stroke-width="2"/>
+<rect x="872.0" y="290.0" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="900.0" y="310.0" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<rect x="836.9" y="386.4" width="56" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="864.9" y="406.4" font-size="13" fill="#B91C1C" font-weight="800" text-anchor="middle">DB2</text>
+<path d="M840.9,390.4 L888.9,412.4" stroke="#B91C1C" stroke-width="2"/>
+<rect x="748.0" y="437.7" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="776.0" y="457.7" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="647.0" y="419.9" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="675.0" y="439.9" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<rect x="581.0" y="341.3" width="56" height="30" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="609.0" y="361.3" font-size="13" fill="#B91C1C" font-weight="800" text-anchor="middle">DB2</text>
+<path d="M585.0,345.3 L633.0,367.3" stroke="#B91C1C" stroke-width="2"/>
+<rect x="581.0" y="238.7" width="56" height="30" rx="9" fill="#2563EB" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="609.0" y="258.7" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB1</text>
+<rect x="647.0" y="160.1" width="56" height="30" rx="9" fill="#D97706" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+<text x="675.0" y="180.1" font-size="13" fill="white" font-weight="800" text-anchor="middle">DB3</text>
+<text x="750.0" y="500.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">The keys of DB2 go to DB3 and to DB1,</text>
+<text x="750.0" y="520.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">so the extra load is shared.</text>
+<line x1="500" y1="100" x2="500" y2="530" stroke="#E2E8F0" stroke-width="2"/>
+</svg>

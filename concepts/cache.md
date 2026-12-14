@@ -302,7 +302,8 @@ One key is always on one shard, so one node gets all the reads. Keep copies of t
 
 - [01. Scale reads](../patterns/01-scale-reads.md)
 - [Redis expiration and eviction](redis-eviction.md)
-- [Load balancing](load-balancing.md): consistent hashing for cache nodes.
+- [Load balancing](load-balancing.md)
+- [Consistent hashing](consistent-hashing.md): spread the keys across cache nodes.
 
 ## Sources
 
