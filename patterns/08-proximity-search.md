@@ -24,6 +24,8 @@ If the dataset is small, a simple query with a latitude/longitude bounding box c
 
 ![Geohash: a grid of named cells; search the user's cell and its 8 neighbors](../images/patterns/geohash.svg)
 
+![Geohash in a B-tree: the places in cell 9q3 are next to each other in the sorted index, so LIKE '9q3%' reads one range](../images/concepts/idx-geohash-btree.svg)
+
 Encodes latitude and longitude into one string. Near points usually have the same prefix, so a usual B-tree index can find them.
 
 | Pros | Cons |
@@ -34,6 +36,8 @@ Encodes latitude and longitude into one string. Near points usually have the sam
 **Use it when:** You need simple storage in any database or in Redis.
 
 ### Quadtree
+
+![Quadtree: with k = 4, the map with 9 points is divided into 4 cells, and the cell with 6 points is divided again](../images/concepts/idx-quadtree-split.svg)
 
 ![Quadtree: small cells in the dense city area, big cells in the countryside](../images/patterns/quadtree.svg)
 

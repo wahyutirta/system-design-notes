@@ -33,7 +33,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
-| [Composite index](concepts/database-indexes.md#design-rules) | One index on several columns. It works only for its leftmost columns. |
+| [Composite index](concepts/database-indexes.md#composite-index) | One index on several columns. It works only for its leftmost columns. |
 | [Compound shard key](concepts/sharding.md#choose-a-shard-key) | A shard key made from two or more columns, for example `user_id` and `month`. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
 | Consistency (CAP) | Each read gets the most recent write, or an error. Also called linearizability. |
@@ -45,7 +45,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Context switch | The CPU stops one thread and starts a different thread. Too many context switches make a system slow. |
 | [Convergence](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | All copies of the data become the same after they receive the same changes. |
 | [Coroutine](concepts/threads-and-workers.md#process-thread-and-coroutine) | A very light task that the language runtime schedules, not the operating system. Examples: goroutine, async task. |
-| [Covering index](concepts/database-indexes.md#design-rules) | An index that holds all the columns that a query reads, so the query does not read the table. |
+| [Covering index](concepts/database-indexes.md#other-rules) | An index that holds all the columns that a query reads, so the query does not read the table. |
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
@@ -135,7 +135,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
 | Producer | A process that sends messages to a queue or a topic. |
 | [Pub/sub (publish/subscribe)](concepts/message-queues.md#multiple-consumers) | Senders publish messages to a channel. All subscribers of that channel get the messages. |
-| [Quadtree](patterns/08-proximity-search.md#quadtree) | A tree that divides a map into 4 cells, and divides each cell again where there are many points. |
+| [Quadtree](patterns/08-proximity-search.md#quadtree) | A tree that divides a map into 4 cells, and divides a cell again when it has more than k points. |
 | Queue | A buffer that holds messages until a worker processes them. |
 | [Quorum](concepts/replication.md#leaderless) | The number of nodes that must answer before a read or a write is successful, usually a majority. |
 | [Quorum queue (RabbitMQ)](technologies/rabbitmq.md#queue-types) | A replicated, durable queue type that uses the Raft consensus algorithm. |

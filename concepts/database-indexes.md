@@ -91,15 +91,61 @@ A hash table: `hash(key)` gives a bucket, and the bucket holds a pointer to the 
 - An index on longitude finds all points in a vertical band.
 - The database must merge the two large lists, but only a few points are in both.
 
-A geospatial index keeps the points that are near on the map near in the index.
+A geospatial index keeps the points that are near on the map near in the index. There are 3 common types.
 
-| Type | How it works |
+#### Geohash
+
+![Geohash: a grid of named cells; search the user's cell and its 8 neighbors](../images/patterns/geohash.svg)
+
+![Geohash in a B-tree: the places in cell 9q3 are next to each other in the sorted index, so LIKE '9q3%' reads one range](../images/concepts/idx-geohash-btree.svg)
+
+Encode latitude and longitude into one short string. Each extra character makes the cell smaller. Near places usually share a prefix.
+
+1. Store the geohash of each place in a column with a usual B-tree index.
+2. To search a cell, search its prefix, for example `LIKE '9q3%'`. The B-tree reads one range.
+3. Also search the 8 cells around the user's cell. A near place can be just across the edge.
+
+| Pros | Cons |
 |---|---|
-| [Geohash](../patterns/08-proximity-search.md#geohash) | Encode latitude and longitude into one string. Near points usually have the same prefix. Then a usual B-tree on the string finds a cell with a prefix (range) query. |
-| [Quadtree](../patterns/08-proximity-search.md#quadtree) | Divide the map into 4 cells. When a cell has more than k points, for example k = 100, divide it again into 4. Dense areas get small cells. |
-| [R-tree](../patterns/08-proximity-search.md#r-tree) | Group near objects into bounding rectangles, and group those rectangles into bigger rectangles. Many databases with spatial support use it. |
+| Works with a usual B-tree, in any database | Near points on two sides of a cell edge have different prefixes. |
+| Simple to build and to update | All cells at one length have the same size, also where there are few points. |
 
-**Use it when:** "Near me" and "inside this area" queries. Full explanation, with a picture for each type: [08. Proximity search](../patterns/08-proximity-search.md#geospatial-index-types).
+**Use it when:** You want a simple location search in a database that has no spatial index.
+
+#### Quadtree
+
+![Quadtree: with k = 4, the map with 9 points is divided into 4 cells, and the cell with 6 points is divided again](../images/concepts/idx-quadtree-split.svg)
+
+![Quadtree search: small cells in the dense city area; the search checks only the cells that the search circle touches](../images/patterns/quadtree.svg)
+
+1. Select k, the maximum number of points in one cell, for example k = 100.
+2. Start with the whole map as one cell.
+3. When a cell has more than k points, divide it into 4 cells. Do this again for each new cell.
+4. To search, check only the points in the cells that the search area touches.
+
+| Pros | Cons |
+|---|---|
+| The cell size follows the density: small cells in cities, big cells in the countryside | More complex to build, and to update when points move |
+| Fast search in dense areas | Usually kept in memory by the application, not in a database |
+
+**Use it when:** The density is very different from area to area, and you can keep the tree in memory.
+
+#### R-tree
+
+![R-tree: near objects grouped in bounding rectangles; the search opens only the rectangles it touches](../images/patterns/r-tree.svg)
+
+1. Put near objects into one bounding rectangle.
+2. Put near rectangles into a bigger rectangle. This makes a tree, like a B-tree for 2D.
+3. To search, open only the rectangles that the search area touches.
+
+| Pros | Cons |
+|---|---|
+| Works for shapes and areas, not only points | More complex than a geohash |
+| Many databases with spatial support use it, so you do not build it yourself | Rectangles can overlap, so a search can open several of them |
+
+**Use it when:** You use a database with a spatial index, or you store shapes and areas. This is the usual choice in production.
+
+How to use these in an interview: [08. Proximity search](../patterns/08-proximity-search.md).
 
 ### Inverted index
 
@@ -132,10 +178,23 @@ Split the text into all its pieces of 3 characters (**trigrams**). Then keep an 
 
 ## Design rules
 
+### Composite index
+
+![Composite index on (user_id, created_at): WHERE user_id = 7 reads one range; WHERE created_at alone finds rows spread across the index](../images/concepts/idx-composite.svg)
+
+A composite index is one index on several columns, for example `(user_id, created_at)`. It sorts by the first column, and by the next column only inside each value of the first.
+
+- `WHERE user_id = 7`: the rows are next to each other. The index reads one range.
+- `WHERE user_id = 7 AND created_at > 'Feb 15'`: also one range, inside user 7.
+- `WHERE created_at > 'Feb 15'` alone: the rows are spread across the index. The database cannot use it to find them.
+
+**Rule:** A composite index works only for its leftmost columns. Put the column that the queries always filter on first.
+
+### Other rules
+
 | Rule | Reason |
 |---|---|
 | Index the columns that your queries filter, join or sort on. | An index helps only the queries that use its columns. |
-| **Composite index:** one index on several columns, for example `(user_id, created_at)`. Put the column that the queries always filter on first. | A composite index works only for its leftmost columns. `(user_id, created_at)` helps `WHERE user_id = 7`, but not `WHERE created_at > ...` alone. |
 | **Covering index:** add all the columns that a query reads to the index. | The database answers from the index only, without the data pages. |
 | Do not index a column with few different values, for example a `true`/`false` column. | The index still points to half of the rows, so a full table scan can be faster. |
 | Do not add indexes that no query uses. | Each insert, update and delete must also update each index, and each index uses storage. |

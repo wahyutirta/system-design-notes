@@ -1443,6 +1443,113 @@ def idx_trigram():
     return page("Trigram index", "Split the text into pieces of 3 characters. Index each piece.", "\n".join(out), h=520)
 
 
+
+def idx_geohash_btree():
+    out = []
+    out.append(text(40, 112, "1. EACH CHARACTER MAKES THE CELL SMALLER", 12, C["muted"], 700))
+    sq = [(40, 130, 300, "9", "#F8FAFC"), (110, 175, 190, "9q", "#EFF6FF"), (170, 220, 100, "9q3", "#DBEAFE")]
+    for x, y, w, lab, fill in sq:
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{w}" rx="6" fill="{fill}" stroke="{C["read"]}" stroke-width="1.8"/>')
+        out.append(text(x + 10, y + 22, f"cell {lab}", 13, C["read"], 700))
+    out.append(f'<circle cx="215" cy="285" r="5" fill="{C["good"]}"/><circle cx="240" cy="270" r="5" fill="{C["good"]}"/>'
+               f'<circle cx="198" cy="262" r="5" fill="{C["good"]}"/>')
+    svg, _ = lines(40, 460, "Each extra character divides the cell into 32 smaller cells.", 46, 13, C["muted"])
+    out.append(svg)
+    out.append(f'<line x1="370" y1="100" x2="370" y2="490" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(395, 112, "2. B-TREE INDEX ON THE GEOHASH COLUMN (SORTED)", 12, C["muted"], 700))
+    rows = [("9q2x", "cafe"), ("9q3a", "bakery"), ("9q3f", "park"), ("9q3k", "school"), ("9q3z", "gym"),
+            ("9q6b", "shop"), ("9q8m", "hotel"), ("9qc4", "museum")]
+    for i, (g, place) in enumerate(rows):
+        y = 128 + i * 40
+        hit = g.startswith("9q3")
+        out.append(f'<rect x="395" y="{y}" width="230" height="34" rx="6" fill="{"#F0FDF4" if hit else "white"}" '
+                   f'stroke="{C["good"] if hit else "#CBD5E1"}" stroke-width="1.6"/>')
+        out.append(text(411, y + 22, g, 14, C["ink"], 700))
+        out.append(text(609, y + 22, place, 14, C["good"] if hit else C["muted"], 600, "end"))
+    out.append(f'<path d="M640,168 h14 v154 h-14" fill="none" stroke="{C["good"]}" stroke-width="2.5"/>')
+    out.append(text(664, 250, "one range", 13, C["good"], 700))
+    steps, _ = _steps(740, 150, [
+        (1, C["read"], "Store the geohash of each place in a column with a usual B-tree index."),
+        (2, C["read"], "Search the cell 9q3: geohash LIKE '9q3%'."),
+        (3, C["good"], "The rows with the same prefix are next to each other. The B-tree reads one range."),
+    ], width=26)
+    out.append(steps)
+    return page("Geohash in a B-tree", "Near places share a prefix, so a prefix search is a range query.", "\n".join(out), h=510)
+
+
+QT_PTS = [(0.1, 0.1), (0.35, 0.15), (0.2, 0.3), (0.15, 0.4), (0.4, 0.4), (0.3, 0.35), (0.7, 0.2), (0.2, 0.8), (0.75, 0.7)]
+
+
+def idx_quadtree_split():
+    out = []
+    size = 210
+    stages = [(55, "1 cell: 9 points", "9 > k: divide it", 0), (395, "4 cells", "NW has 6 > k: divide it", 1),
+              (735, "7 cells", "each cell has 4 or fewer", 2)]
+    for x0, head, sub, level in stages:
+        y0 = 140
+        out.append(text(x0 + size / 2, 118, head, 14, C["ink"], 800, "middle"))
+        if level >= 1:
+            out.append(f'<rect x="{x0}" y="{y0}" width="{size/2}" height="{size/2}" fill="#DBEAFE" '
+                       f'fill-opacity="{0.9 if level == 1 else 0.4}"/>')
+        out.append(f'<rect x="{x0}" y="{y0}" width="{size}" height="{size}" rx="4" fill="none" stroke="#475569" stroke-width="2"/>')
+        if level >= 1:
+            out.append(f'<path d="M{x0+size/2},{y0} V{y0+size} M{x0},{y0+size/2} H{x0+size}" stroke="#475569" stroke-width="2"/>')
+        if level >= 2:
+            out.append(f'<path d="M{x0+size/4},{y0} V{y0+size/2} M{x0},{y0+size/4} H{x0+size/2}" stroke="#475569" stroke-width="1.5"/>')
+        for px, py in QT_PTS:
+            out.append(f'<circle cx="{x0+px*size:.1f}" cy="{y0+py*size:.1f}" r="5" fill="#059669"/>')
+        out.append(text(x0 + size / 2, y0 + size + 26, sub, 13, C["read"] if level < 2 else C["good"], 700, "middle"))
+    for xa in (280, 620):
+        out.append(_line(xa, 245, xa + 95, 245, "read", 3))
+    out.append(f'<line x1="40" y1="410" x2="960" y2="410" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(40, 438, "THE SAME DATA AS A TREE (k = 4)", 12, C["muted"], 700))
+    def box(cx, y, lab, hot=False):
+        return _cell(cx - 45, y, 90, 30, lab, "#DBEAFE" if hot else "white", C["read"] if hot else "#94A3B8", C["ink"], 12)
+    out.append(box(500, 450, "map: 9", True))
+    kids = [(320, "NW: 6", True), (440, "NE: 1", False), (560, "SW: 1", False), (680, "SE: 1", False)]
+    for cx, lab, hot in kids:
+        out.append(f'<line x1="500" y1="480" x2="{cx}" y2="500" stroke="#94A3B8" stroke-width="1.5"/>')
+        out.append(box(cx, 500, lab, hot))
+    for i, lab in enumerate(("1", "1", "2", "2")):
+        cx = 245 + i * 50
+        out.append(f'<line x1="320" y1="530" x2="{cx}" y2="545" stroke="#94A3B8" stroke-width="1.5"/>')
+        out.append(_cell(cx - 20, 545, 40, 26, lab, "white", "#94A3B8", C["ink"], 12))
+    out.append(text(740, 470, "Each node has 4 children.", 13, C["muted"]))
+    out.append(text(740, 490, "A leaf is a cell with k or fewer points.", 13, C["muted"]))
+    return page("Quadtree: divide a cell when it has more than k points", "Here k = 4. Dense areas get small cells.",
+                "\n".join(out), h=600)
+
+
+def idx_composite():
+    out = []
+    rows = [(3, "Jan 02"), (3, "Mar 09"), (7, "Jan 05"), (7, "Feb 01"), (7, "Apr 03"), (9, "Jan 01"), (9, "Feb 20"),
+            (12, "Mar 03")]
+    months = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}
+    def after_feb15(d):
+        m, day = d.split()
+        return (months[m], int(day)) > (2, 15)
+    panels = [(60, "WHERE user_id = 7", lambda u, d: u == 7, C["good"], "#F0FDF4",
+               "The rows are next to each other: read one range."),
+              (540, "WHERE created_at > 'Feb 15'", lambda u, d: after_feb15(d), C["bad"], "#FEF2F2",
+               "The rows are spread out: the index cannot find them in one range.")]
+    for x0, q, match, col, fill, note in panels:
+        out.append(text(x0, 115, q, 15, col, 800))
+        out.append(text(x0, 150, "user_id", 12, C["muted"], 700))
+        out.append(text(x0 + 120, 150, "created_at", 12, C["muted"], 700))
+        for i, (u, d) in enumerate(rows):
+            y = 160 + i * 36
+            hit = match(u, d)
+            out.append(f'<rect x="{x0}" y="{y}" width="260" height="30" rx="6" fill="{fill if hit else "white"}" '
+                       f'stroke="{col if hit else "#CBD5E1"}" stroke-width="1.6"/>')
+            out.append(text(x0 + 16, y + 20, str(u), 14, C["ink"], 700))
+            out.append(text(x0 + 120, y + 20, d, 14, C["ink"] if hit else C["muted"], 600))
+        svg, _ = lines(x0, 470, note, 50, 14, col, 700)
+        out.append(svg)
+    out.append(f'<line x1="480" y1="100" x2="480" y2="500" stroke="{C["line"]}" stroke-width="2"/>')
+    return page("Composite index on (user_id, created_at)",
+                "The index sorts by user_id first, and by created_at only inside each user_id.", "\n".join(out), h=520)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -1504,4 +1611,7 @@ PICTURES = {
     "idx-2d.svg": idx_2d,
     "idx-inverted.svg": idx_inverted,
     "idx-trigram.svg": idx_trigram,
+    "idx-geohash-btree.svg": idx_geohash_btree,
+    "idx-quadtree-split.svg": idx_quadtree_split,
+    "idx-composite.svg": idx_composite,
 }
