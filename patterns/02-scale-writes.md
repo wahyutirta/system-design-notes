@@ -17,6 +17,7 @@ One database server has a maximum write rate. Read replicas do not help, because
 - Calculate the writes per second first.
 - One database server can usually do thousands of simple writes each second.
 - First, try a larger server (vertical scaling). Shard only when your estimate is more than one server can do.
+- Remove the [indexes](../concepts/database-indexes.md#the-cost-slower-writes) that no main query uses. Each index adds a write to each insert, update and delete.
 
 **Worked estimate: a ride app**
 

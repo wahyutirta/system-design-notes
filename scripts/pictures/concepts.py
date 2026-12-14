@@ -1550,6 +1550,50 @@ def idx_composite():
                 "The index sorts by user_id first, and by created_at only inside each user_id.", "\n".join(out), h=520)
 
 
+
+def idx_write_cost():
+    out = []
+    out.append(text(40, 112, "1. INSERT ONE ROW", 12, C["muted"], 700))
+    out.append(_cell(40, 230, 150, 50, "INSERT user", "#FFF7ED", C["write"], C["ink"], 14))
+    targets = ["table: the row", "index: email", "index: name", "index: created_at"]
+    for i, t in enumerate(targets):
+        y = 130 + i * 72
+        out.append(_cell(270, y, 180, 46, t, "#FFF7ED", C["write"], C["ink"], 13))
+        out.append(_line(194, 255, 266, y + 23, "write", 2.5))
+    svg, _ = lines(40, 450, "1 row = 4 writes: the table, and 1 entry in each of the 3 indexes. "
+                   "A delete also removes the entry from each index.", 52, 14)
+    out.append(svg)
+    out.append(f'<line x1="490" y1="100" x2="490" y2="500" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(515, 112, "2. UPDATE AN INDEXED COLUMN", 12, C["muted"], 700))
+    out.append(text(515, 140, "UPDATE users SET email = 'zoe@x.com' WHERE id = 7", 13, C["ink"], 700))
+    out.append(text(515, 172, "INDEX ON EMAIL: 2 LEAF PAGES", 12, C["muted"], 700))
+    leaves = [(515, ("ana", "bo", "cy")), (745, ("max", "tom", "zoe"))]
+    for x0, keys in leaves:
+        out.append(f'<rect x="{x0}" y="184" width="200" height="46" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>')
+        for j, k in enumerate(keys):
+            kx = x0 + 38 + j * 62
+            if k == "bo":
+                out.append(text(kx, 213, k, 15, C["delete"], 700, "middle"))
+                out.append(f'<line x1="{kx-18}" y1="208" x2="{kx+18}" y2="208" stroke="{C["delete"]}" stroke-width="2.5"/>')
+            elif k == "zoe":
+                out.append(f'<rect x="{kx-24}" y="192" width="48" height="30" rx="6" fill="{C["write"]}"/>')
+                out.append(text(kx, 212, k, 15, "white", 700, "middle"))
+            else:
+                out.append(text(kx, 213, k, 15, C["ink"], 600, "middle"))
+    out.append(num_badge(577, 252, 1, C["delete"], r=11))
+    out.append(num_badge(907, 252, 2, C["write"], r=11))
+    steps, y = _steps(515, 300, [
+        (1, C["delete"], "Delete the old entry 'bo' from its leaf page."),
+        (2, C["write"], "Insert the new entry 'zoe' at its sorted place. This is often a different page."),
+        (3, C["write"], "If that page is full, the database splits it into 2 pages: more writes."),
+    ], width=50)
+    out.append(steps)
+    out.append(text(500, 520, "Each index makes reads faster and writes slower. It also uses disk and memory.",
+                    14, C["muted"], 400, "middle"))
+    return page("The cost of an index: slower writes", "Each insert, update and delete must also change each index.",
+                "\n".join(out), h=550)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -1614,4 +1658,5 @@ PICTURES = {
     "idx-geohash-btree.svg": idx_geohash_btree,
     "idx-quadtree-split.svg": idx_quadtree_split,
     "idx-composite.svg": idx_composite,
+    "idx-write-cost.svg": idx_write_cost,
 }

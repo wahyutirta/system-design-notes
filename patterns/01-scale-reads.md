@@ -35,7 +35,7 @@ Do these steps in this sequence. Go to the next step only when the previous step
 - Add an index to each column that your queries filter, join or sort on.
 - Do this step before you add infrastructure.
 
-**Trade-off:** Each index makes writes slower and uses more storage.
+**Trade-off:** Each index makes writes slower and uses more storage. See [Database indexes: The cost](../concepts/database-indexes.md#the-cost-slower-writes).
 
 ### Step 2. Denormalize hot data
 

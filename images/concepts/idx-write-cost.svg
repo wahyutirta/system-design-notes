@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The cost of an index: slower writes</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="548" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">The cost of an index: slower writes</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Each insert, update and delete must also change each index.</text>
+<text x="40.0" y="112.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">1. INSERT ONE ROW</text>
+<rect x="40" y="230" width="150" height="50" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="115.0" y="260.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="middle">INSERT user</text>
+<rect x="270" y="130" width="180" height="46" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="360.0" y="157.7" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle">table: the row</text>
+<line x1="194" y1="255" x2="266" y2="153" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<rect x="270" y="202" width="180" height="46" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="360.0" y="229.7" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle">index: email</text>
+<line x1="194" y1="255" x2="266" y2="225" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<rect x="270" y="274" width="180" height="46" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="360.0" y="301.7" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle">index: name</text>
+<line x1="194" y1="255" x2="266" y2="297" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<rect x="270" y="346" width="180" height="46" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="360.0" y="373.7" font-size="13" fill="#0F172A" font-weight="700" text-anchor="middle">index: created_at</text>
+<line x1="194" y1="255" x2="266" y2="369" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<text x="40.0" y="450.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">1 row = 4 writes: the table, and 1 entry in each of</text>
+<text x="40.0" y="468.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">the 3 indexes. A delete also removes the entry from</text>
+<text x="40.0" y="486.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">each index.</text>
+<line x1="490" y1="100" x2="490" y2="500" stroke="#E2E8F0" stroke-width="2"/>
+<text x="515.0" y="112.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">2. UPDATE AN INDEXED COLUMN</text>
+<text x="515.0" y="140.0" font-size="13" fill="#0F172A" font-weight="700" text-anchor="start">UPDATE users SET email = 'zoe@x.com' WHERE id = 7</text>
+<text x="515.0" y="172.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">INDEX ON EMAIL: 2 LEAF PAGES</text>
+<rect x="515" y="184" width="200" height="46" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="553.0" y="213.0" font-size="15" fill="#0F172A" font-weight="600" text-anchor="middle">ana</text>
+<text x="615.0" y="213.0" font-size="15" fill="#DC2626" font-weight="700" text-anchor="middle">bo</text>
+<line x1="597" y1="208" x2="633" y2="208" stroke="#DC2626" stroke-width="2.5"/>
+<text x="677.0" y="213.0" font-size="15" fill="#0F172A" font-weight="600" text-anchor="middle">cy</text>
+<rect x="745" y="184" width="200" height="46" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="783.0" y="213.0" font-size="15" fill="#0F172A" font-weight="600" text-anchor="middle">max</text>
+<text x="845.0" y="213.0" font-size="15" fill="#0F172A" font-weight="600" text-anchor="middle">tom</text>
+<rect x="883" y="192" width="48" height="30" rx="6" fill="#EA580C"/>
+<text x="907.0" y="212.0" font-size="15" fill="white" font-weight="700" text-anchor="middle">zoe</text>
+<circle cx="577.0" cy="252.0" r="11" fill="#DC2626" stroke="white" stroke-width="3"/><text x="577.0" y="256.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<circle cx="907.0" cy="252.0" r="11" fill="#EA580C" stroke="white" stroke-width="3"/><text x="907.0" y="256.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<circle cx="526.0" cy="295.0" r="11" fill="#DC2626" stroke="white" stroke-width="3"/><text x="526.0" y="299.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="547.0" y="300.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Delete the old entry 'bo' from its leaf page.</text>
+<circle cx="526.0" cy="327.0" r="11" fill="#EA580C" stroke="white" stroke-width="3"/><text x="526.0" y="331.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="547.0" y="332.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Insert the new entry 'zoe' at its sorted place.</text>
+<text x="547.0" y="350.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">This is often a different page.</text>
+<circle cx="526.0" cy="377.0" r="11" fill="#EA580C" stroke="white" stroke-width="3"/><text x="526.0" y="381.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="547.0" y="382.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">If that page is full, the database splits it into</text>
+<text x="547.0" y="400.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">2 pages: more writes.</text>
+<text x="500.0" y="520.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">Each index makes reads faster and writes slower. It also uses disk and memory.</text>
+</svg>

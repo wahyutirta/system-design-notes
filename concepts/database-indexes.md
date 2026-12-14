@@ -35,7 +35,7 @@ Say the index when you write the data model. For each main query, tell which ind
 
 1. **Start with the queries.** List the main queries and the columns that they filter or sort on.
 2. **Select the index type** for each query: a B-tree for most queries, a geospatial index for location, an inverted index for words.
-3. **Say the cost:** each index makes writes slower and uses more storage. Index only the columns that the queries use.
+3. **Say the cost:** each index makes inserts, updates and deletes slower, and uses more storage. Index only the columns that the queries use. See [The cost: slower writes](#the-cost-slower-writes).
 
 ## Index types
 
@@ -64,7 +64,7 @@ The leaves are sorted and linked. Thus, a range query finds the first key, and t
 | Pros | Cons |
 |---|---|
 | Equality, ranges, sorting and prefix search, in O(log n) | Does not help `LIKE '%abc%'`: the start of the text is unknown. |
-| The usual default in relational databases | Each write must also update the tree. |
+| The usual default in relational databases | Each write must also update the tree. See [The cost: slower writes](#the-cost-slower-writes). |
 
 **Use it when:** Almost always. It is the default index for most queries.
 
@@ -176,6 +176,32 @@ Split the text into all its pieces of 3 characters (**trigrams**). Then keep an 
 
 **Use it when:** Search by part of a name, an email or a product code, or search with typos.
 
+## The cost: slower writes
+
+![The cost of an index: one insert writes the table and 3 indexes; an update moves an entry to a different page](../images/concepts/idx-write-cost.svg)
+
+An index makes reads faster, but each write must also change each index.
+
+| Write | Extra work for each index |
+|---|---|
+| Insert | Add 1 entry at its sorted place. A table with 3 indexes needs 4 writes for 1 row. |
+| Delete | Remove the entry. |
+| Update of an indexed column | Delete the old entry, and insert the new entry at its sorted place, often in a different page. |
+| Update of other columns | Usually no change to that index. In some databases, an update writes a new version of the row, so each index can need a new entry. |
+| Any write to a full page | A B-tree splits the full page into 2 pages. This adds more writes. |
+
+Also:
+
+- Each index uses disk. It also uses memory, because the database keeps its hot pages in the cache.
+- The writes to the indexes are part of the transaction, so each index adds latency to each write.
+- A trigram index or an inverted index changes many entries for one row: one entry for each trigram or word.
+
+| Workload | What to do |
+|---|---|
+| Read-heavy, for example a news feed | Add an index for each main query. The faster reads are worth the slower writes. |
+| Write-heavy, for example location updates or logs | Keep only the indexes that the main queries need. See [02. Scale writes](../patterns/02-scale-writes.md). |
+| Load a large amount of data at one time | Load the data first, and create the indexes after. One build is faster than millions of single updates. |
+
 ## Design rules
 
 ### Composite index
@@ -235,6 +261,12 @@ A trigram index for any part of a text. An inverted index for whole words. A B-t
 <summary>6. You have the index <code>(user_id, created_at)</code>. Does it help <code>WHERE created_at > '2026-01-01'</code>?</summary>
 
 No. A composite index works only for its leftmost columns. The query does not filter on `user_id`, so the database cannot use the index to find the rows.
+</details>
+
+<details>
+<summary>7. A table has 5 indexes and receives 50,000 inserts each second. What is the problem, and what do you do?</summary>
+
+Each insert also writes 1 entry in each of the 5 indexes, so the database does 6 writes for each row. Remove the indexes that no main query uses, and keep only the necessary ones.
 </details>
 
 ## Related

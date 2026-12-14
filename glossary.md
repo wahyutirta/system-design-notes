@@ -121,6 +121,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
+| [Page split](concepts/database-indexes.md#the-cost-slower-writes) | A B-tree divides a full page into 2 pages when a new entry does not fit. This adds writes. |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
 | [Patching (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | A code branch that lets running workflows keep the old code path while new workflows take the new code path. |
 | [Pessimistic lock](patterns/03-contention.md#solution-in-one-database) | A lock that blocks other transactions until the first transaction is complete. Example: a row lock. |
