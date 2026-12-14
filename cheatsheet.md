@@ -69,6 +69,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Load balancing](concepts/load-balancing.md): Put one front door in front of many identical servers, and send each request to a server that can handle it.
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
 - [Sharding](concepts/sharding.md): Split the data by a key, so each server holds and serves only its part.
+- [Database indexes](concepts/database-indexes.md): An index is a map from a value to the place of its row, so the database does not read the whole table.
 - [Consistent hashing](concepts/consistent-hashing.md): Put the servers and the keys on a circle. Each key goes to the next server clockwise, so a change moves only the keys near that server.
 - [Real-time collaboration](concepts/real-time-collaboration.md): Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
 

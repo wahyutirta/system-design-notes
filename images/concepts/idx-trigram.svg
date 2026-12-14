@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Trigram index</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="518" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Trigram index</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Split the text into pieces of 3 characters. Index each piece.</text>
+<text x="40.0" y="112.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">1. SPLIT EACH WORD INTO TRIGRAMS (3 CHARACTERS)</text>
+<text x="40.0" y="153.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">jonathan</text>
+<rect x="170" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="198.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">__j</text>
+<rect x="234" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="262.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">_jo</text>
+<rect x="298" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="326.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">jon</text>
+<rect x="362" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="390.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">ona</text>
+<rect x="426" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="454.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">nat</text>
+<rect x="490" y="128" width="56" height="36" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="518.0" y="151.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">ath</text>
+<rect x="554" y="128" width="56" height="36" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="582.0" y="151.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">tha</text>
+<rect x="618" y="128" width="56" height="36" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="646.0" y="151.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">han</text>
+<rect x="682" y="128" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="710.0" y="151.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">an_</text>
+<text x="40.0" y="205.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">jonatan (typo)</text>
+<rect x="170" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="198.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">__j</text>
+<rect x="234" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="262.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">_jo</text>
+<rect x="298" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="326.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">jon</text>
+<rect x="362" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="390.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">ona</text>
+<rect x="426" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="454.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">nat</text>
+<rect x="490" y="180" width="56" height="36" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="518.0" y="203.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">ata</text>
+<rect x="554" y="180" width="56" height="36" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="582.0" y="203.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">tan</text>
+<rect x="618" y="180" width="56" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/><text x="646.0" y="203.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="middle">an_</text>
+<text x="770.0" y="150.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="start">6 shared trigrams:</text>
+<text x="770.0" y="170.0" font-size="14" fill="#15803D" font-weight="700" text-anchor="start">the words are similar.</text>
+<text x="770.0" y="200.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">_ = a space. Each word gets</text>
+<text x="770.0" y="218.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">2 spaces before and 1 after.</text>
+<line x1="40" y1="250" x2="960" y2="250" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="280.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">2. SEARCH ANY PART OF A WORD:  name ILIKE '%nath%'</text>
+<text x="40.0" y="312.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">TABLE</text>
+<rect x="40" y="322" width="200" height="34" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<text x="56.0" y="344.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">1</text>
+<text x="84.0" y="344.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Jonathan</text>
+<rect x="40" y="362" width="200" height="34" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="56.0" y="384.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">2</text>
+<text x="84.0" y="384.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Joan</text>
+<rect x="40" y="402" width="200" height="34" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<text x="56.0" y="424.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">3</text>
+<text x="84.0" y="424.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Nathalie</text>
+<rect x="40" y="442" width="200" height="34" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="56.0" y="464.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">4</text>
+<text x="84.0" y="464.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Jon</text>
+<text x="300.0" y="312.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">TRIGRAM INDEX (PART)</text>
+<rect x="300" y="322" width="220" height="34" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="316.0" y="344.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">nat</text>
+<text x="504.0" y="344.0" font-size="14" fill="#2563EB" font-weight="700" text-anchor="end">rows 1, 3</text>
+<rect x="300" y="362" width="220" height="34" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="316.0" y="384.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">ath</text>
+<text x="504.0" y="384.0" font-size="14" fill="#2563EB" font-weight="700" text-anchor="end">rows 1, 3</text>
+<rect x="300" y="402" width="220" height="34" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="316.0" y="424.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">jon</text>
+<text x="504.0" y="424.0" font-size="14" fill="#475569" font-weight="700" text-anchor="end">rows 1, 4</text>
+<rect x="300" y="442" width="220" height="34" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="316.0" y="464.0" font-size="14" fill="#0F172A" font-weight="700" text-anchor="start">joa</text>
+<text x="504.0" y="464.0" font-size="14" fill="#475569" font-weight="700" text-anchor="end">rows 2</text>
+<circle cx="591.0" cy="325.0" r="11" fill="#2563EB" stroke="white" stroke-width="3"/><text x="591.0" y="329.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="612.0" y="330.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Split the search text: 'nath' → nat, ath.</text>
+<circle cx="591.0" cy="357.0" r="11" fill="#2563EB" stroke="white" stroke-width="3"/><text x="591.0" y="361.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="612.0" y="362.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Look up each trigram in the index. Rows with</text>
+<text x="612.0" y="380.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">both: 1, 3.</text>
+<circle cx="591.0" cy="407.0" r="11" fill="#15803D" stroke="white" stroke-width="3"/><text x="591.0" y="411.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="612.0" y="412.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Check only rows 1 and 3: Jonathan and</text>
+<text x="612.0" y="430.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="start">Nathalie match.</text>
+</svg>

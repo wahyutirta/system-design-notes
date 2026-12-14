@@ -13,7 +13,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [At-least-once delivery](concepts/message-queues.md#delivery-guarantees) | A queue delivers each message one time or more. Duplicates can occur. |
 | [At-most-once delivery](concepts/message-queues.md#delivery-guarantees) | A message arrives one time or not at all. It can be lost, but it never arrives two times. |
 | Availability | Each request gets a response that is not an error. |
-| B-tree index | A sorted tree structure that finds a row in O(log n) time. |
+| [B-tree index](concepts/database-indexes.md#b-tree-index) | A sorted tree of pages that finds a row in O(log n) time. It also serves ranges and sorting. |
 | [Backpressure](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | A system slows down or rejects new work when it is full, so that it does not overload. |
 | Batching | The system collects many operations and sends them as one operation. |
 | Blob | A large binary object, for example a video or an image. |
@@ -33,6 +33,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
+| [Composite index](concepts/database-indexes.md#design-rules) | One index on several columns. It works only for its leftmost columns. |
 | [Compound shard key](concepts/sharding.md#choose-a-shard-key) | A shard key made from two or more columns, for example `user_id` and `month`. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
 | Consistency (CAP) | Each read gets the most recent write, or an error. Also called linearizability. |
@@ -44,6 +45,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Context switch | The CPU stops one thread and starts a different thread. Too many context switches make a system slow. |
 | [Convergence](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | All copies of the data become the same after they receive the same changes. |
 | [Coroutine](concepts/threads-and-workers.md#process-thread-and-coroutine) | A very light task that the language runtime schedules, not the operating system. Examples: goroutine, async task. |
+| [Covering index](concepts/database-indexes.md#design-rules) | An index that holds all the columns that a query reads, so the query does not read the table. |
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
@@ -73,7 +75,9 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Fan-out | One job creates many smaller jobs. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
+| [Full table scan](concepts/database-indexes.md#what-it-is) | The database reads every page of a table to find the matching rows. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
+| [Hash index](concepts/database-indexes.md#hash-index) | An index that maps hash(key) to the row. Equality only: no ranges and no sorting. |
 | [Hash ring](concepts/consistent-hashing.md#how-it-works) | All hash values arranged in a circle. Consistent hashing puts servers and keys on it. |
 | [Hash slot](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | One of a fixed number of slots, for example `hash(key) mod 16384`. A table maps each slot to a server. |
 | [Hash-based sharding](concepts/sharding.md#hash-based-sharding) | A hash of the shard key selects the shard, for example `hash(key) mod N`. |
@@ -87,6 +91,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
 | [In-sync replicas (Kafka)](technologies/kafka.md#producer-durability) | The replicas of a partition that have all the latest messages. |
+| [Index](concepts/database-indexes.md) | A separate data structure that tells the database where the rows with a given value are. |
+| [Inverted index](concepts/database-indexes.md#inverted-index) | An index that maps each word to the documents that contain it. Used for full-text search. |
 | [Jitter](concepts/retries.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
@@ -114,6 +120,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Origin](patterns/01-scale-reads.md#step-5-add-a-cdn) | The server that holds the original files. A CDN gets a file from the origin on a miss. |
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
+| [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
 | [Patching (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | A code branch that lets running workflows keep the old code path while new workflows take the new code path. |
 | [Pessimistic lock](patterns/03-contention.md#solution-in-one-database) | A lock that blocks other transactions until the first transaction is complete. Example: a row lock. |
@@ -128,11 +135,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
 | Producer | A process that sends messages to a queue or a topic. |
 | [Pub/sub (publish/subscribe)](concepts/message-queues.md#multiple-consumers) | Senders publish messages to a channel. All subscribers of that channel get the messages. |
-| Quadtree | A tree that divides a map into 4 cells, and divides each cell again where there are many points. |
+| [Quadtree](patterns/08-proximity-search.md#quadtree) | A tree that divides a map into 4 cells, and divides each cell again where there are many points. |
 | Queue | A buffer that holds messages until a worker processes them. |
 | [Quorum](concepts/replication.md#leaderless) | The number of nodes that must answer before a read or a write is successful, usually a majority. |
 | [Quorum queue (RabbitMQ)](technologies/rabbitmq.md#queue-types) | A replicated, durable queue type that uses the Raft consensus algorithm. |
-| R-tree | A tree that puts near objects into bounding rectangles. |
+| [R-tree](patterns/08-proximity-search.md#r-tree) | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
 | [Range-based sharding](concepts/sharding.md#range-based-sharding) | Each shard holds a continuous range of shard keys. |
 | [Read replica](concepts/replication.md) | A copy of the database that serves reads. |
@@ -176,6 +183,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Tombstone](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A marker that shows that an item is deleted. The item stays in the structure, because other copies can still refer to it. |
 | Topic | A named stream of messages that producers write to and consumers read from. |
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
+| [Trigram](concepts/database-indexes.md#trigram-index) | A piece of 3 characters of a text. A trigram index finds any part of a text, and similar spellings. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |

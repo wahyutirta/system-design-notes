@@ -1,8 +1,8 @@
 """Pictures for concepts/. Each function returns one SVG document."""
 import math
 
-from common import (C, KIND, Box, Timeline, callout, connect, decision, key, legend, node, num_badge, page,
-                    pill, text)
+from common import (C, KIND, Box, Timeline, callout, connect, decision, key, legend, lines, node, num_badge,
+                    page, pill, text)
 from patterns import Canvas
 
 
@@ -1168,6 +1168,281 @@ def ch_virtual_nodes():
                                                                          "so the extra load is shared."])
 
 
+# ---------- database indexes ----------
+
+def _cell(x, y, w, h, label, fill="#F8FAFC", stroke="#CBD5E1", tc=C["ink"], size=13, weight=700, rx=6, dash=False):
+    d = ' stroke-dasharray="5 4"' if dash else ""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"{d}/>'
+            + text(x + w / 2, y + h / 2 + size * 0.36, label, size, tc, weight, "middle"))
+
+
+def _line(x1, y1, x2, y2, role="read", width=2.5, dash=False):
+    d = ' stroke-dasharray="6 5"' if dash else ""
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{C[role]}" stroke-width="{width}"{d} '
+            f'stroke-linecap="round" marker-end="url(#arr-{role})"/>')
+
+
+def _steps(x0, y0, steps, width=40):
+    """steps: (number, color, text). Returns (svg, y after the last step)."""
+    out, y = [], y0
+    for n, color, s in steps:
+        out.append(num_badge(x0 + 11, y - 5, n, color, r=11))
+        svg, k = lines(x0 + 32, y, s, width)
+        out.append(svg)
+        y += 18 * k + 14
+    return "\n".join(out), y
+
+
+def idx_full_scan():
+    out = []
+    cw, ch, gx, gy = 52, 34, 10, 10
+    target = 9
+    def grid(x0, y0, read_all):
+        g = []
+        for i in range(20):
+            r, c = divmod(i, 4)
+            x, y = x0 + c * (cw + gx), y0 + r * (ch + gy)
+            if i + 1 == target:
+                g.append(_cell(x, y, cw, ch, f"p{i+1}", "#F0FDF4", C["good"], C["good"]))
+            elif read_all:
+                g.append(_cell(x, y, cw, ch, f"p{i+1}", "#EFF6FF", C["read"], C["read"]))
+            else:
+                g.append(_cell(x, y, cw, ch, f"p{i+1}", "white", "#E2E8F0", "#94A3B8", weight=400))
+        return "\n".join(g)
+    out.append(text(255, 112, "WITHOUT AN INDEX: FULL TABLE SCAN", 14, C["muted"], 800, "middle"))
+    out.append(grid(136, 140, True))
+    out.append(text(255, 420, "Read all 20 data pages from disk.", 15, C["ink"], 700, "middle"))
+    out.append(text(255, 442, "The row is on page 9 only.", 14, C["muted"], 400, "middle"))
+    out.append(f'<line x1="500" y1="100" x2="500" y2="460" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(745, 112, "WITH AN INDEX", 14, C["muted"], 800, "middle"))
+    for i, lab in enumerate(("root page", "inner page", "leaf page")):
+        y = 150 + i * 70
+        out.append(_cell(545, y, 120, 40, lab, "#EFF6FF", C["read"], C["read"], 13))
+        if i < 2:
+            out.append(_line(605, y + 42, 605, y + 66))
+            out.append(num_badge(626, y + 55, i + 1, C["read"], r=11))
+    out.append(text(605, 135, "INDEX", 12, C["muted"], 700, "middle"))
+    out.append(grid(720, 140, False))
+    out.append(_line(667, 310, 716, 237))
+    out.append(num_badge(690, 285, 3, C["read"], r=11))
+    out.append(text(745, 420, "Read 3 index pages and 1 data page.", 15, C["ink"], 700, "middle"))
+    out.append(text(745, 442, "The index says where the row is.", 14, C["muted"], 400, "middle"))
+    out.append(text(500, 500, "Each page that the database reads from disk adds latency. An index reads a few pages, not all of them.",
+                    14, C["muted"], 400, "middle"))
+    return page("Why an index?", "Find a row without reading every page of the table.", "\n".join(out), h=530)
+
+
+def idx_btree():
+    out = []
+    blue_fill = "#EFF6FF"
+    out.append(text(40, 112, "ROOT PAGE", 12, C["muted"], 700))
+    out.append(f'<rect x="200" y="120" width="220" height="46" rx="8" fill="{blue_fill}" stroke="{C["read"]}" stroke-width="2"/>')
+    for x in (222, 310, 398):
+        out.append(f'<circle cx="{x}" cy="143" r="4.5" fill="{C["muted"]}"/>')
+    out.append(text(266, 149, "30", 15, C["ink"], 700, "middle"))
+    out.append(text(354, 149, "60", 15, C["ink"], 700, "middle"))
+    leaves = [(30, ("5", "12", "21")), (230, ("33", "42", "51")), (430, ("64", "77", "90"))]
+    out.append(text(40, 268, "LEAF PAGES", 12, C["muted"], 700))
+    for i, (x0, keys) in enumerate(leaves):
+        hit = i == 1
+        out.append(f'<rect x="{x0}" y="280" width="160" height="46" rx="8" fill="{blue_fill if hit else "#F8FAFC"}" '
+                   f'stroke="{C["read"] if hit else "#CBD5E1"}" stroke-width="2"/>')
+        for j, k in enumerate(keys):
+            kx = x0 + 30 + j * 50
+            if hit and k == "42":
+                out.append(f'<rect x="{kx-19}" y="289" width="38" height="28" rx="6" fill="{C["read"]}"/>')
+                out.append(text(kx, 308, k, 15, "white", 700, "middle"))
+            else:
+                out.append(text(kx, 308, k, 15, C["ink"], 600, "middle"))
+    out.append(_line(222, 166, 118, 276, "reply", 2))
+    out.append(_line(310, 166, 310, 276, "read", 3))
+    out.append(_line(398, 166, 502, 276, "reply", 2))
+    out.append(num_badge(310, 218, 1, C["read"]))
+    out.append(_line(192, 303, 226, 303, "reply", 2, dash=True))
+    out.append(_line(392, 303, 426, 303, "reply", 2, dash=True))
+    out.append(text(30, 350, "The leaves are linked in key order.", 13, C["muted"]))
+    out.append(text(40, 398, "TABLE: DATA PAGES", 12, C["muted"], 700))
+    for i, lab in enumerate(("page 2", "page 5", "page 7", "page 8", "page 11")):
+        x = 40 + i * 112
+        hit = lab == "page 7"
+        out.append(_cell(x, 410, 100, 44, lab, "#F0FDF4" if hit else "#F8FAFC", C["good"] if hit else "#CBD5E1",
+                         C["good"] if hit else C["muted"], 13, 700 if hit else 400))
+    out.append(_line(310, 326, 310, 406, "read", 3))
+    out.append(num_badge(310, 368, 2, C["read"]))
+    out.append(text(314, 474, "row 42", 13, C["good"], 700, "middle"))
+    steps, y = _steps(660, 140, [
+        (1, C["read"], "Read the root page. 42 is between 30 and 60, so follow the middle pointer."),
+        (2, C["read"], "Read the leaf page. Find 42 in its sorted keys. Follow its pointer to the row on data page 7."),
+        (3, C["good"], "Range query, for example BETWEEN 40 AND 70: find 40, then read the next leaves in order."),
+    ], width=36)
+    out.append(f'<line x1="635" y1="110" x2="635" y2="500" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(660, 112, "STEPS", 12, C["muted"], 700))
+    out.append(steps)
+    svg, _ = lines(660, y + 14, "A real page holds hundreds of keys. With 500 keys in each page, 3 levels hold 125 million keys.",
+                   40, 14, C["muted"])
+    out.append(svg)
+    return page("B-tree index", "A shallow, sorted tree of pages. Each page holds many keys.", "\n".join(out), h=530)
+
+
+def idx_hash():
+    out = []
+    keys = [("bo@x.com", 0, "page 4"), ("ana@x.com", 3, "page 9"), ("cy@x.com", 4, "page 2")]
+    out.append(text(110, 118, "KEYS", 12, C["muted"], 700, "middle"))
+    out.append(text(435, 118, "BUCKETS", 12, C["muted"], 700, "middle"))
+    for i, (k, b, _) in enumerate(keys):
+        y = 150 + i * 100
+        out.append(_cell(35, y, 150, 40, k, "white", C["read"], C["ink"], 14))
+        by = 130 + b * 50 + 19
+        out.append(_line(189, y + 20, 336, by, "read", 2.5))
+    out.append(text(262, 140, "hash(email)", 13, C["read"], 700, "middle", halo=True))
+    owner = {b: (k, pg) for k, b, pg in keys}
+    for b in range(6):
+        y = 130 + b * 50
+        if b in owner:
+            k, pg = owner[b]
+            out.append(_cell(340, y, 190, 38, f"{b}:  {k.split('@')[0]} → {pg}", "#EFF6FF", C["read"], C["ink"], 13))
+        else:
+            out.append(_cell(340, y, 190, 38, f"{b}:  empty", "white", "#E2E8F0", "#94A3B8", 13, 400))
+    out.append(f'<line x1="580" y1="110" x2="580" y2="420" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(605, 140, "WHERE email = 'ana@x.com'", 14, C["good"], 800))
+    svg, _ = lines(605, 164, "Hash the value, and read one bucket. This is O(1): faster than a B-tree.", 44, 14)
+    out.append(svg)
+    out.append(text(605, 260, "WHERE email > 'b'   or   ORDER BY email", 14, C["bad"], 800))
+    svg, _ = lines(605, 284, "Not possible. The hash puts near values in random buckets, so the buckets have no order. "
+                   "The database must read all the rows.", 44, 14)
+    out.append(svg)
+    out.append(text(500, 470, "Equality only. A B-tree does equality, ranges and sorting, so it is the usual default.",
+                    14, C["muted"], 400, "middle"))
+    return page("Hash index", "hash(key) gives the bucket. The bucket points to the row.", "\n".join(out), h=500)
+
+
+def idx_2d():
+    import random
+    rnd = random.Random(7)
+    x0, y0, size = 60, 110, 380
+    lat = (270, 320)
+    lng = (225, 275)
+    pts = [(rnd.uniform(x0 + 8, x0 + size - 8), rnd.uniform(y0 + 8, y0 + size - 8)) for _ in range(80)]
+    pts += [(238, 284), (262, 306), (250, 292)]
+    teal, purple = "#0891B2", "#7C3AED"
+    out = [f'<rect x="{x0}" y="{y0}" width="{size}" height="{size}" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>',
+           f'<rect x="{x0}" y="{lat[0]}" width="{size}" height="{lat[1]-lat[0]}" fill="{teal}" fill-opacity="0.12"/>',
+           f'<rect x="{lng[0]}" y="{y0}" width="{lng[1]-lng[0]}" height="{size}" fill="{purple}" fill-opacity="0.12"/>',
+           f'<rect x="{lng[0]}" y="{lat[0]}" width="{lng[1]-lng[0]}" height="{lat[1]-lat[0]}" fill="none" '
+           f'stroke="{C["good"]}" stroke-width="2.5"/>']
+    n_lat = n_lng = n_both = 0
+    for x, y in pts:
+        a = lat[0] <= y <= lat[1]
+        b = lng[0] <= x <= lng[1]
+        n_lat += a; n_lng += b; n_both += a and b
+        col = C["good"] if a and b else teal if a else purple if b else "#94A3B8"
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{col}"/>')
+    out.append(text(x0 + 8, lat[0] - 6, "latitude band", 12, teal, 700, halo=True))
+    out.append(text(lng[1] + 6, y0 + 20, "longitude band", 12, purple, 700, halo=True))
+    out.append(text(x0 + size / 2, y0 + size + 26, "Search: points near the center of the map", 13, C["muted"], 400, "middle"))
+    out.append(f'<line x1="485" y1="110" x2="485" y2="500" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(510, 112, "WITH TWO NORMAL INDEXES", 12, C["muted"], 700))
+    steps, y = _steps(510, 140, [
+        (1, teal, f"The index on latitude finds all points in the horizontal band: {n_lat} points."),
+        (2, purple, f"The index on longitude finds all points in the vertical band: {n_lng} points."),
+        (3, C["good"], f"The database merges the two lists. Only {n_both} points are in both."),
+    ], width=50)
+    out.append(steps)
+    svg, k = lines(510, y + 10, "Each B-tree sorts one dimension only. Two points that are near on the map can be far apart in the index.",
+                   54, 14, C["muted"])
+    out.append(svg)
+    svg, _ = lines(510, y + 10 + 18 * k + 14, "A geospatial index keeps near points together in 2D. It reads only the near cells.",
+                   54, 14, C["ink"], 700)
+    out.append(svg)
+    return page("Why a normal index is slow for \"near me\"", "Location has 2 dimensions. A B-tree sorts by one value.",
+                "\n".join(out), h=540)
+
+
+def idx_inverted():
+    out = []
+    docs = [("doc 1", "red shoes for running"), ("doc 2", "blue running jacket"), ("doc 3", "red jacket")]
+    out.append(text(40, 112, "DOCUMENTS", 12, C["muted"], 700))
+    for i, (d, t) in enumerate(docs):
+        y = 125 + i * 64
+        out.append(f'<rect x="40" y="{y}" width="250" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>')
+        out.append(text(54, y + 20, d, 12, C["muted"], 700))
+        out.append(text(54, y + 39, t, 14, C["ink"], 600))
+    out.append(_line(300, 200, 360, 200, "async", 3))
+    out.append(text(330, 186, "split", 12, C["async"], 700, "middle"))
+    out.append(text(330, 226, "into words", 12, C["async"], 700, "middle"))
+    rows = [("blue", "2"), ("for", "1"), ("jacket", "2, 3"), ("red", "1, 3"), ("running", "1, 2"), ("shoes", "1")]
+    out.append(text(380, 112, "INVERTED INDEX: WORD → DOCUMENTS", 12, C["muted"], 700))
+    for i, (w, ids) in enumerate(rows):
+        y = 125 + i * 40
+        hit = w in ("red", "jacket")
+        fill, st = ("#EFF6FF", C["read"]) if hit else ("white", "#CBD5E1")
+        out.append(f'<rect x="380" y="{y}" width="260" height="34" rx="6" fill="{fill}" stroke="{st}" stroke-width="1.6"/>')
+        out.append(text(396, y + 22, w, 14, C["ink"], 700))
+        out.append(text(624, y + 22, ids, 14, C["read"] if hit else C["muted"], 700, "end"))
+    out.append(f'<line x1="680" y1="110" x2="680" y2="380" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(705, 112, "SEARCH: \"red jacket\"", 12, C["muted"], 700))
+    steps, _ = _steps(705, 145, [
+        (1, C["read"], "red → docs 1, 3"),
+        (2, C["read"], "jacket → docs 2, 3"),
+        (3, C["good"], "Both words → doc 3"),
+    ], width=26)
+    out.append(steps)
+    out.append(text(500, 430, "Like the index at the back of a book: each word points to the pages that contain it.",
+                    14, C["ink"], 400, "middle"))
+    out.append(text(500, 452, "It finds whole words fast. It does not find any part of a word.", 14, C["muted"], 400, "middle"))
+    return page("Inverted index", "Map each word to the documents that contain it.", "\n".join(out), h=480)
+
+
+def _trigrams(word):
+    s = "__" + word + "_"
+    return [s[i:i + 3] for i in range(len(s) - 2)]
+
+
+def idx_trigram():
+    out = []
+    a, b = _trigrams("jonathan"), _trigrams("jonatan")
+    shared = set(a) & set(b)
+    out.append(text(40, 112, "1. SPLIT EACH WORD INTO TRIGRAMS (3 CHARACTERS)", 12, C["muted"], 700))
+    for r, (word, tg) in enumerate((("jonathan", a), ("jonatan (typo)", b))):
+        y = 128 + r * 52
+        out.append(text(40, y + 25, word, 14, C["ink"], 700))
+        for i, t in enumerate(tg):
+            hit = t in shared
+            out.append(_cell(170 + i * 64, y, 56, 36, t, "#F0FDF4" if hit else "white", C["good"] if hit else "#CBD5E1",
+                             C["good"] if hit else C["muted"], 14))
+    out.append(text(770, 150, f"{len(shared)} shared trigrams:", 14, C["good"], 700))
+    out.append(text(770, 170, "the words are similar.", 14, C["good"], 700))
+    out.append(text(770, 200, "_ = a space. Each word gets", 13, C["muted"]))
+    out.append(text(770, 218, "2 spaces before and 1 after.", 13, C["muted"]))
+    out.append(f'<line x1="40" y1="250" x2="960" y2="250" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(40, 280, "2. SEARCH ANY PART OF A WORD:  name ILIKE '%nath%'", 12, C["muted"], 700))
+    out.append(text(40, 312, "TABLE", 12, C["muted"], 700))
+    names = [("1", "Jonathan"), ("2", "Joan"), ("3", "Nathalie"), ("4", "Jon")]
+    for i, (rid, n) in enumerate(names):
+        y = 322 + i * 40
+        hit = rid in ("1", "3")
+        out.append(f'<rect x="40" y="{y}" width="200" height="34" rx="6" fill="{"#F0FDF4" if hit else "white"}" '
+                   f'stroke="{C["good"] if hit else "#CBD5E1"}" stroke-width="1.6"/>')
+        out.append(text(56, y + 22, rid, 13, C["muted"], 700))
+        out.append(text(84, y + 22, n, 14, C["ink"], 600))
+    out.append(text(300, 312, "TRIGRAM INDEX (PART)", 12, C["muted"], 700))
+    idx = [("nat", "1, 3"), ("ath", "1, 3"), ("jon", "1, 4"), ("joa", "2")]
+    for i, (t, ids) in enumerate(idx):
+        y = 322 + i * 40
+        hit = t in ("nat", "ath")
+        out.append(f'<rect x="300" y="{y}" width="220" height="34" rx="6" fill="{"#EFF6FF" if hit else "white"}" '
+                   f'stroke="{C["read"] if hit else "#CBD5E1"}" stroke-width="1.6"/>')
+        out.append(text(316, y + 22, t, 14, C["ink"], 700))
+        out.append(text(504, y + 22, "rows " + ids, 14, C["read"] if hit else C["muted"], 700, "end"))
+    steps, _ = _steps(580, 330, [
+        (1, C["read"], "Split the search text: 'nath' → nat, ath."),
+        (2, C["read"], "Look up each trigram in the index. Rows with both: 1, 3."),
+        (3, C["good"], "Check only rows 1 and 3: Jonathan and Nathalie match."),
+    ], width=44)
+    out.append(steps)
+    return page("Trigram index", "Split the text into pieces of 3 characters. Index each piece.", "\n".join(out), h=520)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -1223,4 +1498,10 @@ PICTURES = {
     "ch-add-node.svg": ch_add_node,
     "ch-remove-node.svg": ch_remove_node,
     "ch-virtual-nodes.svg": ch_virtual_nodes,
+    "idx-full-scan.svg": idx_full_scan,
+    "idx-btree.svg": idx_btree,
+    "idx-hash.svg": idx_hash,
+    "idx-2d.svg": idx_2d,
+    "idx-inverted.svg": idx_inverted,
+    "idx-trigram.svg": idx_trigram,
 }

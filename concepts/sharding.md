@@ -34,7 +34,7 @@ Bring it up in the deep dive about scale. Justify it with a number. Do not shard
 | Storage | The data is larger than one server can hold: "50 TB, and it grows 5 TB each month." |
 | Write throughput | More writes than one primary can do. Read replicas do not help, because each replica also applies each write. |
 | Read throughput | Only after [read replicas and a cache](../patterns/01-scale-reads.md) are not sufficient. |
-| Symptoms on one server | Queries are slow even with good indexes. Backups and restores take too long. The disk I/O or the CPU is saturated. |
+| Symptoms on one server | Queries are slow even with good [indexes](database-indexes.md). Backups and restores take too long. The disk I/O or the CPU is saturated. |
 
 ![When to shard: try indexes and a bigger server first; shard for storage or writes; for reads, use replicas and a cache first](../images/concepts/when-to-shard.svg)
 

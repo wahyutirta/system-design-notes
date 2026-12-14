@@ -30,8 +30,8 @@ Do these steps in this sequence. Go to the next step only when the previous step
 
 ### Step 1. Index the columns that your queries use
 
-- Without an index, the database scans all rows.
-- A B-tree index finds a row in O(log n) time.
+- Without an [index](../concepts/database-indexes.md), the database scans all rows.
+- A [B-tree index](../concepts/database-indexes.md#b-tree-index) finds a row in O(log n) time.
 - Add an index to each column that your queries filter, join or sort on.
 - Do this step before you add infrastructure.
 

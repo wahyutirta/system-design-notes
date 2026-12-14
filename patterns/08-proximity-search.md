@@ -6,7 +6,7 @@
 
 "Find the drivers or restaurants near me."
 
-A usual B-tree index can filter a range on one column efficiently, but not on two columns (latitude and longitude) together.
+A usual [B-tree index](../concepts/database-indexes.md#b-tree-index) can filter a range on one column efficiently, but not on two columns (latitude and longitude) together. See [Database indexes: Geospatial index](../concepts/database-indexes.md#geospatial-index).
 
 ## Why?
 
@@ -37,7 +37,7 @@ Encodes latitude and longitude into one string. Near points usually have the sam
 
 ![Quadtree: small cells in the dense city area, big cells in the countryside](../images/patterns/quadtree.svg)
 
-Divides the map into 4 cells, and divides each cell again where there are many points.
+Divides the map into 4 cells. When a cell has more than k points, for example k = 100, it divides that cell again into 4.
 
 | Pros | Cons |
 |---|---|

@@ -46,6 +46,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
 | [Sharding](concepts/sharding.md) | 02, 03, YouTube |
 | [Consistent hashing](concepts/consistent-hashing.md) | 02, Sharding, Load balancing, Caching |
+| [Database indexes](concepts/database-indexes.md) | 01, 08, Sharding |
 | [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
 
 ### Technologies
@@ -124,3 +125,8 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | Video: [Consistent Hashing: Easy Explanation for System Design Interviews](https://www.youtube.com/watch?v=vccwdhfqIrI) | Consistent hashing |
 | [Amazon Dynamo paper (SOSP 2007)](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) | Consistent hashing |
 | [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | Consistent hashing |
+| [PostgreSQL documentation: Index types](https://www.postgresql.org/docs/current/indexes-types.html) | Database indexes |
+| [PostgreSQL documentation: pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) | Database indexes |
+| [MySQL documentation: Multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) | Database indexes |
+| [MySQL documentation: Creating spatial indexes](https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html) | Database indexes |
+| [SQLite documentation: The R*Tree module](https://www.sqlite.org/rtree.html) | Database indexes |
