@@ -1734,27 +1734,25 @@ def http_realtime_overview():
 
 
 
-def _tls_where(title, idea, front, back, note):
-    c = Canvas()
-    c.add("u", 120, 230, "user", "Client", w=130)
-    c.add("lb", 470, 230, "lb", "Load balancer", w=170)
-    c.add("s", 830, 230, "app", "Server", w=130)
-    c.arrow("u", "lb", front[0], label=front[1])
-    c.arrow("lb", "s", back[0], label=back[1], dash=back[0] == "reply")
-    out = [c.svg()]
-    for x, lab in note:
-        out.append(text(x, 310, lab, 13, C["muted"], 600, "middle"))
-    return page(title, idea, "\n".join(out), h=350)
-
-
-def tls_termination():
-    return _tls_where("TLS termination", "The load balancer decrypts. Plain HTTP goes to the servers.",
-                      ("good", "HTTPS (encrypted)"), ("write", "HTTP (plain)"),
-                      [(470, "decrypts, reads the request, routes it"), (830, "no TLS work")])
-
-
-
-
+def tls_where():
+    out = []
+    rows = [("Termination", ("good", "HTTPS"), ("write", "HTTP (plain)"), "decrypts, routes", "no TLS work"),
+            ("Re-encryption", ("good", "HTTPS"), ("good", "HTTPS (new TLS)"), "decrypts, routes, encrypts", "decrypts again"),
+            ("Passthrough", ("good", "HTTPS"), ("good", "same HTTPS bytes"), "cannot read it (L4)", "decrypts")]
+    for i, (name, front, back, lb_note, s_note) in enumerate(rows):
+        y = 150 + i * 120
+        c = Canvas()
+        c.add("u", 250, y, "user", "Client", w=120, h=84)
+        c.add("lb", 530, y, "plain", "Load balancer", lb_note, w=200, h=62)
+        c.add("s", 840, y, "plain", "Server", s_note, w=160, h=62)
+        c.arrow("u", "lb", front[0], label=front[1])
+        c.arrow("lb", "s", back[0], label=back[1])
+        out.append(text(40, y + 5, name, 16, C["ink"], 800))
+        out.append(c.svg())
+        if i:
+            out.append(f'<line x1="40" y1="{y-60}" x2="960" y2="{y-60}" stroke="{C["line"]}" stroke-width="2"/>')
+    return page("Where TLS ends", "Which component decrypts the traffic? Green: encrypted. Orange: plain HTTP.",
+                "\n".join(out), h=450)
 
 
 
@@ -1954,7 +1952,7 @@ PICTURES = {
     "idx-write-cost.svg": idx_write_cost,
     "http-request-response.svg": http_request_response,
     "http-realtime-overview.svg": http_realtime_overview,
-    "tls-termination.svg": tls_termination,
+    "tls-where.svg": tls_where,
     "rest-resources.svg": rest_resources,
     "rpc-stub.svg": rpc_stub,
     "rest-vs-rpc.svg": rest_vs_rpc,

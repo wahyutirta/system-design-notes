@@ -36,7 +36,7 @@ TLS gives three things:
 
 ## Where TLS ends
 
-![TLS termination: the client sends HTTPS to the load balancer; the load balancer sends plain HTTP to the server](../images/concepts/tls-termination.svg)
+![Where TLS ends: termination sends plain HTTP to the server; re-encryption opens a new TLS connection; passthrough sends the same encrypted bytes](../images/concepts/tls-where.svg)
 
 | Option | How it works | Use it when |
 |---|---|---|

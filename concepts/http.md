@@ -51,7 +51,7 @@ HTTP (Hypertext Transfer Protocol) is how browsers, apps and services talk to a 
 | `2xx` | Success | `200 OK`, `201 Created`, `202 Accepted` (work continues later) | No |
 | `3xx` | Go somewhere else | `301` (moved), `304` (use your cached copy) | Follow it |
 | `4xx` | The client made an error | `400`, `401`, `403`, `404`, `409` (conflict), `429` (too many requests) | No. Only `429`, after a wait. |
-| `5xx` | The server failed | `500`, `502`, `503` (overloaded), `504` (timeout) | `502`, `503`, `504`: yes, with [backoff](retries.md) |
+| `5xx` | The server failed | `500`, `502`, `503` (overloaded), `504` (timeout) | `503`: yes, with [backoff](retries.md). `502` and `504`: the work can be complete, so retry only idempotent calls. |
 
 ## Stateless
 
@@ -92,7 +92,7 @@ The payment can occur two times, because `POST` is not idempotent. Send an idemp
 <details>
 <summary>2. "Which errors must the client retry?"</summary>
 
-Temporary ones: `429`, `503`, `502`, `504`, with backoff. Not `400` or `404`: they give the same error again.
+Temporary ones: `429` and `503`, with backoff. After a `502` or `504`, the server can have done the work, so retry only idempotent calls or calls with an idempotency key. Never `400` or `404`: they give the same error again.
 </details>
 
 <details>

@@ -64,12 +64,12 @@ Network communication is described in layers (the OSI model). Each layer adds in
 |---|---|---|---|
 | L3 | Network | The IP address of each machine | IP |
 | L4 | Transport | A connection between two programs: IP address and port | TCP, UDP |
-| L7 | Application | The content of the message | HTTP, gRPC, WebSocket |
+| L7 | Application | The content of the message | [HTTP](http.md), [gRPC](../technologies/grpc.md), [WebSocket](../patterns/06-real-time-updates.md#websocket) |
 
 **Simple picture:** A letter in an envelope.
 
 - An **L4 load balancer** reads only the address on the envelope (IP address and port). It does not open the envelope.
-- An **L7 load balancer** opens the envelope and reads the letter (the [HTTP request](http.md): path, headers, cookies). Then it decides where to send it.
+- An **L7 load balancer** opens the envelope and reads the letter (the HTTP request: path, headers, cookies). Then it decides where to send it.
 
 ![L4 reads only the address on the envelope; L7 opens it and reads the HTTP request](../images/concepts/l4-l7-envelope.svg)
 
@@ -107,7 +107,7 @@ The load balancer balances **requests**. Two requests on the same client connect
 
 ### Why the HTTP/2 and gRPC point is important
 
-[HTTP/2](http.md#http-versions) and [gRPC](../technologies/grpc.md) send many requests on one long-lived connection. An L4 load balancer selects a server only when the connection opens. Thus, all requests from that client go to one server for a long time. Some servers become overloaded, and others stay idle. An L7 load balancer selects a server for each request, so the load stays equal.
+[HTTP/2](http.md#http-versions) and gRPC send many requests on one long-lived connection. An L4 load balancer selects a server only when the connection opens. Thus, all requests from that client go to one server for a long time. Some servers become overloaded, and others stay idle. An L7 load balancer selects a server for each request, so the load stays equal.
 
 ### Do you need to choose? How to choose
 

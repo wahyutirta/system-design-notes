@@ -204,7 +204,7 @@ def sse():
         t.msg("s", "c", "event: score update", "good", dash=True, gap=40)
         t.msg("s", "c", "event: job done", "good", dash=True, gap=40)
         t.band("s", y, t.y - 25, "one connection\nstays open", C["good"])
-        t.note(["c"], "connection lost: reconnect with Last-Event-ID", C["muted"])
+        t.note(["c"], "lost: reconnect with Last-Event-ID", C["muted"])
     return _client_server("SSE (server-sent events)", "One open HTTP connection. Events go from the server to the client only.",
                           b, "Direction", "Server to client only. To send data, the client uses a usual HTTP request.",
                           C["good"])
