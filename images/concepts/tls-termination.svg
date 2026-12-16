@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>TLS termination</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="348" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">TLS termination</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The load balancer decrypts. Plain HTTP goes to the servers.</text>
+<path d="M189.0,230.0 L379.0,230.0" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-good)"/>
+<text x="284.0" y="216.0" font-size="13" fill="#15803D" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS (encrypted)</text>
+<path d="M559.0,230.0 L759.0,230.0" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<text x="659.0" y="216.0" font-size="13" fill="#EA580C" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTP (plain)</text>
+<rect x="55.0" y="187.0" width="130" height="86" rx="14" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="120" cy="205.0" r="6.5" fill="#334155"/><path d="M108,225.0 a12,11 0 0 1 24,0 z" fill="#334155"/>
+<text x="120.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client</text>
+<rect x="385.0" y="187.0" width="170" height="86" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="457" cy="211.0" r="4" fill="#4F46E5"/><line x1="461" y1="211.0" x2="480" y2="200.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="483" cy="200.0" r="3.2" fill="#4F46E5"/><line x1="461" y1="211.0" x2="480" y2="211.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="483" cy="211.0" r="3.2" fill="#4F46E5"/><line x1="461" y1="211.0" x2="480" y2="222.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="483" cy="222.0" r="3.2" fill="#4F46E5"/>
+<text x="470.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Load balancer</text>
+<rect x="765.0" y="187.0" width="130" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="812" y="198.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="812" y1="206.0" x2="848" y2="206.0" stroke="#2563EB" stroke-width="2"/><circle cx="817" cy="202.0" r="1.6" fill="#2563EB"/><circle cx="822" cy="202.0" r="1.6" fill="#2563EB"/>
+<text x="830.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server</text>
+<text x="470.0" y="310.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">decrypts, reads the request, routes it</text>
+<text x="830.0" y="310.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">no TLS work</text>
+</svg>

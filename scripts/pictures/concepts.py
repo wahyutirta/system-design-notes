@@ -1594,6 +1594,299 @@ def idx_write_cost():
                 "\n".join(out), h=550)
 
 
+
+# ---------- HTTP ----------
+
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+
+
+def _mono(x, y, s, color=C["ink"], weight=400, size=14):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" '
+            f'font-family="{MONO}">{s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")}</text>')
+
+
+def _message_card(x, y, w, title, color, rows):
+    """A raw HTTP message. rows: (part label, text, part color). Empty text = blank line."""
+    h = 46 + 24 * len(rows)
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="white" stroke="{color}" stroke-width="2.5" '
+           f'filter="url(#shadow)"/>',
+           text(x + 16, y + 26, title, 13, color, 800)]
+    yy = y + 54
+    last = None
+    for label, s, pc in rows:
+        if s:
+            out.append(_mono(x + 16, yy, s, C["ink"], 700 if label in ("METHOD + PATH", "STATUS") else 400, 13))
+        if label and label != last:
+            out.append(f'<rect x="{x+w+12}" y="{yy-15}" width="6" height="20" rx="3" fill="{pc}"/>')
+            out.append(text(x + w + 26, yy, label, 12, pc, 800))
+        last = label or last
+        yy += 24
+    return "\n".join(out), h
+
+
+def http_request_response():
+    out = []
+    req, h1 = _message_card(40, 110, 400, "REQUEST: CLIENT TO SERVER", C["read"], [
+        ("METHOD + PATH", "POST /orders HTTP/1.1", C["read"]),
+        ("HEADERS", "Host: api.example.com", C["async"]),
+        ("", "Content-Type: application/json", C["async"]),
+        ("", "Authorization: Bearer eyJhbG...", C["async"]),
+        ("", "Idempotency-Key: 7f3c2a", C["async"]),
+        ("", "", None),
+        ("BODY", '{"item_id": 42, "qty": 1}', C["write"]),
+    ])
+    out.append(req)
+    res, h2 = _message_card(40, 160 + h1, 400, "RESPONSE: SERVER TO CLIENT", C["reply"], [
+        ("STATUS", "HTTP/1.1 201 Created", C["good"]),
+        ("HEADERS", "Content-Type: application/json", C["async"]),
+        ("", "", None),
+        ("BODY", '{"order_id": 981}', C["write"]),
+    ])
+    out.append(res)
+    # client and server on the right
+    cs, cb = node(740, 190, "user", "Client", "browser, app, service", w=170)
+    ss, sb = node(740, 470, "app", "Server", "API", w=170)
+    out.append(cs)
+    out.append(ss)
+    out.append(f'<line x1="715" y1="240" x2="715" y2="418" stroke="{C["read"]}" stroke-width="3" marker-end="url(#arr-read)"/>')
+    out.append(text(700, 320, "1 request", 13, C["read"], 700, "end"))
+    out.append(f'<line x1="765" y1="418" x2="765" y2="240" stroke="{C["reply"]}" stroke-width="3" stroke-dasharray="7 6" '
+               f'marker-end="url(#arr-reply)"/>')
+    out.append(text(780, 320, "1 response", 13, C["muted"], 700))
+    out.append(text(740, 560, "The client always starts.", 14, C["ink"], 700, "middle"))
+    out.append(text(740, 580, "The server only answers.", 14, C["muted"], 400, "middle"))
+    end = 160 + h1 + h2 + 30
+    return page("An HTTP request and its response", "Each request has a method, a path, headers and a body. "
+                "Each response has a status code.", "\n".join(out), h=max(end, 610))
+
+
+
+
+
+
+
+
+
+
+
+
+
+def _mini(x, title, color, items, foot):
+    """One mini timeline column. items: (kind, y0, y1, label) with kind req/resp/hold/push/two."""
+    out = [text(x + 80, 112, title, 14, color, 800, "middle")]
+    cx, sx = x + 20, x + 140
+    out.append(text(cx, 140, "Client", 12, C["muted"], 700, "middle"))
+    out.append(text(sx, 140, "Server", 12, C["muted"], 700, "middle"))
+    for xx in (cx, sx):
+        out.append(f'<line x1="{xx}" y1="150" x2="{xx}" y2="450" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 6"/>')
+    for kind, y0, y1, lab in items:
+        if kind == "req":
+            out.append(f'<line x1="{cx+4}" y1="{y0}" x2="{sx-8}" y2="{y1}" stroke="{C["read"]}" stroke-width="2.5" '
+                       f'marker-end="url(#arr-read)"/>')
+        elif kind in ("resp", "news"):
+            role = "good" if kind == "news" else "reply"
+            out.append(f'<line x1="{sx-4}" y1="{y0}" x2="{cx+8}" y2="{y1}" stroke="{C[role]}" stroke-width="2.5" '
+                       f'stroke-dasharray="6 5" marker-end="url(#arr-{role})"/>')
+        elif kind == "hold":
+            out.append(f'<rect x="{sx-6}" y="{y0}" width="12" height="{y1-y0}" rx="5" fill="{C["read"]}" opacity="0.25"/>')
+        elif kind == "two":
+            out.append(f'<line x1="{cx+4}" y1="{y0}" x2="{sx-8}" y2="{y0+8}" stroke="{C["async"]}" stroke-width="2.5" '
+                       f'marker-end="url(#arr-async)"/>')
+            out.append(f'<line x1="{sx-4}" y1="{y1}" x2="{cx+8}" y2="{y1+8}" stroke="{C["async"]}" stroke-width="2.5" '
+                       f'marker-end="url(#arr-async)"/>')
+        elif kind == "band":
+            out.append(f'<rect x="{x+4}" y="{y0}" width="152" height="{y1-y0}" rx="8" fill="{color}" opacity="0.08" '
+                       f'stroke="{color}" stroke-width="1.2"/>')
+        if lab:
+            out.append(text(x + 80, (y0 + y1) / 2 - 6, lab, 11, C["muted"], 600, "middle", halo=True))
+    for i, s in enumerate(foot):
+        out.append(text(x + 80, 478 + 18 * i, s, 12, C["ink"] if i == 0 else C["muted"], 700 if i == 0 else 400, "middle"))
+    return "\n".join(out)
+
+
+def http_realtime_overview():
+    out = []
+    out.append(_mini(20, "Request", C["read"], [("req", 170, 180, ""), ("resp", 210, 220, "")],
+                     ["Ask one time", "one answer"]))
+    out.append(_mini(210, "Polling", C["read"], [
+        ("req", 170, 176, ""), ("resp", 186, 192, "no"), ("req", 240, 246, ""), ("resp", 256, 262, "no"),
+        ("req", 310, 316, ""), ("news", 326, 332, "news"), ("req", 380, 386, ""), ("resp", 396, 402, "no")],
+        ["Ask every N seconds", "most answers: no news"]))
+    out.append(_mini(400, "Long polling", C["read"], [
+        ("req", 170, 176, ""), ("hold", 176, 270, ""), ("news", 270, 276, "waits"), ("req", 284, 290, ""),
+        ("hold", 290, 380, ""), ("news", 380, 386, "waits"), ("req", 394, 400, "")],
+        ["Server waits for news", "then the client asks again"]))
+    out.append(_mini(590, "SSE", C["good"], [
+        ("req", 170, 176, ""), ("band", 186, 440, ""), ("news", 210, 216, ""), ("news", 270, 276, ""),
+        ("news", 320, 326, ""), ("news", 390, 396, "")],
+        ["One open response", "server to client only"]))
+    out.append(_mini(780, "WebSocket", C["async"], [
+        ("req", 170, 176, "upgrade"), ("band", 192, 440, ""), ("two", 210, 240, ""), ("two", 290, 320, ""),
+        ("two", 370, 400, "")],
+        ["One two-way connection", "both sides send any time"]))
+    return page("From one request to real-time", "Plain HTTP: the client asks. The other methods let the server "
+                "send news when it occurs.", "\n".join(out), h=530)
+
+
+# ---------- HTTPS ----------
+
+
+
+
+
+def _tls_where(title, idea, front, back, note):
+    c = Canvas()
+    c.add("u", 120, 230, "user", "Client", w=130)
+    c.add("lb", 470, 230, "lb", "Load balancer", w=170)
+    c.add("s", 830, 230, "app", "Server", w=130)
+    c.arrow("u", "lb", front[0], label=front[1])
+    c.arrow("lb", "s", back[0], label=back[1], dash=back[0] == "reply")
+    out = [c.svg()]
+    for x, lab in note:
+        out.append(text(x, 310, lab, 13, C["muted"], 600, "middle"))
+    return page(title, idea, "\n".join(out), h=350)
+
+
+def tls_termination():
+    return _tls_where("TLS termination", "The load balancer decrypts. Plain HTTP goes to the servers.",
+                      ("good", "HTTPS (encrypted)"), ("write", "HTTP (plain)"),
+                      [(470, "decrypts, reads the request, routes it"), (830, "no TLS work")])
+
+
+
+
+
+
+
+# ---------- REST ----------
+
+def rest_resources():
+    out = []
+    out.append(text(40, 112, "RESOURCES (NOUNS IN THE PATH)", 12, C["muted"], 700))
+    tree = [(0, "/users", "all users"), (1, "/users/42", "one user"), (2, "/users/42/orders", "the orders of user 42"),
+            (0, "/orders", "all orders"), (1, "/orders/981", "one order")]
+    y = 150
+    for depth, path, sub in tree:
+        x = 50 + depth * 34
+        if depth:
+            out.append(f'<path d="M{x-20},{y-30} L{x-20},{y} L{x-4},{y}" fill="none" stroke="#CBD5E1" stroke-width="2"/>')
+        out.append(_mono(x, y + 5, path, C["ink"], 700, 14))
+        out.append(text(x + 9 * len(path) + 14, y + 5, sub, 12, C["muted"]))
+        y += 46
+    out.append(f'<line x1="400" y1="100" x2="400" y2="420" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(440, 112, "ACTIONS (THE METHOD IS THE VERB)", 12, C["muted"], 700))
+    rows = [("GET", "/users/42/orders", "list the orders of user 42", "read"),
+            ("POST", "/orders", "make an order: the server gives the ID", "write"),
+            ("GET", "/orders/981", "read order 981", "read"),
+            ("PUT", "/orders/981", "replace order 981", "write"),
+            ("PATCH", "/orders/981", "change some fields of order 981", "write"),
+            ("DELETE", "/orders/981", "remove order 981", "delete")]
+    y = 150
+    for m, path, what, role in rows:
+        out.append(f'<rect x="440" y="{y-14}" width="70" height="26" rx="6" fill="{C[role]}"/>')
+        out.append(text(475, y + 4, m, 12, "white", 800, "middle"))
+        out.append(_mono(524, y + 5, path, C["ink"], 700, 14))
+        out.append(text(700, y + 5, what, 13, C["muted"]))
+        y += 46
+    out.append(text(500, 440, "Not REST: POST /getOrder, POST /deleteOrder?id=981. The verb is in the path, not in the method.",
+                    14, C["bad"], 700, "middle"))
+    return page("REST: resources and methods", "The path names a thing. The HTTP method tells what to do with it.",
+                "\n".join(out), h=475)
+
+
+# ---------- RPC ----------
+
+def rpc_stub():
+    c = Canvas()
+    c.add("cc", 110, 250, "app", "Client code", "getUser(42)", w=150)
+    c.add("cs", 340, 250, "service", "Client stub", "serialize", w=150)
+    c.add("ss", 640, 250, "service", "Server stub", "deserialize", w=150)
+    c.add("sf", 880, 250, "app", "Function", "getUser(id)", w=150)
+    c.arrow("cc", "cs", "read", num=1, curve=-30, label="call")
+    c.arrow("cs", "ss", "read", num=2, curve=-30, label="bytes on the network")
+    c.arrow("ss", "sf", "read", num=3, curve=-30, label="call")
+    c.arrow("sf", "ss", "reply", num=4, curve=-30, dash=True, label="return User")
+    c.arrow("ss", "cs", "reply", num=5, curve=-30, dash=True, label="bytes back")
+    c.arrow("cs", "cc", "reply", num=6, curve=-30, dash=True, label="return User")
+    out = [c.svg()]
+    out.append(f'<rect x="30" y="110" width="400" height="290" rx="16" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 5"/>')
+    out.append(text(50, 132, "CLIENT PROCESS", 12, C["muted"], 800))
+    out.append(f'<rect x="555" y="110" width="415" height="290" rx="16" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 5"/>')
+    out.append(text(575, 132, "SERVER PROCESS", 12, C["muted"], 800))
+    out.append(text(500, 440, "The code generator makes both stubs from one interface file. The caller writes only getUser(42).",
+                    14, C["ink"], 600, "middle"))
+    return page("How an RPC call works", "The call looks local. The stubs turn it into network messages and back.",
+                "\n".join(out), h=475)
+
+
+def rest_vs_rpc():
+    out = []
+    out.append(text(40, 112, "THE SAME ACTION: CANCEL ORDER 981", 13, C["muted"], 800))
+    card, h = _message_card(40, 130, 380, "REST: A RESOURCE AND A METHOD", C["read"], [
+        ("", "POST /orders/981/cancellation", None),
+        ("", "Content-Type: application/json", None),
+        ("", "", None),
+        ("", '{"reason": "late"}', None),
+    ])
+    out.append(card)
+    card2, _ = _message_card(540, 130, 400, "RPC: A FUNCTION OF A SERVICE", C["async"], [
+        ("", "OrderService.CancelOrder(", None),
+        ("", "\u00a0\u00a0order_id: 981,", None),
+        ("", '\u00a0\u00a0reason: "late"', None),
+        ("", ")", None),
+    ])
+    out.append(card2)
+    y = 130 + h + 40
+    for x, items in ((40, ["The client thinks in resources and HTTP methods.",
+                           "Any HTTP tool can read, cache and retry it.",
+                           "Good for public APIs."]),
+                     (540, ["The client thinks in functions with typed arguments.",
+                            "A code generator makes the client.",
+                            "Good for calls between internal services."])):
+        for i, s in enumerate(items):
+            out.append(text(x, y + 22 * i, "• " + s, 14, C["ink"]))
+    return page("REST and RPC", "REST names things and uses HTTP methods. RPC names actions and calls them like functions.",
+                "\n".join(out), h=y + 90)
+
+
+
+def rest_pagination():
+    out = []
+    for x0, title, req, color in ((40, "OFFSET PAGINATION", "GET /orders?offset=40&limit=20", C["write"]),
+                                  (520, "CURSOR PAGINATION", "GET /orders?after=981&limit=20", C["read"])):
+        out.append(text(x0, 112, title, 13, C["muted"], 800))
+        out.append(_mono(x0, 142, req, C["ink"], 700, 14))
+    # offset: the database reads and drops 40 rows, then returns 20
+    for i in range(12):
+        y = 165 + i * 22
+        skip = i < 8
+        out.append(_cell(60, y, 160, 18, f"row {i*5+1}-{i*5+5}" if skip else f"row {i*5+1}-{i*5+5}",
+                         "#F1F5F9" if skip else "#FFF7ED", "#CBD5E1" if skip else C["write"],
+                         "#94A3B8" if skip else C["write"], 11, 600, 4))
+    out.append(f'<path d="M232,167 L242,167 L242,339 L232,339" fill="none" stroke="{C["muted"]}" stroke-width="2"/>')
+    out.append(text(252, 250, "read, then dropped", 13, C["muted"], 700))
+    out.append(text(252, 268, "(40 rows)", 13, C["muted"]))
+    out.append(f'<path d="M232,343 L242,343 L242,427 L232,427" fill="none" stroke="{C["write"]}" stroke-width="2"/>')
+    out.append(text(252, 390, "returned (20 rows)", 13, C["write"], 700))
+    out.append(text(40, 462, "Page 1000 reads 20,000 rows to return 20.", 14, C["ink"], 600))
+    out.append(text(40, 482, "A new row moves all rows: the next page repeats one.", 14, C["bad"], 600))
+    out.append(f'<line x1="500" y1="100" x2="500" y2="490" stroke="{C["line"]}" stroke-width="2"/>')
+    # cursor: index jumps to id 981
+    out.append(_cell(560, 180, 150, 40, "index on id", "#EFF6FF", C["read"], C["read"], 13))
+    out.append(_line(635, 222, 635, 262))
+    out.append(text(648, 248, "jump to id > 981", 13, C["read"], 700))
+    for i in range(4):
+        y = 268 + i * 22
+        out.append(_cell(560, y, 150, 18, f"id {982+i*5}-{986+i*5}", "#EFF6FF", C["read"], C["read"], 11, 600, 4))
+    out.append(f'<path d="M722,270 L732,270 L732,352 L722,352" fill="none" stroke="{C["read"]}" stroke-width="2"/>')
+    out.append(text(742, 316, "returned (20 rows)", 13, C["read"], 700))
+    out.append(text(560, 400, 'Response: { "items": [...], "next": "after=1001" }', 13, C["muted"], 600))
+    out.append(text(520, 462, "Each page costs the same: no rows to skip.", 14, C["ink"], 600))
+    out.append(text(520, 482, "New rows do not move the cursor.", 14, C["good"], 600))
+    return page("Pagination: offset or cursor", "Offset counts rows to skip. A cursor remembers the last item "
+                "and starts after it.", "\n".join(out), h=510)
+
+
 PICTURES = {
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
@@ -1659,4 +1952,11 @@ PICTURES = {
     "idx-quadtree-split.svg": idx_quadtree_split,
     "idx-composite.svg": idx_composite,
     "idx-write-cost.svg": idx_write_cost,
+    "http-request-response.svg": http_request_response,
+    "http-realtime-overview.svg": http_realtime_overview,
+    "tls-termination.svg": tls_termination,
+    "rest-resources.svg": rest_resources,
+    "rpc-stub.svg": rpc_stub,
+    "rest-vs-rpc.svg": rest_vs_rpc,
+    "rest-pagination.svg": rest_pagination,
 }

@@ -48,6 +48,10 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 | [Consistent hashing](concepts/consistent-hashing.md) | 02, Sharding, Load balancing, Caching |
 | [Database indexes](concepts/database-indexes.md) | 01, 08, Sharding |
 | [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
+| [HTTP](concepts/http.md) | 05, 06, REST, RPC |
+| [HTTPS](concepts/https.md) | Load balancing |
+| [REST](concepts/rest.md) | All API designs, RPC |
+| [RPC](concepts/rpc.md) | gRPC |
 
 ### Technologies
 
@@ -59,6 +63,7 @@ Patterns and concepts hold generic knowledge. Technology files show how one tool
 | [Kafka](technologies/kafka.md) | Message queues, 06 |
 | [RabbitMQ](technologies/rabbitmq.md) | Message queues |
 | [Amazon SQS](technologies/sqs.md) | Message queues, 05 |
+| [gRPC](technologies/grpc.md) | RPC, Load balancing |
 
 ### Sample problems
 
@@ -130,3 +135,12 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [MySQL documentation: Multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) | Database indexes |
 | [MySQL documentation: Creating spatial indexes](https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html) | Database indexes |
 | [SQLite documentation: The R*Tree module](https://www.sqlite.org/rtree.html) | Database indexes |
+| [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110) | HTTP, HTTPS, REST |
+| [MDN: Evolution of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP) | HTTP |
+| [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) | HTTPS |
+| [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455) | 06 |
+| [WHATWG HTML: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) | 06 |
+| [MDN: EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) | 06 |
+| [Roy Fielding: REST (dissertation, chapter 5)](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) | REST |
+| [gRPC documentation](https://grpc.io/docs/) | RPC, gRPC |
+| [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |

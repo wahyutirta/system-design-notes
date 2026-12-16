@@ -196,7 +196,7 @@ This is the same problem as a hot key in a shard. See [Sharding: Hot spots](shar
 |---|---|---|
 | Scale the consumers | Add consumers when the queue depth increases (autoscaling). | The number of partitions. The capacity of the database behind the consumers. |
 | Make each consumer faster | Process messages in batches. Remove slow calls. | |
-| Apply backpressure to producers | When the queue is too full, reject or slow down producers (for example, HTTP `429` or `503`). The client retries later. | Users see errors or delays. |
+| Apply backpressure to producers | When the queue is too full, reject or slow down producers (for example, [HTTP](http.md#status-codes) `429` or `503`). The client retries later. | Users see errors or delays. |
 | Load shedding | Drop the least important messages. | Only for data where loss is acceptable. See [02. Scale writes](../patterns/02-scale-writes.md#step-3-use-load-shedding). |
 
 **Remember:** A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.

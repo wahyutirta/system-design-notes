@@ -29,6 +29,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Cardinality](concepts/sharding.md#choose-a-shard-key) | The number of distinct values in a column. A good shard key has a high cardinality. |
 | [Cascading failure](concepts/circuit-breakers.md#why) | A failure in one service makes its callers fail too, and the failure spreads up the call chain. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
+| [Certificate (TLS)](concepts/https.md#what-it-is) | A file that holds a domain name and a public key, signed by a certificate authority. The server shows it to prove its identity. |
 | [Change data capture (CDC)](concepts/cache.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
@@ -49,9 +50,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
+| [Cursor pagination](concepts/rest.md#pagination) | The client asks for the items after the last item that it got (`?after=981`). Each page is fast, and new items do not move it. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
 | [Deadline](concepts/retries.md#timeouts) | The total time that a caller waits for a request and all its retries. |
+| [Deadline (gRPC)](technologies/grpc.md#important-settings-and-default-values) | The time that a client waits for an RPC call. After it, the call fails with `DEADLINE_EXCEEDED`. |
 | [Deadlock](concepts/threads-and-workers.md#concurrency-problems) | Two threads wait for locks that the other thread holds. Neither thread can continue. |
 | [Decoupling](concepts/message-queues.md#what-it-is) | Two services communicate without a direct dependency, so they can scale and fail separately. |
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
@@ -77,6 +80,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Full table scan](concepts/database-indexes.md#what-it-is) | The database reads every page of a table to find the matching rows. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
+| [GraphQL](concepts/rpc.md#rpc-or-rest) | An API style where the client sends one query that names the exact fields it needs. |
+| [gRPC](technologies/grpc.md) | An RPC framework that sends Protocol Buffers on HTTP/2, and generates typed clients in many languages. |
 | [Hash index](concepts/database-indexes.md#hash-index) | An index that maps hash(key) to the row. Equality only: no ranges and no sorting. |
 | [Hash ring](concepts/consistent-hashing.md#how-it-works) | All hash values arranged in a circle. Consistent hashing puts servers and keys on it. |
 | [Hash slot](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | One of a fixed number of slots, for example `hash(key) mod 16384`. A table maps each slot to a server. |
@@ -88,12 +93,19 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Hot key](concepts/cache.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
 | [Hot shard](concepts/sharding.md#hot-spots) | One shard that gets much more traffic than the others, usually because of a hot key or an increasing key. |
+| [HTTP](concepts/http.md) | The protocol of the web. The client sends a request, and the server sends one response. |
+| [HTTP method](concepts/http.md#methods) | The action of an HTTP request: `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. |
+| [HTTP status code](concepts/http.md#status-codes) | A 3-digit number in each HTTP response. The first digit gives the class: 2xx success, 4xx client error, 5xx server error. |
+| [HTTP/2](concepts/http.md#http-versions) | An HTTP version that sends many requests at the same time on one connection (multiplexing). |
+| [HTTP/3](concepts/http.md#http-versions) | An HTTP version that runs on QUIC (on UDP), not on TCP. |
+| [HTTPS](concepts/https.md) | HTTP inside an encrypted TLS connection. |
 | [I/O-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that waits for the network or the disk most of the time, for example API calls. |
 | [Idempotent](concepts/idempotency.md) | Two or more runs of an operation give the same result as one run. |
 | [In-sync replicas (Kafka)](technologies/kafka.md#producer-durability) | The replicas of a partition that have all the latest messages. |
 | [Index](concepts/database-indexes.md) | A separate data structure that tells the database where the rows with a given value are. |
 | [Inverted index](concepts/database-indexes.md#inverted-index) | An index that maps each word to the documents that contain it. Used for full-text search. |
 | [Jitter](concepts/retries.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
+| [Keep-alive](concepts/http.md#http-versions) | The connection stays open after a response, so the next request does not need a new handshake. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
 | [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
@@ -104,17 +116,20 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
 | [Load shedding](patterns/02-scale-writes.md#step-3-use-load-shedding) | The system drops the least important requests when it is overloaded. |
 | [Local cache](concepts/cache.md#where-caches-are) | A cache in the memory of each app process. Each server has its own copy. |
-| Long polling | The server holds a request open until new data comes or a timeout occurs. |
+| [Long polling](patterns/06-real-time-updates.md#long-polling) | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
 | [LRU (least recently used)](concepts/cache.md#eviction-policies) | An eviction method that removes the key that users read or wrote longest ago. |
 | [LSM tree (log-structured merge tree)](patterns/02-scale-writes.md#also-know) | A storage structure that writes to memory and a log first, and later writes sorted files to disk. Fast writes. |
 | [Message group (SQS FIFO)](technologies/sqs.md#standard-and-fifo-queues) | Messages with the same MessageGroupId. SQS keeps them in sequence. |
 | [Message queue](concepts/message-queues.md) | A component that holds messages between producers and consumers. |
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
+| [mTLS (mutual TLS)](concepts/https.md#where-tls-ends) | TLS where the client also shows a certificate. Services use it to know which service calls them. |
 | [Multipart upload](patterns/04-large-blobs.md#large-files-multipart-upload) | The client divides a large file into parts and uploads the parts in parallel. |
+| [Multiplexing (HTTP/2)](concepts/http.md#http-versions) | Many requests and responses share one connection at the same time. |
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
 | [Non-retryable error](concepts/retries.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
+| [Offset pagination](concepts/rest.md#pagination) | The client asks for the items after N skipped items (`?offset=40`). Deep pages are slow. |
 | [Operational transformation (OT)](concepts/real-time-collaboration.md#solution-1-operational-transformation-ot) | A central server orders concurrent operations and adjusts their positions, so that all copies become the same. |
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
 | [Origin](patterns/01-scale-reads.md#step-5-add-a-cdn) | The server that holds the original files. A CDN gets a file from the origin on a miss. |
@@ -127,7 +142,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Pessimistic lock](patterns/03-contention.md#solution-in-one-database) | A lock that blocks other transactions until the first transaction is complete. Example: a row lock. |
 | [Poison message](concepts/message-queues.md#dead-letter-queue-dlq) | A message that always fails, for example because of a bad format. |
 | Poller | A connection that asks a queue for new tasks. In Temporal, pollers use long polling. |
-| Polling | The client sends a request at a fixed interval to get new data. |
+| [Polling](patterns/06-real-time-updates.md#polling) | The client sends a request at a fixed interval to get new data. |
 | [Power of two choices](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that selects 2 servers at random and uses the one with fewer active requests. |
 | [Prefetch (RabbitMQ)](technologies/rabbitmq.md#prefetch-backpressure) | The maximum number of unacked messages that a consumer can hold. |
 | [Presence](concepts/real-time-collaboration.md#in-an-interview-design-google-docs) | Live information about other users, for example their cursors. Usually not stored. |
@@ -135,9 +150,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Primary | The database node that accepts writes. |
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
 | Producer | A process that sends messages to a queue or a topic. |
+| [Protocol Buffers (protobuf)](technologies/grpc.md) | A binary message format with a schema. gRPC uses it by default. Each field has a number that must never change. |
 | [Pub/sub (publish/subscribe)](concepts/message-queues.md#multiple-consumers) | Senders publish messages to a channel. All subscribers of that channel get the messages. |
 | [Quadtree](patterns/08-proximity-search.md#quadtree) | A tree that divides a map into 4 cells, and divides a cell again when it has more than k points. |
 | Queue | A buffer that holds messages until a worker processes them. |
+| [QUIC](concepts/http.md#http-versions) | A transport protocol on UDP. HTTP/3 uses it. |
 | [Quorum](concepts/replication.md#leaderless) | The number of nodes that must answer before a read or a write is successful, usually a majority. |
 | [Quorum queue (RabbitMQ)](technologies/rabbitmq.md#queue-types) | A replicated, durable queue type that uses the Raft consensus algorithm. |
 | [R-tree](patterns/08-proximity-search.md#r-tree) | A tree that puts near objects into bounding rectangles. |
@@ -154,12 +171,15 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
 | [Request coalescing](concepts/cache.md#cache-stampede) | Only one request loads a missing key from the database. The other requests wait for that result. |
 | [Reservation with a TTL](patterns/03-contention.md#reservation-with-a-ttl) | Hold an item for a short time while the user completes the purchase. The hold expires if the user does not complete it. |
+| [Resource (REST)](concepts/rest.md) | A thing with its own URL, for example `/orders/981`. |
+| [REST](concepts/rest.md) | An API style on HTTP: each resource has a URL, and the HTTP method tells the action. |
 | [Retention](concepts/message-queues.md#durability-replication-and-retention) | The time that a broker keeps messages. |
 | [Retry amplification](concepts/retries.md#retry-storm) | Each layer of a call chain retries, so one request becomes many calls at the bottom layer. |
 | [Retry budget](concepts/retries.md#retry-storm) | A limit on retries as a part of all requests, for example 10%. Above it, the caller fails fast. |
 | [Retry policy](technologies/temporal.md#retries) | The rules for retries: the wait time, the backoff, the maximum attempts and the errors not to retry. |
 | [Retry storm](concepts/retries.md#retry-storm) | Many clients retry at the same time, and the extra load stops a slow service from recovering. |
 | [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
+| [RPC (remote procedure call)](concepts/rpc.md) | Call a function on a different server as if it was local. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
 | [Scatter-gather](concepts/sharding.md#cross-shard-operations) | The system sends a query to all shards and merges the results. |
 | [Shard](concepts/sharding.md) | A part of the data that one server holds. |
@@ -169,18 +189,20 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
 | [Split brain](concepts/replication.md#prevent-split-brain) | Two nodes think that they are the primary, and both accept writes. |
-| [SSE (server-sent events)](patterns/06-real-time-updates.md) | The server sends events to the client on one HTTP connection, in one direction. |
+| [SSE (server-sent events)](patterns/06-real-time-updates.md#sse-server-sent-events) | The server sends events to the client on one HTTP connection, in one direction. |
 | Stale data | Data that is older than the latest write. |
 | [Stateless server](concepts/load-balancing.md#sticky-sessions) | A server that keeps no user data in its memory between requests, so any server can serve any request. |
 | [Sticky execution](technologies/temporal.md#sticky-execution-and-the-workflow-cache) | Temporal sends the next tasks of a workflow to the same worker, which has the workflow state in its cache. |
 | [Sticky session](concepts/load-balancing.md#sticky-sessions) | The load balancer sends all requests from one user to the same server. Also called session affinity. |
+| [Stub (RPC)](concepts/rpc.md#what-it-is) | Generated code that turns a function call into a network message, and back. |
 | Synchronous | The caller waits for the result. |
 | [Task queue](technologies/temporal.md#task-queues) | A queue in the Temporal Service. Workers poll it for workflow tasks and activity tasks. |
 | [Thread](concepts/threads-and-workers.md#process-thread-and-coroutine) | A unit of execution inside a process. Threads of one process share its memory. |
 | [Thread pool](concepts/threads-and-workers.md#thread-pool) | A fixed set of threads that a program uses again and again for many jobs. |
 | Throughput | The number of operations that a system does each second. |
-| [TLS passthrough](concepts/load-balancing.md#what-each-one-can-do) | A load balancer sends the encrypted traffic to the server without decrypting it. |
-| [TLS termination](concepts/load-balancing.md#what-each-one-can-do) | A load balancer decrypts the TLS traffic, so that it can read the requests. |
+| [TLS (Transport Layer Security)](concepts/https.md) | The protocol that encrypts a connection and proves the server identity. HTTPS uses it. |
+| [TLS passthrough](concepts/https.md#where-tls-ends) | A load balancer sends the encrypted traffic to the server without decrypting it. |
+| [TLS termination](concepts/https.md#where-tls-ends) | A load balancer decrypts the TLS traffic, so that it can read the requests. |
 | [Tombstone](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A marker that shows that an item is deleted. The item stays in the structure, because other copies can still refer to it. |
 | Topic | A named stream of messages that producers write to and consumers read from. |
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
@@ -191,7 +213,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
 | [Virtual node](concepts/consistent-hashing.md#virtual-nodes) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
-| [WebSocket](patterns/06-real-time-updates.md) | A persistent, two-way connection between a client and a server. |
+| [WebSocket](patterns/06-real-time-updates.md#websocket) | A persistent, two-way connection between a client and a server. |
 | [Worker](concepts/threads-and-workers.md) | A process that takes jobs or tasks from a queue and runs them. |
 | [Worker Versioning (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | Each workflow stays on the worker version that started it. Old workers run old code, and new workers run new code. |
 | [Workflow (Temporal)](technologies/temporal.md) | Code that decides the sequence of steps in a Temporal process. It must be deterministic. |

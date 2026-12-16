@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 475" width="1000" height="475" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How an RPC call works</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="473" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">How an RPC call works</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The call looks local. The stubs turn it into network messages and back.</text>
+<path d="M189.0,208.8 Q225.0,190.0 259.0,207.7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<circle cx="224.5" cy="199.1" r="13" fill="#2563EB" stroke="white" stroke-width="3"/><text x="224.5" y="203.9" font-size="13" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="224.5" y="179.1" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call</text>
+<path d="M419.0,218.4 Q490.0,190.0 559.0,217.6" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<circle cx="489.5" cy="204.0" r="13" fill="#2563EB" stroke="white" stroke-width="3"/><text x="489.5" y="208.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="489.5" y="184.0" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">bytes on the network</text>
+<path d="M719.0,210.5 Q760.0,190.0 799.0,209.5" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<circle cx="759.5" cy="200.0" r="13" fill="#2563EB" stroke="white" stroke-width="3"/><text x="759.5" y="204.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="759.5" y="180.0" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call</text>
+<path d="M801.0,289.5 Q760.0,310.0 721.0,290.5" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-reply)"/>
+<circle cx="760.5" cy="300.0" r="13" fill="#94A3B8" stroke="white" stroke-width="3"/><text x="760.5" y="304.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="760.5" y="280.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">return User</text>
+<path d="M561.0,281.6 Q490.0,310.0 421.0,282.4" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-reply)"/>
+<circle cx="490.5" cy="296.0" r="13" fill="#94A3B8" stroke="white" stroke-width="3"/><text x="490.5" y="300.8" font-size="13" fill="white" font-weight="700" text-anchor="middle">5</text>
+<text x="490.5" y="276.0" font-size="13" fill="#475569" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">bytes back</text>
+<path d="M261.0,291.2 Q225.0,310.0 191.0,292.3" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-reply)"/>
+<circle cx="225.5" cy="300.9" r="13" fill="#94A3B8" stroke="white" stroke-width="3"/><text x="225.5" y="305.7" font-size="13" fill="white" font-weight="700" text-anchor="middle">6</text>
+<text x="225.5" y="280.9" font-size="13" fill="#475569" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">return User</text>
+<rect x="35.0" y="207.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="92" y="218.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="92" y1="226.0" x2="128" y2="226.0" stroke="#2563EB" stroke-width="2"/><circle cx="97" cy="222.0" r="1.6" fill="#2563EB"/><circle cx="102" cy="222.0" r="1.6" fill="#2563EB"/>
+<text x="110.0" y="265.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client code</text>
+<text x="110.0" y="282.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">getUser(42)</text>
+<rect x="265.0" y="207.0" width="150" height="86" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="323" y="218.0" width="34" height="7" rx="3" fill="#0D9488" opacity="1.00"/><rect x="323" y="227.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.75"/><rect x="323" y="236.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.50"/>
+<text x="340.0" y="265.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client stub</text>
+<text x="340.0" y="282.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">serialize</text>
+<rect x="565.0" y="207.0" width="150" height="86" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="623" y="218.0" width="34" height="7" rx="3" fill="#0D9488" opacity="1.00"/><rect x="623" y="227.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.75"/><rect x="623" y="236.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.50"/>
+<text x="640.0" y="265.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server stub</text>
+<text x="640.0" y="282.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">deserialize</text>
+<rect x="805.0" y="207.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="862" y="218.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="862" y1="226.0" x2="898" y2="226.0" stroke="#2563EB" stroke-width="2"/><circle cx="867" cy="222.0" r="1.6" fill="#2563EB"/><circle cx="872" cy="222.0" r="1.6" fill="#2563EB"/>
+<text x="880.0" y="265.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Function</text>
+<text x="880.0" y="282.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">getUser(id)</text>
+<rect x="30" y="110" width="400" height="290" rx="16" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="50.0" y="132.0" font-size="12" fill="#475569" font-weight="800" text-anchor="start">CLIENT PROCESS</text>
+<rect x="555" y="110" width="415" height="290" rx="16" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="575.0" y="132.0" font-size="12" fill="#475569" font-weight="800" text-anchor="start">SERVER PROCESS</text>
+<text x="500.0" y="440.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">The code generator makes both stubs from one interface file. The caller writes only getUser(42).</text>
+</svg>

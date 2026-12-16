@@ -32,7 +32,7 @@ Git-style merges, where a person resolves each conflict by hand, do not work her
 ## How to introduce it?
 
 1. **Split the problem:** transport and merge.
-2. **Transport:** WebSocket, and route all editors of one document to the same server.
+2. **Transport:** [WebSocket](../patterns/06-real-time-updates.md#websocket), and route all editors of one document to the same server.
 3. **Merge:** select the method and tell why. OT for online text with a central server, CRDT for offline or peer-to-peer, last write wins for separate fields.
 4. **Storage:** an operation log and regular snapshots.
 5. **Presence and cursors:** a separate channel. Do not store them.

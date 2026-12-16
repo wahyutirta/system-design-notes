@@ -43,6 +43,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Shard only when a number shows it: storage, or writes more than one primary can take. Select a [shard key](concepts/sharding.md#choose-a-shard-key) with many values, an equal spread, and the main query in it. Use consistent hashing by default.
 - A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
 - Use an L7 load balancer for HTTP APIs (routing by path, balance for each request). Use L4 for non-HTTP traffic, TLS passthrough or extreme throughput.
+- [REST](concepts/rest.md) for the public API, [gRPC](technologies/grpc.md) between internal services. Paginate lists with a cursor. Set a deadline on each RPC call.
 - For collaborative editing: [last write wins](concepts/real-time-collaboration.md) for separate fields, OT for online text with a central server, CRDT for offline or peer-to-peer.
 - Do not put blobs in the database.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
@@ -72,10 +73,15 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Database indexes](concepts/database-indexes.md): An index is a map from a value to the place of its row, so the database does not read the whole table. The cost: each index makes writes slower.
 - [Consistent hashing](concepts/consistent-hashing.md): Put the servers and the keys on a circle. Each key goes to the next server clockwise, so a change moves only the keys near that server.
 - [Real-time collaboration](concepts/real-time-collaboration.md): Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
+- [HTTP](concepts/http.md): The client asks, and the server answers. Each request carries all the data that the server needs.
+- [HTTPS](concepts/https.md): Lock each HTTP message in a box that only the real server can open.
+- [REST](concepts/rest.md): Give each thing an address, and use the standard HTTP verbs to act on it.
+- [RPC](concepts/rpc.md): Call a function on a different server as if it was in your code, but remember that the network can fail.
 
 ## Technologies
 
 - [Temporal](technologies/temporal.md): Write the workflow as usual code, and let the engine remember where it stopped.
 - [Kafka](technologies/kafka.md): A durable, ordered log that many readers can read, and read again.
 - [RabbitMQ](technologies/rabbitmq.md): A post office for messages: it routes each message to the correct queues and tracks its delivery.
+- [gRPC](technologies/grpc.md): Write the interface one time, and get fast, typed clients in each language.
 - [Amazon SQS](technologies/sqs.md): A job queue with no servers to operate.

@@ -141,6 +141,56 @@ def temporal_run():
                 body, h=t.y + 30)
 
 
+
+# ---------- gRPC ----------
+
+def grpc_call_types():
+    from concepts import _mini
+    out = []
+    out.append(_mini(40, "Unary", C["read"], [("req", 170, 180, ""), ("resp", 230, 240, "")],
+                     ["1 request, 1 response", "like a function call"]))
+    out.append(_mini(290, "Server streaming", C["read"], [
+        ("req", 170, 176, ""), ("news", 220, 226, ""), ("news", 270, 276, ""), ("news", 320, 326, ""),
+        ("news", 370, 376, "")], ["1 request, many responses", "download a large list"]))
+    out.append(_mini(540, "Client streaming", C["read"], [
+        ("req", 170, 176, ""), ("req", 220, 226, ""), ("req", 270, 276, ""), ("req", 320, 326, ""),
+        ("resp", 380, 386, "")], ["many requests, 1 response", "upload metrics in parts"]))
+    out.append(_mini(790, "Bidirectional", C["async"], [
+        ("band", 160, 440, ""), ("two", 180, 210, ""), ("two", 260, 290, ""), ("two", 340, 370, "")],
+        ["two independent streams", "chat, live sync"]))
+    return page("The four gRPC call types", "Each call is one HTTP/2 stream. The stream can carry one message or many.",
+                "\n".join(out), h=530)
+
+
+def grpc_lb_proxy():
+    c = Canvas()
+    c.add("cl", 110, 250, "app", "Client", "one HTTP/2 connection", w=170)
+    c.add("px", 470, 250, "lb", "L7 proxy", "reads each call", w=170)
+    for i, y in enumerate((140, 250, 360)):
+        c.add(f"s{i}", 800, y, "service", f"Server {i+1}", w=150, h=80)
+    c.arrow("cl", "px", "read", label="calls A, B and C")
+    for i, lab in enumerate("ABC"):
+        c.arrow("px", f"s{i}", "read", label=f"call {lab}")
+    return page("gRPC with an L7 proxy", "The proxy reads each call, and sends each call to a different server.",
+                c.svg(), h=450)
+
+
+def grpc_lb_client():
+    c = Canvas()
+    c.add("ns", 190, 150, "plain", "Service registry", "or lookaside load balancer", w=230, h=70, dashed=True)
+    c.add("cl", 190, 360, "app", "Client", "has the server list", w=170)
+    for i, y in enumerate((200, 330, 460)):
+        c.add(f"s{i}", 840, y, "service", f"Server {i+1}", w=150, h=80)
+    c.arrow("cl", "ns", "async", curve=-30)
+    c.extra.append(text(138, 262, "which servers?", 13, C["async"], 600, "end"))
+    c.arrow("ns", "cl", "reply", dash=True, curve=-30)
+    c.extra.append(text(246, 262, "list of servers", 13, C["muted"], 600))
+    for i in range(3):
+        c.arrow("cl", f"s{i}", "read", label=("call A", "call B", "call C")[i], label_at=0.62)
+    return page("gRPC with client-side load balancing", "The client gets the server list, opens a connection to each "
+                "server, and selects a server for each call.", c.svg(), h=530)
+
+
 PICTURES = {
     "kafka-consumer-groups.svg": kafka_groups,
     "rabbitmq-routing.svg": rabbitmq_routing,
@@ -148,4 +198,7 @@ PICTURES = {
     "sqs-standard.svg": sqs_standard,
     "sqs-fifo.svg": sqs_fifo,
     "temporal-workflow.svg": temporal_run,
+    "grpc-call-types.svg": grpc_call_types,
+    "grpc-lb-proxy.svg": grpc_lb_proxy,
+    "grpc-lb-client.svg": grpc_lb_client,
 }

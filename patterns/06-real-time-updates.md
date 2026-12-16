@@ -14,13 +14,17 @@ The client must see new data soon after it changes on the server. Examples: chat
 
 ## Solution: select a method
 
+All four methods start with a usual [HTTP](../concepts/http.md) request. In plain HTTP, only the client sends requests, and the server only answers. Each method below is a way around that limit.
+
 ![How to choose a real-time method: start with polling; WebSocket for frequent two-way messages; long polling if SSE is not possible; else SSE](../images/patterns/realtime-choose.svg)
 
 ### Polling
 
 ![Polling: the client asks the server again and again at a fixed interval](../images/patterns/polling.svg)
 
-The client sends a request every N seconds.
+The client sends a request every N seconds. The server answers immediately, usually with "no news".
+
+- To save data, the client sends the version of its copy (`ETag`). If nothing changed, the server answers `304 Not Modified` with no body.
 
 | Pros | Cons |
 |---|---|
@@ -33,7 +37,9 @@ The client sends a request every N seconds.
 
 ![Long polling: the server holds each request open until news comes or a timeout](../images/patterns/long-polling.svg)
 
-The server holds the request open until new data comes or a timeout occurs.
+The client sends a request. If the server has no news, it does **not** answer. It holds the request open until new data comes or a timeout occurs. After each answer, the client sends the next request immediately.
+
+- Set the server timeout shorter than the idle timeout of the proxies and the load balancer. Otherwise, they close the waiting request.
 
 | Pros | Cons |
 |---|---|
@@ -42,11 +48,28 @@ The server holds the request open until new data comes or a timeout occurs.
 
 **Use it when:** You need a shorter delay, but you cannot add new infrastructure.
 
+### Polling and long polling compared
+
+![Polling and long polling: in polling, the news waits for the next poll; in long polling, the server holds the request and answers when the news arrives](../images/patterns/polling-vs-long-polling.svg)
+
+| | Polling | Long polling |
+|---|---|---|
+| The server has no news | It answers "no" immediately | It holds the request, and waits |
+| Delay of new data | Up to N seconds | Almost zero |
+| Empty answers | Many | Few: only at a timeout |
+| Load on the server | Many short requests | Many open, waiting requests |
+
+**Simple way to remember:** Polling is a child who asks "are we there yet?" every 5 minutes. Long polling is a child who asks one time, and the driver answers only on arrival.
+
 ### SSE (server-sent events)
 
 ![SSE: one open HTTP connection, and the server sends events to the client](../images/patterns/sse.svg)
 
 The server sends events to the client on one HTTP connection. Data goes in one direction only. The browser reconnects automatically.
+
+- It is one usual `GET`. The server keeps the response open, and writes each event into it (`text/event-stream`).
+- After a lost connection, the browser reconnects and sends the `Last-Event-ID` header. The server sends the events after that ID.
+- Text only. **Connection limit:** on HTTP/1.1, a browser allows only 6 connections to each domain, in all tabs together. Use [HTTP/2](../concepts/http.md#http-versions).
 
 | Pros | Cons |
 |---|---|
@@ -60,6 +83,10 @@ The server sends events to the client on one HTTP connection. Data goes in one d
 ![WebSocket: after an HTTP upgrade, both sides send messages on one connection](../images/patterns/websocket.svg)
 
 One persistent, two-way connection.
+
+- It starts as an HTTP `GET` with `Upgrade: websocket`. The server answers `101 Switching Protocols`. After that, both sides send small messages at any time.
+- Use `wss://`: WebSocket inside TLS, like [HTTPS](../concepts/https.md).
+- Send ping and pong messages regularly (a heartbeat), to find dead connections.
 
 | Pros | Cons |
 |---|---|
@@ -128,14 +155,24 @@ Pub/sub. Server 1 subscribes to the channel of user A when A connects. Server 7 
 Pub/sub does not keep messages for disconnected users. After the reconnect, the client asks the database for the messages after its last received ID. SSE can send the last event ID automatically.
 </details>
 
+<details>
+<summary>5. With polling and with long polling, a new message arrives 1 second after the last request. When does each client see it?</summary>
+
+Polling: at the next poll, up to N seconds later, because the server already answered "no". Long polling: almost immediately, because the request is still open at the server, and the server answers it with the message.
+</details>
+
 ## Related
 
+- [HTTP](../concepts/http.md): requests, responses and connections.
 - [Real-time collaboration](../concepts/real-time-collaboration.md): merge concurrent edits.
 - [05. Manage long-running tasks](05-long-running-tasks.md): send the job status to the client.
 
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)
+- [WHATWG HTML: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+- [MDN: EventSource (connection limit)](https://developer.mozilla.org/en-US/docs/Web/API/EventSource)
 
 ---
 

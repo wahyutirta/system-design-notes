@@ -39,7 +39,7 @@ For long outages, a retry is the wrong tool. Use a [circuit breaker](circuit-bre
 
 | Error type | Examples | Retry? |
 |---|---|---|
-| Temporary | Timeout, HTTP `503`, HTTP `429`, connection reset | Yes, with backoff |
+| Temporary | Timeout, HTTP `503`, HTTP `429` (see [HTTP status codes](http.md#status-codes)), connection reset | Yes, with backoff |
 | Permanent | HTTP `400` (validation), `401`, `403`, `404`, card declined | No. Fail immediately. |
 | Unknown result | A timeout after the server got the request. The operation can be complete. | Only with an [idempotency key](idempotency.md), or after you examine the status. |
 

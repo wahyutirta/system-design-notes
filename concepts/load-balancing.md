@@ -23,7 +23,7 @@ A load balancer is a component that receives all incoming requests and divides t
 | Horizontal scaling | Add more servers behind the same address. |
 | Availability | Health checks remove failed servers from the traffic. |
 | Deployments without downtime | Remove a server from the traffic, update it, and add it back. |
-| One entry point | TLS termination, routing and rate limits in one place |
+| One entry point | [TLS termination](https.md#where-tls-ends), routing and rate limits in one place |
 
 ## When to bring it up?
 
@@ -69,7 +69,7 @@ Network communication is described in layers (the OSI model). Each layer adds in
 **Simple picture:** A letter in an envelope.
 
 - An **L4 load balancer** reads only the address on the envelope (IP address and port). It does not open the envelope.
-- An **L7 load balancer** opens the envelope and reads the letter (the HTTP request: path, headers, cookies). Then it decides where to send it.
+- An **L7 load balancer** opens the envelope and reads the letter (the [HTTP request](http.md): path, headers, cookies). Then it decides where to send it.
 
 ![L4 reads only the address on the envelope; L7 opens it and reads the HTTP request](../images/concepts/l4-l7-envelope.svg)
 
@@ -85,7 +85,7 @@ The load balancer balances **connections**, not requests. It does not know what 
 
 **L7 load balancer:**
 
-1. The client connects to the load balancer. The load balancer ends the client connection (and the TLS encryption).
+1. The client connects to the load balancer. The load balancer ends the client connection (and the [TLS encryption](https.md#where-tls-ends)).
 2. The load balancer reads each HTTP request.
 3. It selects a server for each request, and sends the request on its own connection to that server.
 
@@ -107,7 +107,7 @@ The load balancer balances **requests**. Two requests on the same client connect
 
 ### Why the HTTP/2 and gRPC point is important
 
-HTTP/2 and gRPC send many requests on one long-lived connection. An L4 load balancer selects a server only when the connection opens. Thus, all requests from that client go to one server for a long time. Some servers become overloaded, and others stay idle. An L7 load balancer selects a server for each request, so the load stays equal.
+[HTTP/2](http.md#http-versions) and [gRPC](../technologies/grpc.md) send many requests on one long-lived connection. An L4 load balancer selects a server only when the connection opens. Thus, all requests from that client go to one server for a long time. Some servers become overloaded, and others stay idle. An L7 load balancer selects a server for each request, so the load stays equal.
 
 ### Do you need to choose? How to choose
 
@@ -259,6 +259,8 @@ No. All writes go to the primary, or to the shard that owns the key. Route each 
 - [Replication](replication.md)
 - [Caching and caching patterns](cache.md): consistent hashing for cache nodes.
 - [Consistent hashing](consistent-hashing.md)
+- [HTTPS](https.md): where TLS ends.
+- [gRPC](../technologies/grpc.md): load balancing for long-lived HTTP/2 connections.
 
 ## Sources
 

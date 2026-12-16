@@ -204,7 +204,7 @@ def sse():
         t.msg("s", "c", "event: score update", "good", dash=True, gap=40)
         t.msg("s", "c", "event: job done", "good", dash=True, gap=40)
         t.band("s", y, t.y - 25, "one connection\nstays open", C["good"])
-        t.note(["c"], "connection lost: the browser reconnects", C["muted"])
+        t.note(["c"], "connection lost: reconnect with Last-Event-ID", C["muted"])
     return _client_server("SSE (server-sent events)", "One open HTTP connection. Events go from the server to the client only.",
                           b, "Direction", "Server to client only. To send data, the client uses a usual HTTP request.",
                           C["good"])
@@ -487,6 +487,62 @@ def realtime_choose():
                 svg, h=h + 20)
 
 
+
+def polling_vs_long_polling():
+    """The same news arrives at the same time. Compare when each client gets it."""
+    out = []
+    top, news_y = 150, 262
+    for x0, title in ((40, "POLLING: THE SERVER ANSWERS AT ONCE"), (520, "LONG POLLING: THE SERVER WAITS")):
+        out.append(text(x0 + 220, 112, title, 14, C["muted"], 800, "middle"))
+        for xx, lab, kind in ((x0 + 80, "Client", "user"), (x0 + 340, "Server", "app")):
+            st = KIND[kind]
+            out.append(f'<line x1="{xx}" y1="{top+20}" x2="{xx}" y2="470" stroke="#CBD5E1" stroke-width="2" '
+                       f'stroke-dasharray="4 6"/>')
+            out.append(f'<rect x="{xx-60}" y="{top-22}" width="120" height="40" rx="12" fill="{st["fill"]}" '
+                       f'stroke="{st["stroke"]}" stroke-width="2.5"/>')
+            out.append(text(xx, top + 4, lab, 15, C["ink"], 700, "middle"))
+        # news arrives at the server
+        out.append(f'<line x1="{x0+310}" y1="{news_y}" x2="{x0+440}" y2="{news_y}" stroke="{C["good"]}" '
+                   f'stroke-width="2" stroke-dasharray="3 4"/>')
+        out.append(text(x0 + 354, news_y - 6, "news arrives", 13, C["good"], 700))
+    def arrow(x1, y1, x2, y2, role, label="", dash=False):
+        d = ' stroke-dasharray="7 6"' if dash else ""
+        r = [f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{C[role]}" stroke-width="3"{d} marker-end="url(#arr-{role})"/>']
+        if label:
+            r.append(text((x1 + x2) / 2, (y1 + y2) / 2 - 8, label, 13, C["muted"] if role == "reply" else C[role], 600,
+                          "middle", halo=True))
+        return "\n".join(r)
+    L, R = 120, 380
+    # polling: ask at 190, 330 (fixed interval); news at 262 waits until the next poll
+    out.append(arrow(L + 8, 196, R - 10, 204, "read", "any news?"))
+    out.append(arrow(R - 8, 214, L + 10, 222, "reply", "no", True))
+    out.append(arrow(L + 8, 336, R - 10, 344, "read", "any news?"))
+    out.append(arrow(R - 8, 354, L + 10, 362, "good", "yes: the news", True))
+    out.append(f'<rect x="{R+12}" y="{news_y}" width="12" height="{344-news_y}" rx="5" fill="{C["bad"]}" opacity="0.25"/>')
+    for i, part in enumerate(("the news", "waits for", "the next poll")):
+        out.append(text(R + 32, 296 + 17 * i, part, 13, C["bad"], 700))
+    out.append(text(L - 14, 280, "waits N s", 13, C["muted"], 700, "end"))
+    out.append(arrow(L + 8, 416, R - 10, 424, "read", "any news?"))
+    # long polling
+    L2, R2 = 600, 860
+    out.append(arrow(L2 + 8, 196, R2 - 10, 204, "read", "any news?"))
+    out.append(f'<rect x="{R2-6}" y="206" width="12" height="{news_y-206}" rx="5" fill="{C["read"]}" opacity="0.25"/>')
+    out.append(text(R2 + 14, 216, "holds the", 13, C["read"], 700))
+    out.append(text(R2 + 14, 232, "request open", 13, C["read"], 700))
+    out.append(arrow(R2 - 8, news_y + 6, L2 + 10, news_y + 14, "good", "yes: the news", True))
+    out.append(arrow(L2 + 8, 300, R2 - 10, 308, "read", "any news? (at once)"))
+    out.append(f'<rect x="{R2-6}" y="310" width="12" height="90" rx="5" fill="{C["muted"]}" opacity="0.2"/>')
+    out.append(text(R2 + 14, 360, "no news:", 13, C["muted"], 700))
+    out.append(text(R2 + 14, 376, "wait to timeout", 13, C["muted"], 700))
+    out.append(arrow(R2 - 8, 404, L2 + 10, 412, "reply", "timeout: no news", True))
+    out.append(arrow(L2 + 8, 440, R2 - 10, 448, "read", "any news?"))
+    out.append(f'<line x1="500" y1="100" x2="500" y2="470" stroke="{C["line"]}" stroke-width="2"/>')
+    out.append(text(260, 500, "Delay: up to N seconds. Many empty answers.", 14, C["ink"], 700, "middle"))
+    out.append(text(740, 500, "Delay: almost zero. Empty answer only at a timeout.", 14, C["ink"], 700, "middle"))
+    return page("Polling and long polling", "Both use plain HTTP requests. The difference: does the server answer "
+                "at once, or wait for news?", "\n".join(out), h=530)
+
+
 PICTURES = {
     "scale-reads.svg": scale_reads,
     "conditional-write.svg": last_seat,
@@ -496,6 +552,7 @@ PICTURES = {
     "async-job.svg": async_job,
     "polling.svg": polling,
     "long-polling.svg": long_polling,
+    "polling-vs-long-polling.svg": polling_vs_long_polling,
     "sse.svg": sse,
     "websocket.svg": websocket,
     "pubsub.svg": pubsub,

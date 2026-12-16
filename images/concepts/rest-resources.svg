@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 475" width="1000" height="475" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>REST: resources and methods</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="473" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">REST: resources and methods</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The path names a thing. The HTTP method tells what to do with it.</text>
+<text x="40.0" y="112.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">RESOURCES (NOUNS IN THE PATH)</text>
+<text x="50" y="155" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/users</text>
+<text x="118.0" y="155.0" font-size="12" fill="#475569" font-weight="400" text-anchor="start">all users</text>
+<path d="M64,166 L64,196 L80,196" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<text x="84" y="201" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/users/42</text>
+<text x="179.0" y="201.0" font-size="12" fill="#475569" font-weight="400" text-anchor="start">one user</text>
+<path d="M98,212 L98,242 L114,242" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<text x="118" y="247" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/users/42/orders</text>
+<text x="276.0" y="247.0" font-size="12" fill="#475569" font-weight="400" text-anchor="start">the orders of user 42</text>
+<text x="50" y="293" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders</text>
+<text x="127.0" y="293.0" font-size="12" fill="#475569" font-weight="400" text-anchor="start">all orders</text>
+<path d="M64,304 L64,334 L80,334" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<text x="84" y="339" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders/981</text>
+<text x="197.0" y="339.0" font-size="12" fill="#475569" font-weight="400" text-anchor="start">one order</text>
+<line x1="400" y1="100" x2="400" y2="420" stroke="#E2E8F0" stroke-width="2"/>
+<text x="440.0" y="112.0" font-size="12" fill="#475569" font-weight="700" text-anchor="start">ACTIONS (THE METHOD IS THE VERB)</text>
+<rect x="440" y="136" width="70" height="26" rx="6" fill="#2563EB"/>
+<text x="475.0" y="154.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">GET</text>
+<text x="524" y="155" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/users/42/orders</text>
+<text x="700.0" y="155.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">list the orders of user 42</text>
+<rect x="440" y="182" width="70" height="26" rx="6" fill="#EA580C"/>
+<text x="475.0" y="200.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">POST</text>
+<text x="524" y="201" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders</text>
+<text x="700.0" y="201.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">make an order: the server gives the ID</text>
+<rect x="440" y="228" width="70" height="26" rx="6" fill="#2563EB"/>
+<text x="475.0" y="246.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">GET</text>
+<text x="524" y="247" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders/981</text>
+<text x="700.0" y="247.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">read order 981</text>
+<rect x="440" y="274" width="70" height="26" rx="6" fill="#EA580C"/>
+<text x="475.0" y="292.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">PUT</text>
+<text x="524" y="293" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders/981</text>
+<text x="700.0" y="293.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">replace order 981</text>
+<rect x="440" y="320" width="70" height="26" rx="6" fill="#EA580C"/>
+<text x="475.0" y="338.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">PATCH</text>
+<text x="524" y="339" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders/981</text>
+<text x="700.0" y="339.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">change some fields of order 981</text>
+<rect x="440" y="366" width="70" height="26" rx="6" fill="#DC2626"/>
+<text x="475.0" y="384.0" font-size="12" fill="white" font-weight="800" text-anchor="middle">DELETE</text>
+<text x="524" y="385" font-size="14" fill="#0F172A" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/orders/981</text>
+<text x="700.0" y="385.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">remove order 981</text>
+<text x="500.0" y="440.0" font-size="14" fill="#B91C1C" font-weight="700" text-anchor="middle">Not REST: POST /getOrder, POST /deleteOrder?id=981. The verb is in the path, not in the method.</text>
+</svg>

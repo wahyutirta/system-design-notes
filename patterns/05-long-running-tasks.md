@@ -4,7 +4,7 @@
 
 ## Problem
 
-Some tasks take from seconds to hours. An HTTP request must not wait for them.
+Some tasks take from seconds to hours. An [HTTP](../concepts/http.md) request must not wait for them.
 
 Examples:
 

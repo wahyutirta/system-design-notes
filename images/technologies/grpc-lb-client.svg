@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>gRPC with client-side load balancing</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="528" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">gRPC with client-side load balancing</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The client gets the server list, opens a connection to each server, and selects a server for each call.</text>
+<path d="M163.1,313.0 Q130.0,255.0 166.6,191.0" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<path d="M212.3,189.0 Q250.0,255.0 218.0,311.0" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#arr-reply)"/>
+<path d="M279.0,338.1 L759.0,219.9" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="576.6" y="250.8" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call A</text>
+<path d="M279.0,355.9 L759.0,333.7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="576.6" y="328.2" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call B</text>
+<path d="M279.0,373.7 L759.0,447.5" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="576.6" y="405.5" font-size="13" fill="#2563EB" font-weight="600" text-anchor="middle" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke">call C</text>
+<rect x="75.0" y="115.0" width="230" height="70" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 5" filter="url(#shadow)"/>
+<text x="190.0" y="150.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Service registry</text>
+<text x="190.0" y="167.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">or lookaside load balancer</text>
+<rect x="105.0" y="317.0" width="170" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="172" y="328.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="172" y1="336.0" x2="208" y2="336.0" stroke="#2563EB" stroke-width="2"/><circle cx="177" cy="332.0" r="1.6" fill="#2563EB"/><circle cx="182" cy="332.0" r="1.6" fill="#2563EB"/>
+<text x="190.0" y="375.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client</text>
+<text x="190.0" y="392.0" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">has the server list</text>
+<rect x="765.0" y="160.0" width="150" height="80" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="823" y="171.0" width="34" height="7" rx="3" fill="#0D9488" opacity="1.00"/><rect x="823" y="180.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.75"/><rect x="823" y="189.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.50"/>
+<text x="840.0" y="222.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server 1</text>
+<rect x="765.0" y="290.0" width="150" height="80" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="823" y="301.0" width="34" height="7" rx="3" fill="#0D9488" opacity="1.00"/><rect x="823" y="310.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.75"/><rect x="823" y="319.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.50"/>
+<text x="840.0" y="352.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server 2</text>
+<rect x="765.0" y="420.0" width="150" height="80" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="823" y="431.0" width="34" height="7" rx="3" fill="#0D9488" opacity="1.00"/><rect x="823" y="440.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.75"/><rect x="823" y="449.0" width="34" height="7" rx="3" fill="#0D9488" opacity="0.50"/>
+<text x="840.0" y="482.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Server 3</text>
+<text x="138.0" y="262.0" font-size="13" fill="#7C3AED" font-weight="600" text-anchor="end">which servers?</text>
+<text x="246.0" y="262.0" font-size="13" fill="#475569" font-weight="600" text-anchor="start">list of servers</text>
+</svg>
