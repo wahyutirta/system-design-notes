@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Queue, stack and min-heap</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="428" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Queue, stack and min-heap</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Which item must come out first? The answer selects the data structure.</text>
+<text x="40.0" y="112.0" font-size="13" fill="#7C3AED" font-weight="800" text-anchor="start">QUEUE: FIRST IN, FIRST OUT</text>
+<text x="360.0" y="112.0" font-size="13" fill="#EA580C" font-weight="800" text-anchor="start">STACK: LAST IN, FIRST OUT</text>
+<text x="680.0" y="112.0" font-size="13" fill="#2563EB" font-weight="800" text-anchor="start">MIN-HEAP: SMALLEST FIRST</text>
+<line x1="335" y1="100" x2="335" y2="420" stroke="#E2E8F0" stroke-width="2"/>
+<line x1="655" y1="100" x2="655" y2="420" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="100" y="210" width="42" height="42" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/><text x="121.0" y="236.8" font-size="16" fill="#7C3AED" font-weight="700" text-anchor="middle">3</text>
+<rect x="146" y="210" width="42" height="42" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/><text x="167.0" y="236.8" font-size="16" fill="#7C3AED" font-weight="700" text-anchor="middle">2</text>
+<rect x="192" y="210" width="42" height="42" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/><text x="213.0" y="236.8" font-size="16" fill="#7C3AED" font-weight="700" text-anchor="middle">1</text>
+<line x1="50" y1="231" x2="94" y2="231" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-async)"/>
+<line x1="240" y1="231" x2="290" y2="231" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-good)"/>
+<text x="70.0" y="196.0" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">in</text>
+<text x="266.0" y="196.0" font-size="13" fill="#15803D" font-weight="700" text-anchor="middle">out: 1</text>
+<rect x="450" y="194" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="495.0" y="220.8" font-size="16" fill="#EA580C" font-weight="700" text-anchor="middle">3</text>
+<rect x="450" y="240" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="495.0" y="266.8" font-size="16" fill="#EA580C" font-weight="700" text-anchor="middle">2</text>
+<rect x="450" y="286" width="90" height="42" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="495.0" y="312.8" font-size="16" fill="#EA580C" font-weight="700" text-anchor="middle">1</text>
+<line x1="400" y1="150" x2="468" y2="188" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-write)"/>
+<line x1="522" y1="188" x2="590" y2="150" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-good)"/>
+<text x="392.0" y="142.0" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">in</text>
+<text x="596.0" y="142.0" font-size="13" fill="#15803D" font-weight="700" text-anchor="middle">out: 3</text>
+<line x1="820" y1="215" x2="765" y2="280" stroke="#2563EB" stroke-width="2"/>
+<line x1="820" y1="215" x2="875" y2="280" stroke="#2563EB" stroke-width="2"/>
+<rect x="793" y="189" width="54" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="820.0" y="215.8" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">40</text>
+<rect x="738" y="264" width="54" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="765.0" y="290.8" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">75</text>
+<rect x="848" y="264" width="54" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="875.0" y="290.8" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">90</text>
+<line x1="852" y1="210" x2="905" y2="210" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-good)"/>
+<text x="912.0" y="215.0" font-size="13" fill="#15803D" font-weight="700" text-anchor="start">out: 40</text>
+<text x="40.0" y="372.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">1 came first, so 1 leaves first.</text>
+<text x="40.0" y="394.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Example: notifications in order</text>
+<text x="360.0" y="372.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">3 came last, so 3 leaves first.</text>
+<text x="360.0" y="394.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Example: "undo" in an editor</text>
+<text x="680.0" y="372.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">40 is the smallest count.</text>
+<text x="680.0" y="394.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">Example: keep the top trending topics</text>
+</svg>

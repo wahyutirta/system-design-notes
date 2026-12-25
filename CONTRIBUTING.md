@@ -112,7 +112,9 @@ Keep general knowledge separate from the knowledge of one tool. Then the notes d
 
 - Use relative links, for example `[Caching and caching patterns](../concepts/cache.md)`.
 - Each file starts with a navigation line to Home, Cheatsheet and Glossary.
-- Each pattern file ends with links to the previous and next pattern.
+- The [learning path](README.md#learning-path) in the README sets the reading sequence. It is not the sequence of the pattern numbers.
+- Each note on the path has a stage line below the navigation line, and ends with links to the previous and next note on the path.
+- When you add a note to the path, update the README table and the links in the notes before and after it.
 
 ## Pictures
 

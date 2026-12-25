@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 8 of 9: Other problems** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 "Find the drivers or restaurants near me."
@@ -118,4 +120,4 @@ The writes: 200,000 updates each second. Use an in-memory store, for example Red
 
 ---
 
-← Previous: [07. Multi-step processes](07-multi-step-processes.md) · Next: [Sample problem: YouTube](../problems/youtube.md) →
+← Previous: [03. Deal with contention](03-contention.md) · Next: [Sample problem: YouTube](../problems/youtube.md) →

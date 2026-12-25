@@ -56,7 +56,7 @@ This is the main interview point about RPC.
 | Browser support | Yes | Needs an extra layer (gRPC-Web) |
 | Use it for | Public APIs, web and mobile clients | Calls between internal services |
 
-**GraphQL** is a third option: the client sends one query that names the exact fields it needs. Use it when many different clients need different data from many resources.
+**GraphQL** is a third option: the client sends one query that names the exact fields it needs. Use it when many different clients need different data from many resources. See [API design](api-design.md#select-a-protocol).
 
 ## Check yourself
 
@@ -74,6 +74,7 @@ Only if the call is idempotent, for example with an idempotency key. The timeout
 
 ## Related
 
+- [API design](api-design.md): how to select a protocol.
 - [gRPC](../technologies/grpc.md), [REST](rest.md), [HTTP](http.md)
 - [Retries](retries.md), [Idempotency](idempotency.md), [Circuit breakers](circuit-breakers.md)
 

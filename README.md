@@ -1,21 +1,42 @@
 # System design notes
 
-Study notes for system design interviews. Each note starts as a short, rough note, and then gets complete explanations, trade-offs and interview tips.
+Learn system design for interviews: one Twitter design that grows, one problem at a time.
 
-All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the writing rules.
+**[My progress](PROGRESS.md)** · **[Cheatsheet](cheatsheet.md)** · **[Glossary](glossary.md)**
 
-## How to use these notes
+## Learning path
 
-1. For a quick revision, read the [cheatsheet](cheatsheet.md). It has the simple idea of each note in one line.
-2. In each note, read "What it is" and "Why?" first. They tell you what the idea is and why we use it. Before an interview, read "When to bring it up?" and "How to introduce it?" in each concept and technology note. The details come after.
-3. To learn a pattern, read the files in `patterns/` in sequence.
-4. When a pattern uses a general topic (for example, CAP or caching), follow the link to `concepts/`.
-5. For a deep dive into one tool (for example, Temporal), read `technologies/`.
-6. To practice, read a sample problem in `problems/`. It shows how the patterns work together.
-7. At the end of each note, answer the "Check yourself" questions before you open the answers. If you cannot answer one, read its section again.
-8. If a term is not clear, look in the [glossary](glossary.md). In each note, the first mention of an important term in each section links to the note that explains it.
+![Learning path in 9 stages: method, simple design, fast feed, many writes, background work, video, live updates, other problems, and a test](images/concepts/learning-path.svg)
+
+**Start here: [Delivery framework](concepts/delivery-framework.md).** Each note on the path links to the next one.
+
+| Stage | The problem | Read | Know first |
+|---|---|---|---|
+| **1. Method** | "Design Twitter." Where do I start? | [Delivery framework](concepts/delivery-framework.md) → [Requirements](concepts/requirements.md) → [Capacity estimation](concepts/capacity-estimation.md) → [Core entities](concepts/core-entities.md) → [API design](concepts/api-design.md) | Nothing |
+| **2. Simple design** | Make each endpoint work. | [High-level design](concepts/high-level-design.md) | [HTTP](concepts/http.md), [REST](concepts/rest.md), [Load balancing](concepts/load-balancing.md), [Database indexes](concepts/database-indexes.md) |
+| **3. Fast feed** | The feed must load in less than 200 ms. | [01. Scale reads](patterns/01-scale-reads.md) | [Caching](concepts/cache.md), [Replication](concepts/replication.md), [CAP and PACELC](concepts/cap-and-pacelc.md) |
+| **4. Many writes** | One tweet goes to 10 million followers. | [Fan-out](concepts/fan-out.md) → [02. Scale writes](patterns/02-scale-writes.md) | [Sharding](concepts/sharding.md), [Message queues](concepts/message-queues.md) |
+| **5. Background work** | The user sees "Posted". Who does the remaining work? | [05. Long-running tasks](patterns/05-long-running-tasks.md) | [Threads and workers](concepts/threads-and-workers.md), [Idempotency](concepts/idempotency.md), [Retries](concepts/retries.md) |
+| **6. Video** | Users upload 10 TB of video each day. | [04. Large blobs](patterns/04-large-blobs.md) → [07. Multi-step processes](patterns/07-multi-step-processes.md) | [Circuit breakers](concepts/circuit-breakers.md) |
+| **7. Live updates** | A user must see a new notification immediately. | [06. Real-time updates](patterns/06-real-time-updates.md) | Nothing new |
+| **8. Other problems** | Two users buy the last seat. Find a driver near me. | [03. Contention](patterns/03-contention.md) → [08. Proximity search](patterns/08-proximity-search.md) | Nothing new |
+| **9. Test yourself** | Design YouTube without the notes. | [YouTube](problems/youtube.md) | All the stages |
+
+### How to study one stage
+
+1. **Read the problem** in the table.
+2. **Try to solve it** before you read. Write your answer in the [Twitter worksheet](problems/twitter.md).
+3. **Read the note.** Start with the problem or "What it is", then "Why?". Open a "Know first" note only if you do not know the topic.
+4. **Correct your answer** in the worksheet.
+5. **Answer "Check yourself"** before you open the answers. If you cannot answer a question, read its section again.
+
+**Before an interview:** Read the [cheatsheet](cheatsheet.md). Then read "When to bring it up?" and "How to introduce it?" in the concept notes, and "Interview tip" in the patterns.
+
+**A term is not clear?** Look in the [glossary](glossary.md). **A deep dive into one tool?** Read `technologies/`, for example [Temporal](technologies/temporal.md).
 
 ## Contents
+
+All the notes, by type. Use this list to find one topic.
 
 ### Patterns
 
@@ -34,7 +55,13 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 
 | Concept | Used by |
 |---|---|
+| [Delivery framework](concepts/delivery-framework.md) | All problems |
 | [Requirements](concepts/requirements.md) | All problems |
+| [Capacity estimation](concepts/capacity-estimation.md) | All problems, 02 |
+| [Core entities](concepts/core-entities.md) | All problems, API design |
+| [API design](concepts/api-design.md) | All problems |
+| [High-level design](concepts/high-level-design.md) | All problems |
+| [Fan-out](concepts/fan-out.md) | 01, 02, 05, Twitter |
 | [Replication](concepts/replication.md) | 01 |
 | [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
 | [Caching and caching patterns](concepts/cache.md) | 01 |
@@ -70,18 +97,20 @@ Patterns and concepts hold generic knowledge. Technology files show how one tool
 
 | Problem | Patterns |
 |---|---|
+| [Twitter](problems/twitter.md) (in progress) | 01, 02, 04, 05, 06, 07 |
 | [YouTube](problems/youtube.md) | 01, 02, 04, 05, 06, 07 |
 
-### Reference
-
-- [Cheatsheet](cheatsheet.md): all patterns on one page.
-- [Glossary](glossary.md): the meaning of each technical name.
+All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the writing rules.
 
 ## Folder structure
 
+<details>
+<summary>Show the folders</summary>
+
 ```text
 system-design-notes/
-├── README.md            This file: the index
+├── README.md            This file: the learning path and the index
+├── PROGRESS.md          My learning progress
 ├── cheatsheet.md        All patterns on one page
 ├── glossary.md          Technical names and their meanings
 ├── CONTRIBUTING.md      Writing rules and file structure
@@ -95,7 +124,12 @@ system-design-notes/
 └── scripts/             check-links.py, and the scripts that make the pictures (pictures/)
 ```
 
+</details>
+
 ## Add a new note
+
+<details>
+<summary>Show the steps</summary>
 
 1. Copy a file from `templates/`.
 2. Write the note. Follow the rules in [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -104,7 +138,12 @@ system-design-notes/
 
 If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.md) and does these steps for you.
 
+</details>
+
 ## Sources
+
+<details>
+<summary>Show all the sources</summary>
 
 | Source | Notes that use it |
 |---|---|
@@ -145,4 +184,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Roy Fielding: REST (dissertation, chapter 5)](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) | REST |
 | [gRPC documentation](https://grpc.io/docs/) | RPC, gRPC |
 | [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |
-| [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Requirements |
+| [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Delivery framework, Requirements, Capacity estimation, Core entities, API design, High-level design |
+| [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) | Capacity estimation |
+
+</details>

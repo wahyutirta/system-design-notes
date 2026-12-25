@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 1 of 9: Method** · [Learning path](../README.md#learning-path) · Part of the [delivery framework](delivery-framework.md)
+
 ## What it is
 
 Requirements tell what you must design. They are the first step of a system design interview.
@@ -75,6 +77,7 @@ Use this list to find the 3 to 5 qualities that make your system different.
 ### Consistency or availability
 
 - Select for each feature, not for the full system. A feed can be stale. A payment cannot.
+- **Availability:** Show stale data. **Consistency:** Wait, or return an error, until the data is in sync.
 - You cannot select "no network partitions". They occur in each distributed system.
 - High availability is a related but different idea. It is uptime, for example 99.9% of the time.
 
@@ -91,7 +94,7 @@ Some requests need little work, and some need much work. Find the second type ea
 - **Little work:** Get one tweet by its ID.
 - **Much work:** Search all tweets, or build a feed from 1,000 followed users.
 
-One solution is to do the work before the request. For example, build the feed before the user opens it.
+One solution is to do the work before the request. For example, build the feed before the user opens it. See [Fan-out](fan-out.md).
 
 ### Durability
 
@@ -140,13 +143,14 @@ Not in this design: retweets, quotes, long threads and search.
 | Requirement | Design choice |
 |---|---|
 | The feed loads in less than 200 ms (p99). It can be some seconds old. | A cache, and a feed that the system builds before the request |
+| For the feed, availability is more important than consistency. | During a network partition, show a stale feed, not an error. |
 | A short video starts in less than 1 second. | [Object storage](../patterns/04-large-blobs.md) and a CDN |
 | The system accepts 500 tweets/s at the peak. | Measure one primary first. Add shards only if it is too small. |
 | After the user sees "Posted", the tweet is not lost. A retry does not make a duplicate. | Replication and an idempotency key |
 
 ### Calculate the load
 
-The numbers are assumptions for practice. Start from the daily users:
+This result can change the design: it tells you if one primary is sufficient. See [Capacity estimation](capacity-estimation.md). The numbers are assumptions for practice. Start from the daily users:
 
 1. 10 million daily users × 2 tweets = 20 million tweets each day.
 2. 20 million / 86,400 s = approximately 230 tweets/s.
@@ -195,6 +199,7 @@ The app sends the same idempotency key. The server finds the key in the database
 
 ## Related
 
+- [Delivery framework](delivery-framework.md): all the steps of the interview.
 - [CAP and PACELC](cap-and-pacelc.md)
 - [Idempotency](idempotency.md)
 - [Replication](replication.md)
@@ -203,3 +208,7 @@ The app sends the same idempotency key. The server finds the key in the database
 ## Sources
 
 - [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery)
+
+---
+
+← Previous: [Delivery framework](delivery-framework.md) · Next: [Capacity estimation](capacity-estimation.md) →

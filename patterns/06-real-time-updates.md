@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 7 of 9: Live updates** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 The client must see new data soon after it changes on the server. Examples: chat messages, notifications, live scores, job status.
@@ -163,6 +165,7 @@ Polling: at the next poll, up to N seconds later, because the server already ans
 
 ## Related
 
+- [API design](../concepts/api-design.md): questions that help you select a protocol.
 - [HTTP](../concepts/http.md): requests, responses and connections.
 - [Real-time collaboration](../concepts/real-time-collaboration.md): merge concurrent edits.
 - [05. Manage long-running tasks](05-long-running-tasks.md): send the job status to the client.
@@ -176,4 +179,4 @@ Polling: at the next poll, up to N seconds later, because the server already ans
 
 ---
 
-← Previous: [05. Manage long-running tasks](05-long-running-tasks.md) · Next: [07. Multi-step processes](07-multi-step-processes.md) →
+← Previous: [07. Multi-step processes](07-multi-step-processes.md) · Next: [03. Deal with contention](03-contention.md) →

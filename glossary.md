@@ -9,6 +9,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | ACID | Four properties of a database transaction: atomic, consistent, isolated, durable. |
 | [Acknowledgement (ack)](concepts/message-queues.md#acknowledgement) | The consumer tells the broker that it completed the work on a message. Then the broker removes or skips the message. |
 | [Activity (Temporal)](technologies/temporal.md) | Code in a Temporal workflow that does the real work, for example an API call. Temporal retries it. |
+| [API](concepts/api-design.md) | The contract between a system and its users: the requests that a client can send, and the responses. |
 | Async (asynchronous) | The caller does not wait for the result. It gets the result later. |
 | [At-least-once delivery](concepts/message-queues.md#delivery-guarantees) | A queue delivers each message one time or more. Duplicates can occur. |
 | [At-most-once delivery](concepts/message-queues.md#delivery-guarantees) | A message arrives one time or not at all. It can be lost, but it never arrives two times. |
@@ -28,6 +29,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Cache warming](concepts/cache.md#cache-stampede) | Load or refresh hot keys before users request them, so that they do not expire at a busy time. |
 | [Cache-aside](concepts/cache.md) | The app reads the cache first. If the data is not there, the app reads the database and fills the cache. |
 | [CAP theorem](concepts/cap-and-pacelc.md) | During a network partition, a distributed system must select consistency or availability. |
+| [Capacity estimation](concepts/capacity-estimation.md) | Quick, approximate math about the load and the size of the data, to make a design decision. |
 | [Cardinality](concepts/sharding.md#choose-a-shard-key) | The number of distinct values in a column. A good shard key has a high cardinality. |
 | [Cascading failure](concepts/circuit-breakers.md#why) | A failure in one service makes its callers fail too, and the failure spreads up the call chain. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
@@ -48,18 +50,22 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Contention | Many users try to change the same data at the same time. |
 | Context switch | The CPU stops one thread and starts a different thread. Too many context switches make a system slow. |
 | [Convergence](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | All copies of the data become the same after they receive the same changes. |
+| [Core entity](concepts/core-entities.md) | A main thing in the system, for example User or Tweet. The API exchanges it, and the database stores it. |
 | [Coroutine](concepts/threads-and-workers.md#process-thread-and-coroutine) | A very light task that the language runtime schedules, not the operating system. Examples: goroutine, async task. |
 | [Covering index](concepts/database-indexes.md#other-rules) | An index that holds all the columns that a query reads, so the query does not read the table. |
 | [CPU-bound](concepts/threads-and-workers.md#cpu-bound-and-io-bound-work) | Work that uses the CPU most of the time, for example video transcoding. |
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
 | [Cursor pagination](concepts/rest.md#pagination) | The client asks for the items after the last item that it got (`?after=981`). Each page is fast, and new items do not move it. |
+| [DAU (daily active users)](concepts/capacity-estimation.md) | The number of different users who use the system in one day. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
 | [Deadline](concepts/retries.md#timeouts) | The total time that a caller waits for a request and all its retries. |
 | [Deadline (gRPC)](technologies/grpc.md#important-settings-and-default-values) | The time that a client waits for an RPC call. After it, the call fails with `DEADLINE_EXCEEDED`. |
 | [Deadlock](concepts/threads-and-workers.md#concurrency-problems) | Two threads wait for locks that the other thread holds. Neither thread can continue. |
 | [Decoupling](concepts/message-queues.md#what-it-is) | Two services communicate without a direct dependency, so they can scale and fail separately. |
+| [Deep dive](concepts/high-level-design.md#deep-dives) | The last step of the interview: make the simple design better, until it meets the non-functional requirements. |
+| [Delivery framework](concepts/delivery-framework.md) | The sequence of steps in a system design interview, from the requirements to the deep dives. |
 | Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
 | [Deterministic](technologies/temporal.md#determinism) | The code gives the same result and the same commands each time for the same input. |
 | [Differential synchronization](concepts/real-time-collaboration.md#solution-3-differential-synchronization) | A loop of diff and patch between a client and a server, with a shadow copy on each side. |
@@ -79,10 +85,12 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Exponential backoff](concepts/retries.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
 | [Failover](concepts/replication.md#failover) | A replica becomes the new primary when the primary fails. |
 | [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
-| Fan-out | One job creates many smaller jobs. |
+| [Fan-out](concepts/fan-out.md) | One action or job causes many smaller operations or jobs. |
+| [Fan-out on read](concepts/fan-out.md#fan-out-on-read) | The system builds a feed when the user opens it. |
+| [Fan-out on write](concepts/fan-out.md#fan-out-on-write) | When a user posts, the system adds the ID of the post to the feed list of each follower. |
 | [Fault tolerance](concepts/requirements.md#fault-tolerance) | The system continues to operate when one of its parts fails. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
-| [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
+| [FIFO (first in, first out)](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | The oldest item comes out first. A queue uses this order. In a cache, it is an [eviction policy](concepts/cache.md#eviction-policies) that removes the oldest item, used or not. |
 | [Full table scan](concepts/database-indexes.md#what-it-is) | The database reads every page of a table to find the matching rows. |
 | [Functional requirement](concepts/requirements.md) | What a user can do with the system. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
@@ -96,7 +104,9 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
 | [High availability](concepts/requirements.md#consistency-or-availability) | The system operates almost all the time, for example 99.9% of the time. |
+| [High-level design](concepts/high-level-design.md) | A simple drawing of the components and the data flow that makes each API endpoint work. |
 | [Hit ratio](concepts/cache.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
+| Horizontal scaling | Add more servers, not a larger server. |
 | [Hot key](concepts/cache.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
 | [Hot shard](concepts/sharding.md#hot-spots) | One shard that gets much more traffic than the others, usually because of a hot key or an increasing key. |
@@ -120,6 +130,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Leader lease](concepts/replication.md#prevent-split-brain) | The primary holds a lease for a short time and renews it again and again. If it cannot renew it, it stops accepting writes. |
 | [Least connections](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends the new request to the server with the fewest active connections. |
 | [LFU (least frequently used)](concepts/cache.md#eviction-policies) | An eviction method that removes the key with the fewest requests. |
+| [LIFO (last in, first out)](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | The newest item comes out first. A stack uses this order. |
 | [Load balancer](concepts/load-balancing.md) | A component that divides incoming requests across many identical servers, and sends traffic only to healthy servers. |
 | [Load shedding](patterns/02-scale-writes.md#step-3-use-load-shedding) | The system drops the least important requests when it is overloaded. |
 | [Local cache](concepts/cache.md#where-caches-are) | A cache in the memory of each app process. Each server has its own copy. |
@@ -129,6 +140,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [LSM tree (log-structured merge tree)](patterns/02-scale-writes.md#also-know) | A storage structure that writes to memory and a log first, and later writes sorted files to disk. Fast writes. |
 | [Message group (SQS FIFO)](technologies/sqs.md#standard-and-fifo-queues) | Messages with the same MessageGroupId. SQS keeps them in sequence. |
 | [Message queue](concepts/message-queues.md) | A component that holds messages between producers and consumers. |
+| [Min-heap](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that always gives the smallest item first. Use it to keep the top N items. |
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
 | [mTLS (mutual TLS)](concepts/https.md#where-tls-ends) | TLS where the client also shows a certificate. Services use it to know which service calls them. |
 | [Multipart upload](patterns/04-large-blobs.md#large-files-multipart-upload) | The client divides a large file into parts and uploads the parts in parallel. |
@@ -142,6 +154,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
 | [Origin](patterns/01-scale-reads.md#step-5-add-a-cdn) | The server that holds the original files. A CDN gets a file from the origin on a miss. |
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
+| [Over-fetching](concepts/api-design.md#select-a-protocol) | A response has more data than the client needs. |
 | [p99 (99th percentile)](concepts/requirements.md#write-a-requirement-that-you-can-measure) | The limit that 99% of requests are faster than. It shows slow requests that an average hides. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
@@ -161,6 +174,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Producer | A process that sends messages to a queue or a topic. |
 | [Protocol Buffers (protobuf)](technologies/grpc.md) | A binary message format with a schema. gRPC uses it by default. Each field has a number that must never change. |
 | [Pub/sub (publish/subscribe)](concepts/message-queues.md#multiple-consumers) | Senders publish messages to a channel. All subscribers of that channel get the messages. |
+| [QPS (queries per second)](concepts/capacity-estimation.md) | The number of requests that a system gets each second. Also called RPS (requests per second). |
 | [Quadtree](patterns/08-proximity-search.md#quadtree) | A tree that divides a map into 4 cells, and divides a cell again when it has more than k points. |
 | Queue | A buffer that holds messages until a worker processes them. |
 | [QUIC](concepts/http.md#http-versions) | A transport protocol on UDP. HTTP/3 uses it. |
@@ -201,6 +215,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
 | [Split brain](concepts/replication.md#prevent-split-brain) | Two nodes think that they are the primary, and both accept writes. |
 | [SSE (server-sent events)](patterns/06-real-time-updates.md#sse-server-sent-events) | The server sends events to the client on one HTTP connection, in one direction. |
+| [Stack](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that gives the newest item first (LIFO). Example: "undo" in an editor. |
 | Stale data | Data that is older than the latest write. |
 | [Stateless server](concepts/load-balancing.md#sticky-sessions) | A server that keeps no user data in its memory between requests, so any server can serve any request. |
 | [Sticky execution](technologies/temporal.md#sticky-execution-and-the-workflow-cache) | Temporal sends the next tasks of a workflow to the same worker, which has the workflow state in its cache. |
@@ -220,6 +235,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Trigram](concepts/database-indexes.md#trigram-index) | A piece of 3 characters of a text. A trigram index finds any part of a text, and similar spellings. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
+| [Under-fetching](concepts/api-design.md#select-a-protocol) | A response has too little data, so the client must send more requests. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
 | [Virtual node](concepts/consistent-hashing.md#virtual-nodes) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |

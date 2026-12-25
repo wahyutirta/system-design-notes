@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 9 of 9: Test yourself** · [Learning path](../README.md#learning-path)
+
 ## Why?
 
 - **Why interviewers ask it:** It uses 6 of the 8 patterns in one system: large uploads, long processing, many steps, very many reads, counts with many writes, and status updates.
@@ -30,7 +32,7 @@ Ask the interviewer for the scale: daily active users, uploads each day, average
 
 ## Back-of-the-envelope estimate
 
-The numbers below are assumptions for practice, not real YouTube numbers. Round them, and say each step aloud.
+The numbers below are assumptions for practice, not real YouTube numbers. Round them, and say each step aloud. See [Capacity estimation](../concepts/capacity-estimation.md) for when to calculate.
 
 | Quantity | Assumption | Calculation | Result |
 |---|---|---|---|
@@ -139,3 +141,7 @@ Send each view to a queue. Workers add the views in memory and write one update 
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+
+---
+
+← Previous: [08. Proximity search](../patterns/08-proximity-search.md) · Back to the [Learning path](../README.md#learning-path)

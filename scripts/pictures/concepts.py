@@ -1885,7 +1885,182 @@ def rest_pagination():
                 "and starts after it.", "\n".join(out), h=510)
 
 
+def order_structures():
+    out = []
+    cols = ((40, "QUEUE: FIRST IN, FIRST OUT", C["async"], "#F5F3FF"),
+            (360, "STACK: LAST IN, FIRST OUT", C["write"], "#FFF7ED"),
+            (680, "MIN-HEAP: SMALLEST FIRST", C["read"], "#EFF6FF"))
+    for x, title, color, _ in cols:
+        out.append(text(x, 112, title, 13, color, 800))
+    for x in (335, 655):
+        out.append(f'<line x1="{x}" y1="100" x2="{x}" y2="420" stroke="{C["line"]}" stroke-width="2"/>')
+    # queue: 1 arrived first and leaves first
+    color, fill = cols[0][2], cols[0][3]
+    for i, n in enumerate((3, 2, 1)):
+        out.append(_cell(100 + i * 46, 210, 42, 42, str(n), fill, color, color, 16))
+    out.append(_line(50, 231, 94, 231, "async"))
+    out.append(_line(240, 231, 290, 231, "good"))
+    out.append(text(70, 196, "in", 13, C["muted"], 700, "middle"))
+    out.append(text(266, 196, "out: 1", 13, C["good"], 700, "middle"))
+    # stack: 3 arrived last and leaves first
+    color, fill = cols[1][2], cols[1][3]
+    for i, n in enumerate((3, 2, 1)):
+        out.append(_cell(450, 194 + i * 46, 90, 42, str(n), fill, color, color, 16))
+    out.append(_line(400, 150, 468, 188, "write"))
+    out.append(_line(522, 188, 590, 150, "good"))
+    out.append(text(392, 142, "in", 13, C["muted"], 700, "middle"))
+    out.append(text(596, 142, "out: 3", 13, C["good"], 700, "middle"))
+    # min-heap: the smallest count is at the top
+    color, fill = cols[2][2], cols[2][3]
+    for x2 in (765, 875):
+        out.append(f'<line x1="820" y1="215" x2="{x2}" y2="280" stroke="{color}" stroke-width="2"/>')
+    for x, y, n in ((820, 210, 40), (765, 285, 75), (875, 285, 90)):
+        out.append(_cell(x - 27, y - 21, 54, 42, str(n), fill, color, color, 16))
+    out.append(_line(852, 210, 905, 210, "good"))
+    out.append(text(912, 215, "out: 40", 13, C["good"], 700))
+    for x, a, b in ((40, "1 came first, so 1 leaves first.", "Example: notifications in order"),
+                    (360, "3 came last, so 3 leaves first.", 'Example: "undo" in an editor'),
+                    (680, "40 is the smallest count.", "Example: keep the top trending topics")):
+        out.append(text(x, 372, a, 14, C["ink"], 600))
+        out.append(text(x, 394, b, 13, C["muted"]))
+    return page("Queue, stack and min-heap", "Which item must come out first? The answer selects the data structure.",
+                "\n".join(out), h=430)
+
+
+def _flow(x1, y1, x2, y2):
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{C["muted"]}" stroke-width="3" '
+            f'stroke-linecap="round" marker-end="url(#arr-muted)"/>')
+
+
+def learning_path():
+    """The 9 stages of the README. Large text, because GitHub shows the picture smaller."""
+    groups = {"m": ("#4F46E5", "#EEF2FF"), "t": ("#0891B2", "#ECFEFF"), "o": ("#64748B", "#F8FAFC"),
+              "g": (C["good"], "#F0FDF4")}
+    stages = (("Method", "Where do I start?", "m"), ("Simple design", "Make it work", "m"),
+              ("Fast feed", "01 Scale reads", "t"), ("Many writes", "Fan-out, 02", "t"),
+              ("Background work", "05 Long tasks", "t"), ("Video", "04 Blobs, 07 Steps", "t"),
+              ("Live updates", "06 Real-time", "t"), ("Other problems", "03 Contention, 08 Near me", "o"),
+              ("Test yourself", "Design YouTube", "g"))
+    out = []
+    for i, (name, sub, grp) in enumerate(stages):
+        x, y = 40 + (i % 3) * 320, 112 + (i // 3) * 138
+        stroke, fill = groups[grp]
+        out.append(f'<rect x="{x}" y="{y}" width="280" height="96" rx="16" fill="{fill}" stroke="{stroke}" '
+                   f'stroke-width="2.5"/>')
+        out.append(f'<circle cx="{x+36}" cy="{y+48}" r="20" fill="{stroke}"/>')
+        out.append(text(x + 36, y + 55, str(i + 1), 20, "white", 800, "middle"))
+        out.append(text(x + 68, y + 43, name, 22, C["ink"], 800))
+        out.append(text(x + 68, y + 69, sub, 16, C["muted"], 500))
+        if i % 3 < 2:
+            out.append(_flow(x + 285, y + 48, x + 313, y + 48))
+        elif i < 8:
+            ym = y + 117
+            out.append(f'<path d="M{x+140},{y+101} L{x+140},{ym} L180,{ym} L180,{y+132}" fill="none" '
+                       f'stroke="{C["muted"]}" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-muted)"/>')
+    return page("Learning path", "Learn the method, build a simple Twitter, then solve one new problem in each stage.",
+                "\n".join(out), h=516)
+
+
+def delivery_framework():
+    out = []
+    steps = (("Requirements", "what and how well"), ("Core entities", "the main things"),
+             ("API", "the contract"), ("High-level design", "make it work"), ("Deep dives", "make it better"))
+    for i, (name, sub) in enumerate(steps):
+        x = 30 + i * 192
+        stroke, fill = (("#4F46E5", "#EEF2FF") if i < 3 else (("#0891B2", "#ECFEFF") if i == 3 else (C["good"], "#F0FDF4")))
+        out.append(f'<rect x="{x}" y="120" width="168" height="96" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
+        out.append(num_badge(x + 84, 120, i + 1, stroke, r=15))
+        out.append(text(x + 84, 170, name, 17, C["ink"], 700, "middle"))
+        out.append(text(x + 84, 194, sub, 14, C["muted"], 400, "middle"))
+        if i < 4:
+            out.append(_flow(x + 171, 168, x + 188, 168))
+    out.append(f'<rect x="222" y="262" width="744" height="56" rx="14" fill="#F8FAFC" stroke="{C["muted"]}" '
+               f'stroke-width="2" stroke-dasharray="6 5"/>')
+    out.append(text(594, 296, "Capacity estimation: only when a result can change the design", 16, C["ink"], 600, "middle"))
+    return page("Delivery framework", "Agree on the problem, make a simple design that works, and then make it better.",
+                "\n".join(out), h=350)
+
+
+def twitter_simple():
+    c = Canvas()
+    c.add("u", 100, 230, "user", "Client", w=120)
+    c.add("lb", 310, 230, "lb", "Load balancer")
+    c.add("api", 530, 230, "app", "API server")
+    c.add("db", 740, 230, "db", "Database", w=130)
+    c.arrow("u", "lb", "read")
+    c.arrow("lb", "api", "read")
+    c.arrow("api", "db", "read")
+    for y, title, fields in ((125, "Tweet", ("id, author_id,", "text, created_at")), (245, "Follow", ("follower_id,", "followee_id"))):
+        c.extra.append(f'<rect x="830" y="{y}" width="145" height="92" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>')
+        c.extra.append(text(844, y + 26, title, 15, C["ink"], 700))
+        for i, f in enumerate(fields):
+            c.extra.append(text(844, y + 50 + 20 * i, f, 13, C["muted"]))
+    for i, (a, b) in enumerate((("Post a tweet:", "save one Tweet."), ("Follow a user:", "save one Follow."),
+                                ("Get the feed:", "read who the user follows, read their newest tweets, sort by time."))):
+        c.extra.append(text(40, 385 + i * 26, a, 15, C["ink"], 700))
+        c.extra.append(text(150, 385 + i * 26, b, 15, C["ink"]))
+    return page("Twitter: the simple design", "One path makes all three endpoints work. No cache, no queue and no shards yet.",
+                c.svg(), h=465)
+
+
+def fan_out_read():
+    c = Canvas()
+    c.add("ani", 100, 260, "user", "Ani", "opens the feed", w=140)
+    c.add("api", 390, 260, "app", "API server", "sort by time", w=160)
+    for i, (y, n) in enumerate(((150, "Tweets of user 1"), (260, "Tweets of user 2"), (370, "Tweets of user 200"))):
+        c.add(f"t{i}", 780, y, "db", n, w=190, h=80)
+        c.arrow("api", f"t{i}", "read", label="200 lookups" if i == 0 else None, label_at=0.45, label_dy=-22)
+    c.arrow("ani", "api", "read", label="get feed")
+    c.extra.append(text(780, 322, "...", 20, C["muted"], 700, "middle"))
+    c.extra.append(text(40, 450, "Ani waits while the system does all the lookups.", 15, C["bad"], 600))
+    return page("Fan-out on read", "Build the feed when the user opens it. A new tweet needs only one write.", c.svg(), h=480)
+
+
+def fan_out_write():
+    c = Canvas()
+    c.add("author", 95, 240, "user", "Author", "posts a tweet", w=130)
+    c.add("sys", 330, 240, "app", "The system", w=150)
+    c.add("db", 330, 400, "db", "Tweets", "full tweet", w=150)
+    for i, (y, n) in enumerate(((140, "Feed list: Ani"), (240, "Feed list: follower 2"), (340, "Feed list: follower 200"))):
+        c.add(f"f{i}", 650, y, "plain", n, "tweet IDs", w=200, h=66, stroke=C["write"], fill="#FFF7ED")
+        c.arrow("sys", f"f{i}", "write", label="add the ID" if i == 0 else None, label_at=0.45, label_dy=-20)
+    c.add("ani", 910, 140, "user", "Ani", "opens the feed", w=130)
+    c.arrow("author", "sys", "write")
+    c.arrow("sys", "db", "write", label="save one time", label_at=0.5, label_dy=5)
+    c.arrow("ani", "f0", "read")
+    c.extra.append(text(650, 296, "...", 20, C["muted"], 700, "middle"))
+    c.extra.append(text(845, 215, "One list read: fast.", 14, C["good"], 700))
+    c.extra.append(text(500, 430, "10 million followers = 10 million writes for one tweet.", 15, C["bad"], 600))
+    return page("Fan-out on write", "Save the tweet one time. Add only its ID to the feed list of each follower.", c.svg(), h=475)
+
+
+def fan_out_hybrid():
+    c = Canvas()
+    c.add("a", 120, 165, "user", "Usual user", "200 followers", w=150)
+    c.add("b", 120, 345, "user", "Popular user", "10 million followers", w=170)
+    c.add("list", 420, 165, "plain", "Feed list of Ani", "tweet IDs", w=180, stroke=C["write"], fill="#FFF7ED")
+    c.add("cache", 420, 345, "cache", "Cache", "newest tweets", w=180)
+    c.add("m", 680, 255, "app", "API server", "merge by time", w=160)
+    c.add("ani", 900, 255, "user", "Ani", "opens the feed", w=130)
+    c.arrow("a", "list", "write", label="add ID", label_at=0.5)
+    c.arrow("b", "cache", "write", label="one write", label_at=0.5)
+    c.arrow("m", "list", "read")
+    c.arrow("m", "cache", "read")
+    c.arrow("ani", "m", "read")
+    c.extra.append(text(420, 113, "FAN-OUT ON WRITE", 13, C["write"], 800, "middle"))
+    c.extra.append(text(420, 420, "FAN-OUT ON READ", 13, C["read"], 800, "middle"))
+    return page("Hybrid fan-out", "Usual users: fan-out on write. Users with very many followers: fan-out on read, from a cache.",
+                c.svg(), h=450)
+
+
 PICTURES = {
+    "learning-path.svg": learning_path,
+    "delivery-framework.svg": delivery_framework,
+    "twitter-simple-design.svg": twitter_simple,
+    "fan-out-read.svg": fan_out_read,
+    "fan-out-write.svg": fan_out_write,
+    "fan-out-hybrid.svg": fan_out_hybrid,
+    "order-structures.svg": order_structures,
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
     "cache-stampede-lock.svg": stampede_lock,

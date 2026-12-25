@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage N of 9: Stage name** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 Tell the problem in 1 or 2 sentences. Give examples.
@@ -60,4 +62,4 @@ The answer, in 1 to 3 sentences.
 
 ---
 
-← Previous: [NN. Previous pattern](NN-previous-pattern.md) · Next: [NN. Next pattern](NN-next-pattern.md) →
+← Previous: [Previous note on the learning path](NN-previous-pattern.md) · Next: [Next note on the learning path](NN-next-pattern.md) →

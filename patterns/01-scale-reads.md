@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 3 of 9: Fast feed** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 Most systems get many more reads than writes, frequently 10 reads or more for each write. One database server cannot serve all these reads quickly.
@@ -133,6 +135,7 @@ Use a versioned URL, for example `logo.v2.png`. The new logo has a new URL, so t
 
 ## Related
 
+- [Fan-out](../concepts/fan-out.md): build a feed when users read, or when users write.
 - [Load balancing](../concepts/load-balancing.md): the app tier, and reads across replicas.
 - [02. Scale writes](02-scale-writes.md)
 - [04. Handle large blobs](04-large-blobs.md): a CDN for large files.
@@ -143,4 +146,4 @@ Use a versioned URL, for example `logo.v2.png`. The new logo has a new URL, so t
 
 ---
 
-Next: [02. Scale writes](02-scale-writes.md) →
+← Previous: [High-level design](../concepts/high-level-design.md) · Next: [Fan-out](../concepts/fan-out.md) →

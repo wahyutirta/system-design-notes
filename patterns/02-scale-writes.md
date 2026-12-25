@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 4 of 9: Many writes** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 One database server has a maximum write rate. Read replicas do not help, because each replica must also apply all writes.
@@ -14,7 +16,7 @@ One database server has a maximum write rate. Read replicas do not help, because
 
 ## Before you start
 
-- Calculate the writes per second first.
+- [Calculate](../concepts/capacity-estimation.md) the writes per second first.
 - One database server can usually do thousands of simple writes each second.
 - First, try a larger server (vertical scaling). Shard only when your estimate is more than one server can do.
 - Remove the [indexes](../concepts/database-indexes.md#the-cost-slower-writes) that no main query uses. Each index adds a write to each insert, update and delete.
@@ -126,6 +128,7 @@ Batch or drop writes where a small loss is acceptable: view counts, likes, locat
 
 ## Related
 
+- [Fan-out](../concepts/fan-out.md): one tweet that causes millions of writes.
 - [Sharding](../concepts/sharding.md): shard keys, distribution methods, hot spots and cross-shard operations.
 - [Load balancing](../concepts/load-balancing.md): why it scales the app tier but not database writes.
 - [01. Scale reads](01-scale-reads.md)
@@ -139,4 +142,4 @@ Batch or drop writes where a small loss is acceptable: view counts, likes, locat
 
 ---
 
-← Previous: [01. Scale reads](01-scale-reads.md) · Next: [03. Deal with contention](03-contention.md) →
+← Previous: [Fan-out](../concepts/fan-out.md) · Next: [05. Manage long-running tasks](05-long-running-tasks.md) →

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 465" width="1000" height="465" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Twitter: the simple design</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="463" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Twitter: the simple design</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">One path makes all three endpoints work. No cache, no queue and no shards yet.</text>
+<path d="M164.0,230.0 L229.0,230.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<path d="M389.0,230.0 L449.0,230.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<path d="M609.0,230.0 L669.0,230.0" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="40.0" y="187.0" width="120" height="86" rx="14" fill="#F1F5F9" stroke="#334155" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="100" cy="205.0" r="6.5" fill="#334155"/><path d="M88,225.0 a12,11 0 0 1 24,0 z" fill="#334155"/>
+<text x="100.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Client</text>
+<rect x="235.0" y="187.0" width="150" height="86" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+<circle cx="297" cy="211.0" r="4" fill="#4F46E5"/><line x1="301" y1="211.0" x2="320" y2="200.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="323" cy="200.0" r="3.2" fill="#4F46E5"/><line x1="301" y1="211.0" x2="320" y2="211.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="323" cy="211.0" r="3.2" fill="#4F46E5"/><line x1="301" y1="211.0" x2="320" y2="222.0" stroke="#4F46E5" stroke-width="2.2"/><circle cx="323" cy="222.0" r="3.2" fill="#4F46E5"/>
+<text x="310.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Load balancer</text>
+<rect x="455.0" y="187.0" width="150" height="86" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="512" y="198.0" width="36" height="26" rx="4" fill="white" stroke="#2563EB" stroke-width="2"/><line x1="512" y1="206.0" x2="548" y2="206.0" stroke="#2563EB" stroke-width="2"/><circle cx="517" cy="202.0" r="1.6" fill="#2563EB"/><circle cx="522" cy="202.0" r="1.6" fill="#2563EB"/>
+<text x="530.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">API server</text>
+<rect x="675.0" y="187.0" width="130" height="86" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+<ellipse cx="740" cy="201.0" rx="16" ry="5" fill="white" stroke="#059669" stroke-width="2"/><path d="M724,201.0 L724,221.0 A16,5 0 0 0 756,221.0 L756,201.0" fill="white" stroke="#059669" stroke-width="2"/><path d="M724,211.0 A16,5 0 0 0 756,211.0" fill="none" stroke="#059669" stroke-width="1.5"/>
+<text x="740.0" y="249.0" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle">Database</text>
+<rect x="830" y="125" width="145" height="92" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+<text x="844.0" y="151.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Tweet</text>
+<text x="844.0" y="175.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">id, author_id,</text>
+<text x="844.0" y="195.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">text, created_at</text>
+<rect x="830" y="245" width="145" height="92" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+<text x="844.0" y="271.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Follow</text>
+<text x="844.0" y="295.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">follower_id,</text>
+<text x="844.0" y="315.0" font-size="13" fill="#475569" font-weight="400" text-anchor="start">followee_id</text>
+<text x="40.0" y="385.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Post a tweet:</text>
+<text x="150.0" y="385.0" font-size="15" fill="#0F172A" font-weight="400" text-anchor="start">save one Tweet.</text>
+<text x="40.0" y="411.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Follow a user:</text>
+<text x="150.0" y="411.0" font-size="15" fill="#0F172A" font-weight="400" text-anchor="start">save one Follow.</text>
+<text x="40.0" y="437.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Get the feed:</text>
+<text x="150.0" y="437.0" font-size="15" fill="#0F172A" font-weight="400" text-anchor="start">read who the user follows, read their newest tweets, sort by time.</text>
+</svg>

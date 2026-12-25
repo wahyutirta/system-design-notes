@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 5 of 9: Background work** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 Some tasks take from seconds to hours. An [HTTP](../concepts/http.md) request must not wait for them.
@@ -10,7 +12,7 @@ Examples:
 
 - Video transcoding
 - Large report generation
-- Email to many users. One job creates many small jobs (fan-out).
+- Email to many users. One job creates many small jobs ([fan-out](../concepts/fan-out.md)).
 
 ## Why?
 
@@ -101,4 +103,4 @@ When the queue depth, or the time that jobs wait in the queue, increases. Also c
 
 ---
 
-← Previous: [04. Handle large blobs](04-large-blobs.md) · Next: [06. Real-time updates](06-real-time-updates.md) →
+← Previous: [02. Scale writes](02-scale-writes.md) · Next: [04. Handle large blobs](04-large-blobs.md) →

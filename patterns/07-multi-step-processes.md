@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 6 of 9: Video** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 A process has many steps across services, and each step can fail.
@@ -130,4 +132,4 @@ Usually the rule from their start, because the customer agreed to it. Read the r
 
 ---
 
-← Previous: [06. Real-time updates](06-real-time-updates.md) · Next: [08. Proximity search](08-proximity-search.md) →
+← Previous: [04. Handle large blobs](04-large-blobs.md) · Next: [06. Real-time updates](06-real-time-updates.md) →

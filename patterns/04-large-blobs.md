@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 6 of 9: Video** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 Large files (video, images, backups) that go through your app servers use bandwidth and memory, and block threads.
@@ -100,4 +102,4 @@ The client retries only the parts that failed, not the full file. After a restar
 
 ---
 
-← Previous: [03. Deal with contention](03-contention.md) · Next: [05. Manage long-running tasks](05-long-running-tasks.md) →
+← Previous: [05. Manage long-running tasks](05-long-running-tasks.md) · Next: [07. Multi-step processes](07-multi-step-processes.md) →

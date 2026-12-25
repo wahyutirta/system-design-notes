@@ -33,7 +33,8 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 ## Rules to remember
 
 - Start with the simplest solution. Add complexity only when a number shows that you need it.
-- Calculate first: reads per second, writes per second, data size.
+- [Calculate](concepts/capacity-estimation.md) when the result can change the design: reads per second, writes per second, data size.
+- Get the current user from the auth token, not from the request body. See [API design](concepts/api-design.md#security-who-is-the-current-user).
 - Select consistency or availability for each feature, not for the full system.
 - Each retry needs an [idempotent](concepts/idempotency.md) operation, with a key that stays the same for each retry.
 - Retry only temporary errors. Fail immediately on permanent errors.
@@ -59,7 +60,13 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 
 ## Concepts
 
+- [Delivery framework](concepts/delivery-framework.md): Agree on the problem, make a simple design that works, and then make it better.
 - [Requirements](concepts/requirements.md): First agree on what the system does and how well it must do it. Then design only that.
+- [Capacity estimation](concepts/capacity-estimation.md): Calculate only when the result can change the design.
+- [Core entities](concepts/core-entities.md): Name the main things of the system first. Then build the API and the database around them.
+- [API design](concepts/api-design.md): Write one endpoint for each thing that a user can do. Then design the system behind it.
+- [High-level design](concepts/high-level-design.md): First make a simple design that works. Then make it better in the deep dives.
+- [Fan-out](concepts/fan-out.md): Do the work when people read, or do it when people write. Select the side that has less work.
 - [Replication](concepts/replication.md): Never keep only one copy of important data. The cost is that a copy can be behind the primary.
 - [CAP and PACELC](concepts/cap-and-pacelc.md): When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
 - [Caching and caching patterns](concepts/cache.md): Keep a copy of hot data in fast storage. The difficult part is to keep the copy correct.

@@ -28,7 +28,7 @@ REST (Representational State Transfer) is a style to design an API on [HTTP](htt
 
 ## How to introduce it?
 
-1. **List the resources** as plural nouns: users, orders, items.
+1. **List the resources** as plural nouns: users, orders, items. They come from the [core entities](core-entities.md).
 2. **Write each endpoint** with its method: `POST /orders`, `GET /orders/{id}`, `GET /users/{id}/orders`.
 3. **Say which calls are safe to retry.** Add an [idempotency key](idempotency.md) to `POST` calls that move money.
 4. **Paginate each list with a cursor.**
@@ -80,6 +80,7 @@ REST for the public API and browsers. gRPC between internal services. See [RPC: 
 
 ## Related
 
+- [API design](api-design.md): how to select a protocol, with a Twitter example.
 - [HTTP](http.md), [RPC](rpc.md), [gRPC](../technologies/grpc.md)
 - [Idempotency](idempotency.md), [Database indexes](database-indexes.md)
 

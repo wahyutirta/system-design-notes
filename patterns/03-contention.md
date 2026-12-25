@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Cheatsheet](../cheatsheet.md) · [Glossary](../glossary.md)
 
+**Stage 8 of 9: Other problems** · [Learning path](../README.md#learning-path)
+
 ## Problem
 
 Many users change the same data at the same time. Without control, two users can buy the same item.
@@ -179,4 +181,4 @@ It is slow, and it holds locks during two round trips. If the coordinator fails,
 
 ---
 
-← Previous: [02. Scale writes](02-scale-writes.md) · Next: [04. Handle large blobs](04-large-blobs.md) →
+← Previous: [06. Real-time updates](06-real-time-updates.md) · Next: [08. Proximity search](08-proximity-search.md) →

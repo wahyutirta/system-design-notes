@@ -147,7 +147,7 @@ The data grows, so you add shards. Then some data must move.
 
 ## Hot spots
 
-**Problem:** One key gets much more traffic than the other keys, for example a celebrity with millions of followers. Its shard is overloaded, and the other shards are idle. A good hash function does not help, because one key always goes to one shard.
+**Problem:** One key gets much more traffic than the other keys, for example a celebrity with millions of followers (see [Fan-out](fan-out.md)). Its shard is overloaded, and the other shards are idle. A good hash function does not help, because one key always goes to one shard.
 
 | Fix | How it works | Cost |
 |---|---|---|
