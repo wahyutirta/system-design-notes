@@ -94,7 +94,9 @@ Some requests need little work, and some need much work. Find the second type ea
 - **Little work:** Get one tweet by its ID.
 - **Much work:** Search all tweets, or build a feed from 1,000 followed users.
 
-One solution is to do the work before the request. For example, build the feed before the user opens it. See [Fan-out](fan-out.md).
+Distance also adds delay. See [Users far from your servers](../patterns/01-scale-reads.md#users-far-from-your-servers).
+
+One solution for much work is to do it before the request. For example, build the feed before the user opens it. See [Fan-out](fan-out.md).
 
 ### Durability
 
@@ -108,7 +110,7 @@ Durability means that **saved** data survives a crash or a disk failure. Decide 
 
 ### Security and compliance
 
-- **Authentication:** Who is the user? Example: a login.
+- **Authentication:** Who is the user? Example: a login, with a [session or a JWT](api-design.md#session-or-jwt).
 - **Authorization:** What can the user do? Example: role-based access control (RBAC).
 - **Data protection:** Encrypt the data on the network and on the disk.
 - **Compliance:** Laws and standards that apply to the data. Examples: GDPR for personal data, PCI DSS for card data.

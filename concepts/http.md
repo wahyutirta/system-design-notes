@@ -58,7 +58,7 @@ HTTP (Hypertext Transfer Protocol) is how browsers, apps and services talk to a 
 The server keeps no memory between requests. Each request carries its login token and its parameters.
 
 - **Why it is important:** Any server can answer any request. You can add or remove servers behind the load balancer freely.
-- **Where the state goes:** A database, a shared cache or a signed token. Not the memory of one server. See [Load balancing: Sticky sessions](load-balancing.md#sticky-sessions).
+- **Where the state goes:** A database, a shared cache or a signed token (a [JWT](api-design.md#session-or-jwt)). Not the memory of one server. See [Load balancing: Sticky sessions](load-balancing.md#sticky-sessions).
 
 ## HTTP versions
 

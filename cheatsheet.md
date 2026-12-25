@@ -35,6 +35,8 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Start with the simplest solution. Add complexity only when a number shows that you need it.
 - [Calculate](concepts/capacity-estimation.md) when the result can change the design: reads per second, writes per second, data size.
 - Get the current user from the auth token, not from the request body. See [API design](concepts/api-design.md#security-who-is-the-current-user).
+- A [session](concepts/api-design.md#session-or-jwt) is easy to cancel, but the server must store it. A JWT needs no lookup, but use a short expiry time and a refresh token.
+- [Distance adds delay](patterns/01-scale-reads.md#users-far-from-your-servers): New York to London is 60 to 80 ms for each round trip. Use a CDN or a region near the users.
 - Select consistency or availability for each feature, not for the full system.
 - Each retry needs an [idempotent](concepts/idempotency.md) operation, with a key that stays the same for each retry.
 - Retry only temporary errors. Fail immediately on permanent errors.

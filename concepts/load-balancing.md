@@ -33,7 +33,7 @@ A load balancer is a component that receives all incoming requests and divides t
 | High availability | "One server failure must not stop the system." |
 | Traffic increases | The traffic is more than one server can handle. |
 | Deployments without downtime | Update the servers one at a time. |
-| Users in many regions | Send each user to the nearest region. |
+| Users in many regions | Send each user to the nearest region. See [Users far from your servers](../patterns/01-scale-reads.md#users-far-from-your-servers). |
 
 ## How to introduce it?
 
@@ -64,7 +64,9 @@ Network communication is described in layers (the OSI model). Each layer adds in
 |---|---|---|---|
 | L3 | Network | The IP address of each machine | IP |
 | L4 | Transport | A connection between two programs: IP address and port | TCP, UDP |
-| L7 | Application | The content of the message | [HTTP](http.md), [gRPC](../technologies/grpc.md), [WebSocket](../patterns/06-real-time-updates.md#websocket) |
+| L7 | Application | The content of the message | [HTTP](http.md), [gRPC](../technologies/grpc.md), [WebSocket](../patterns/06-real-time-updates.md#websocket), DNS |
+
+**TCP or UDP?** TCP is reliable and keeps the order. UDP has less delay, but data can be lost. Use UDP when new data is more important than lost data, for example a video call.
 
 **Simple picture:** A letter in an envelope.
 
@@ -177,7 +179,7 @@ Full explanation, with a picture for each step: [Consistent hashing](consistent-
 - If the server fails, the sessions on it are lost.
 - It is difficult to remove servers, because users are attached to them.
 
-**Better design:** Make the app servers stateless. Keep the session in a shared store (for example, Redis) or in a signed token. Then any server can serve any request, and the load balancer can use the best algorithm.
+**Better design:** Make the app servers stateless. Keep the session in a shared store (for example, Redis) or in a signed token (a [JWT](api-design.md#session-or-jwt)). Then any server can serve any request, and the load balancer can use the best algorithm.
 
 ## Health checks
 

@@ -186,5 +186,10 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |
 | [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Delivery framework, Requirements, Capacity estimation, Core entities, API design, High-level design |
 | [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) | Capacity estimation |
+| [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519) | API design |
+| [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) | API design |
+| [RFC 6585: Status code 429](https://www.rfc-editor.org/rfc/rfc6585) | API design |
+| [High Performance Browser Networking: Primer on latency and bandwidth](https://hpbn.co/primer-on-latency-and-bandwidth/) | 01 |
+| [Hats Network: New York to London round trip](https://hatsnet.io/docs/network/latency/pairs/nyc-lon-rtt) | 01 |
 
 </details>

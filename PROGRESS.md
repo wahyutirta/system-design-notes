@@ -3,7 +3,7 @@
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
 Last update: 2026-12-25  
-Current topic: [Delivery Framework](concepts/delivery-framework.md), with Twitter as the example
+Current topic: Core concepts (networking and [API design](concepts/api-design.md)), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -13,6 +13,15 @@ Current topic: [Delivery Framework](concepts/delivery-framework.md), with Twitte
 - [x] [API or system interface](concepts/api-design.md)
 - [x] [High-level design: the method](concepts/high-level-design.md)
 - [x] [Deep dives: the method](concepts/high-level-design.md#deep-dives)
+- [x] Core concepts: networking essentials
+  - [x] [Network layers](concepts/load-balancing.md#what-l4-and-l7-mean), and [L4 or L7 load balancing](concepts/load-balancing.md#do-you-need-to-choose-how-to-choose)
+  - [x] [Real-time updates](patterns/06-real-time-updates.md), and [stateful connections](patterns/06-real-time-updates.md#also-know)
+  - [x] [REST or gRPC](concepts/rpc.md#rpc-or-rest)
+  - [x] [Geography and latency](patterns/01-scale-reads.md#users-far-from-your-servers)
+- [x] Core concepts: API design
+  - [x] [Pagination](concepts/rest.md#pagination)
+  - [x] [Session or JWT](concepts/api-design.md#session-or-jwt)
+  - [x] [Rate limiting](concepts/api-design.md#rate-limiting)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 
@@ -27,6 +36,12 @@ Current topic: [Delivery Framework](concepts/delivery-framework.md), with Twitte
 - First make a simple design that works. Then make it better in the deep dives.
 - Fan-out on write saves the tweet one time, and adds only its ID to the feed list of each follower.
 - A user with 10 million followers: use fan-out on read with a cache. A user with 200 followers: use fan-out on write.
+- Real-time: use the simplest method that is sufficient. Polling, then SSE, then WebSocket.
+- After a server stops, clients connect again after a random wait, and get the missed messages.
+- REST for external APIs. gRPC for internal services that need speed.
+- Faster servers cannot remove the delay from distance. New York to London is 56 ms or more for each round trip.
+- A cursor is fast on deep pages, and new items do not cause duplicates.
+- A session is easy to cancel, but the server must store it. A JWT is difficult to cancel, so use a short expiry time and a refresh token.
 
 ## Open questions
 - Is the feed a core entity, or can we build it from User, Tweet and Follow?

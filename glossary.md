@@ -10,6 +10,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Acknowledgement (ack)](concepts/message-queues.md#acknowledgement) | The consumer tells the broker that it completed the work on a message. Then the broker removes or skips the message. |
 | [Activity (Temporal)](technologies/temporal.md) | Code in a Temporal workflow that does the real work, for example an API call. Temporal retries it. |
 | [API](concepts/api-design.md) | The contract between a system and its users: the requests that a client can send, and the responses. |
+| [API key](concepts/api-design.md#session-or-jwt) | A secret value that identifies a program or a service that calls an API. |
 | Async (asynchronous) | The caller does not wait for the result. It gets the result later. |
 | [At-least-once delivery](concepts/message-queues.md#delivery-guarantees) | A queue delivers each message one time or more. Duplicates can occur. |
 | [At-most-once delivery](concepts/message-queues.md#delivery-guarantees) | A message arrives one time or not at all. It can be lost, but it never arrives two times. |
@@ -122,6 +123,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Index](concepts/database-indexes.md) | A separate data structure that tells the database where the rows with a given value are. |
 | [Inverted index](concepts/database-indexes.md#inverted-index) | An index that maps each word to the documents that contain it. Used for full-text search. |
 | [Jitter](concepts/retries.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
+| [JWT (JSON Web Token)](concepts/api-design.md#session-or-jwt) | A signed token with the user ID and an expiry time. The server checks the signature, and does not need a lookup. |
 | [Keep-alive](concepts/http.md#http-versions) | The connection stays open after a response, so the next request does not need a new handshake. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
@@ -183,6 +185,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [R-tree](patterns/08-proximity-search.md#r-tree) | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
 | [Range-based sharding](concepts/sharding.md#range-based-sharding) | Each shard holds a continuous range of shard keys. |
+| [Rate limiting](concepts/api-design.md#rate-limiting) | A limit on the requests of each user or IP address in a period of time. Above the limit, the server returns `429`. |
 | [RBAC (role-based access control)](concepts/requirements.md#security-and-compliance) | A user gets permissions from a role, for example "admin". |
 | [Read replica](concepts/replication.md) | A copy of the database that serves reads. |
 | [Read-through](concepts/cache.md#patterns) | The app reads only from the cache. If the key is not there, the cache loads it from the database. |
@@ -190,7 +193,9 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Rebalancing](concepts/sharding.md#add-shards-rebalancing) | Moving data between shards, for example after you add a shard. |
 | [Redrive](concepts/message-queues.md#dead-letter-queue-dlq) | Move messages from a dead-letter queue back to the main queue after a fix. |
 | [Redundancy](concepts/requirements.md#fault-tolerance) | An extra copy of a component that does the work when the first one fails. |
+| [Refresh token](concepts/api-design.md#session-or-jwt) | A token with a long life that the client uses to get a new JWT. The server can cancel it. |
 | [Refresh-ahead](concepts/cache.md#patterns) | The cache refreshes hot keys before their TTL expires. |
+| [Regional deployment](patterns/01-scale-reads.md#users-far-from-your-servers) | Servers and data in many regions, so that each user is near one of them. |
 | [Rendezvous hashing](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | Each server gets a score for each key. The server with the highest score owns the key. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
@@ -204,9 +209,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Retry policy](technologies/temporal.md#retries) | The rules for retries: the wait time, the backoff, the maximum attempts and the errors not to retry. |
 | [Retry storm](concepts/retries.md#retry-storm) | Many clients retry at the same time, and the extra load stops a slow service from recovering. |
 | [Round robin](concepts/load-balancing.md#balancing-algorithms) | A balancing algorithm that sends each new request to the next server in a fixed sequence. |
+| [Round trip (RTT)](patterns/01-scale-reads.md#users-far-from-your-servers) | The time for a message to go to the server and for the answer to come back. |
 | [RPC (remote procedure call)](concepts/rpc.md) | Call a function on a different server as if it was local. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
 | [Scatter-gather](concepts/sharding.md#cross-shard-operations) | The system sends a query to all shards and merges the results. |
+| [Session](concepts/api-design.md#session-or-jwt) | Data about a login that the server stores. The client sends only the session ID. |
 | [Shard](concepts/sharding.md) | A part of the data that one server holds. |
 | [Shard key](concepts/sharding.md#choose-a-shard-key) | The column that decides which shard holds a row. |
 | [Sharding](concepts/sharding.md) | Splitting one database into many smaller databases (shards), each on its own server. |
@@ -223,6 +230,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Stub (RPC)](concepts/rpc.md#what-it-is) | Generated code that turns a function call into a network message, and back. |
 | Synchronous | The caller waits for the result. |
 | [Task queue](technologies/temporal.md#task-queues) | A queue in the Temporal Service. Workers poll it for workflow tasks and activity tasks. |
+| [TCP](concepts/load-balancing.md#what-l4-and-l7-mean) | A transport protocol that is reliable and keeps the order of the data. |
 | [Thread](concepts/threads-and-workers.md#process-thread-and-coroutine) | A unit of execution inside a process. Threads of one process share its memory. |
 | [Thread pool](concepts/threads-and-workers.md#thread-pool) | A fixed set of threads that a program uses again and again for many jobs. |
 | Throughput | The number of operations that a system does each second. |
@@ -235,6 +243,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Trigram](concepts/database-indexes.md#trigram-index) | A piece of 3 characters of a text. A trigram index finds any part of a text, and similar spellings. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
+| [UDP](concepts/load-balancing.md#what-l4-and-l7-mean) | A transport protocol with less delay than TCP, but data can be lost. |
 | [Under-fetching](concepts/api-design.md#select-a-protocol) | A response has too little data, so the client must send more requests. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |

@@ -30,7 +30,7 @@ The API is the contract between the system and its users. It tells which request
 4. **Write one endpoint for each [functional requirement](requirements.md).**
 5. **Say how the server knows the user:** from the auth token.
 
-**The downside:** Too many endpoints use interview time. Write only those that the top 3 requirements need.
+**The downside:** Too many endpoints use interview time. Write 4 or 5 good ones in a few minutes, and continue with the architecture.
 
 ## Select a protocol
 
@@ -83,6 +83,25 @@ GET /v1/feed?cursor={cursor}&limit=20 -> { "tweets": Tweet[], "next_cursor": str
 | The author of a tweet | The auth token | If the body contains the author ID, a user can post as a different user. |
 | `followee_id` | The request body | It is the target of the action, not the current user. |
 
+### Session or JWT?
+
+After the login, each request must show who the user is. There are two usual methods:
+
+| | Session | JWT (JSON Web Token) |
+|---|---|---|
+| What the client sends | A random session ID | A signed token that contains the user ID and an expiry time |
+| How the server checks it | It reads the session from a shared store, for example Redis. | It checks the signature. It does not need a lookup. |
+| Cancel it (logout, stolen token) | Easy: delete the session. | Difficult before it expires |
+| The cost | The server must store each session. | A stolen token works until it expires. |
+
+**Fix for the JWT:** Use a short expiry time, for example 15 minutes, and a **refresh token**. The client uses the refresh token to get a new JWT. The server stores the refresh token, so it can cancel it. Then the client gets no new JWT.
+
+**Between services:** Use API keys or [mTLS](https.md#where-tls-ends), not a user login.
+
+## Rate limiting
+
+Limit the requests of each user or IP address, to prevent abuse. When a client sends too many, return [`429 Too Many Requests`](http.md#status-codes). One sentence is sufficient in most interviews.
+
 ## Check yourself
 
 <details>
@@ -103,6 +122,12 @@ It is the target of the action, not the current user. The follower still comes f
 Over-fetching. With GraphQL, the client asks for the exact fields that it needs.
 </details>
 
+<details>
+<summary>4. A user logs out, but their JWT is valid for 10 more minutes. What is the problem, and how do you make it smaller?</summary>
+
+A person who stole the JWT can use it for 10 more minutes. Use a short expiry time, and cancel the refresh token at logout. If you must cancel immediately, use a session.
+</details>
+
 ## Related
 
 - [Core entities](core-entities.md): the step before.
@@ -114,6 +139,9 @@ Over-fetching. With GraphQL, the client asks for the exact fields that it needs.
 ## Sources
 
 - [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery)
+- [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 6749: OAuth 2.0 (refresh tokens)](https://www.rfc-editor.org/rfc/rfc6749)
+- [RFC 6585: Status code 429](https://www.rfc-editor.org/rfc/rfc6585)
 
 ---
 

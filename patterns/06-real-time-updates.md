@@ -113,9 +113,10 @@ The server that holds the user's connection is frequently not the server that ge
 
 ## Also know
 
-- **Connections are stateful.** If a connection server stops, its clients must reconnect to a different server. The new server must then subscribe to the channels again.
+- **Connections are stateful.** If a connection server stops, its clients must reconnect to a different server. The new server must then subscribe to the channels again. Each client waits a random time first ([jitter](../concepts/retries.md#how-long-to-wait-between-retries)), so that they do not all reconnect at the same moment.
 - **Missed messages.** Pub/sub does not keep messages for a client that is not connected. When the client reconnects, it must get the missed data from the database. SSE can send the last event ID to help with this.
-- **[Load balancer](../concepts/load-balancing.md).** The load balancer must support long-lived connections.
+- **[Load balancer](../concepts/load-balancing.md).** The load balancer must support long-lived connections. L4 is simple for WebSocket, because one TCP connection stays on one server. Many L7 load balancers also support WebSocket.
+- **Unequal load.** A new server starts with no connections, and the open connections do not move to it. Use least connections, so that new connections go to the server with the fewest.
 
 ## Many users edit the same data
 
@@ -123,7 +124,7 @@ This pattern moves the changes to the users. If many users edit the same documen
 
 ## Interview tip
 
-1. **Start with polling.** Tell which requirement makes it not sufficient: the delay, or the load of empty requests.
+1. **Start with polling.** Tell which requirement makes it not sufficient: the delay, or the load of empty requests. Do not select WebSocket only because the problem says "real-time".
 2. **Select SSE or WebSocket** from the direction of the data. Server to client only: SSE. Frequent messages in both directions: WebSocket.
 3. **Solve the routing:** the connection server is not the server that gets the update. Use pub/sub with a channel for each user.
 4. **Handle reconnects and missed messages:** the client reconnects and loads the missed data from the database.

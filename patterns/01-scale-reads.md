@@ -96,6 +96,22 @@ More information:
 | How long does the CDN keep a file? | The origin sends a cache header with a TTL. Static files with a version in the name can have a very long TTL. |
 | How do you change a file? | **Versioned URL:** Put a version or a hash in the file name, for example `app.3f9a1c.js`. A new version is a new URL, so no user gets the old file. **Purge:** Tell the CDN to delete a file. It is slower, because the CDN must delete the file in many locations. |
 
+### Users far from your servers
+
+A faster server cannot remove the delay from distance. Light in fiber moves at approximately 200,000 km/s.
+
+**Example, New York to London:** 5,600 km / 200,000 km/s = 28 ms one way. Thus, one round trip takes 56 ms or more. Real networks usually need 60 to 80 ms.
+
+| Solution | Use it for | Cost |
+|---|---|---|
+| CDN | Static content | See step 5 |
+| Regional deployment: servers and data near the users | Requests that need your servers and your database | More systems to operate, and data in many regions |
+
+For the data in each region, there are two options:
+
+- **Copy the data to each region.** Reads are near all users, but a copy can be stale for a short time. See [Replication](../concepts/replication.md).
+- **Keep the data of each user in their region.** There is one place for each user, but a read of a user in a different region is slow.
+
 ## Interview tip
 
 1. **Give the numbers:** reads per second, writes per second, and the read/write ratio.
@@ -143,6 +159,8 @@ Use a versioned URL, for example `logo.v2.png`. The new logo has a new URL, so t
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [High Performance Browser Networking: Primer on latency and bandwidth](https://hpbn.co/primer-on-latency-and-bandwidth/)
+- [Hats Network: New York to London round trip, measured](https://hatsnet.io/docs/network/latency/pairs/nyc-lon-rtt)
 
 ---
 

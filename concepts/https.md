@@ -24,7 +24,7 @@ TLS gives three things:
 |---|---|
 | Any public API, login or payment | Say "HTTPS for all external traffic" in one line. |
 | You draw a load balancer or a CDN | "Where does the TLS end?" |
-| Users far from the servers | Each new connection needs extra round trips. End TLS near the user. |
+| Users far from the servers | Each new connection needs extra round trips. End TLS near the user. See [the delay from distance](../patterns/01-scale-reads.md#users-far-from-your-servers). |
 | "Encrypt the traffic inside the data center too" | Re-encrypt, or use mTLS between services. |
 
 ## How to introduce it?
