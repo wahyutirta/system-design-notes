@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="1000" height="376" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Denormalized: copy data to prevent joins</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="374" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Denormalized: copy data to prevent joins</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">Each post holds a copy of the name. Reads are fast, but a change needs many updates.</text>
+<text x="40.0" y="135.0" font-size="15" fill="#0F172A" font-weight="800" text-anchor="start">posts</text>
+<rect x="40" y="145" width="90" height="32" rx="0" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.6"/><text x="85.0" y="165.7" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">post_id</text>
+<rect x="40" y="177" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="85.0" y="198.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">901</text>
+<rect x="40" y="209" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="85.0" y="230.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">902</text>
+<rect x="40" y="241" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="85.0" y="262.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">903</text>
+<rect x="130" y="145" width="90" height="32" rx="0" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="165.7" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">user_id</text>
+<rect x="130" y="177" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="198.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">7</text>
+<rect x="130" y="209" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="230.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">7</text>
+<rect x="130" y="241" width="90" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="262.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">7</text>
+<rect x="220" y="145" width="130" height="32" rx="0" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.6"/><text x="285.0" y="165.7" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">user_name</text>
+<rect x="350" y="145" width="180" height="32" rx="0" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.6"/><text x="440.0" y="165.7" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">text</text>
+<rect x="350" y="177" width="180" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="440.0" y="198.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">Hello</text>
+<rect x="350" y="209" width="180" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="440.0" y="230.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">Good morning</text>
+<rect x="350" y="241" width="180" height="32" rx="0" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="440.0" y="262.0" font-size="14" fill="#0F172A" font-weight="400" text-anchor="middle">New photo</text>
+<rect x="220" y="177" width="130" height="32" rx="0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="285.0" y="198.0" font-size="14" fill="#EA580C" font-weight="700" text-anchor="middle">Ani</text>
+<rect x="220" y="209" width="130" height="32" rx="0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="285.0" y="230.0" font-size="14" fill="#EA580C" font-weight="700" text-anchor="middle">Ani</text>
+<rect x="220" y="241" width="130" height="32" rx="0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/><text x="285.0" y="262.0" font-size="14" fill="#EA580C" font-weight="700" text-anchor="middle">Ani</text>
+<text x="580.0" y="182.0" font-size="15" fill="#EA580C" font-weight="700" text-anchor="start">The name is in each post.</text>
+<text x="580.0" y="206.0" font-size="15" fill="#0F172A" font-weight="400" text-anchor="start">No join is necessary.</text>
+<text x="40.0" y="318.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Read a post with the name:</text>
+<text x="250.0" y="318.0" font-size="15" fill="#15803D" font-weight="700" text-anchor="start">one table, no join.</text>
+<text x="40.0" y="346.0" font-size="15" fill="#0F172A" font-weight="700" text-anchor="start">Ani changes the name:</text>
+<text x="250.0" y="346.0" font-size="15" fill="#B91C1C" font-weight="700" text-anchor="start">update each post of Ani. 5,000 posts = 5,000 updates.</text>
+</svg>

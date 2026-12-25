@@ -31,7 +31,7 @@ The **deep dives** come after it. They make the simple design better, until it m
 1. **Take one API endpoint at a time.**
 2. **Draw only the components** that this endpoint needs.
 3. **Explain your thoughts aloud:** what does the request do, and which data changes?
-4. **Write the important fields** next to the database when the request gets there.
+4. **Write the important fields** next to the database when the request gets there. See [Data modeling](data-modeling.md).
 5. **Continue** with the next endpoint.
 
 **The downside:** A simple design is slow in some cases. Say so, and correct it in the deep dives.
@@ -103,6 +103,7 @@ Compare the design with each non-functional requirement. Example: the feed must 
 ## Related
 
 - [API design](api-design.md): the step before.
+- [Data modeling](data-modeling.md): tables, fields and keys.
 - [Fan-out](fan-out.md): the feed deep dive.
 - [Sample problem: design Twitter](../problems/twitter.md): draw it yourself.
 

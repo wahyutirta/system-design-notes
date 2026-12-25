@@ -29,7 +29,7 @@ An index is a separate data structure that tells the database where the rows wit
 | Search by words in a text | An inverted index, for example in a search engine. |
 | Search by part of a name, or with typos | A trigram index. |
 
-Say the index when you write the data model. For each main query, tell which index it uses.
+Say the index when you write the [data model](data-modeling.md). For each main query, tell which index it uses.
 
 ## How to introduce it?
 

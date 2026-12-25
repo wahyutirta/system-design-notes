@@ -2053,6 +2053,71 @@ def fan_out_hybrid():
                 c.svg(), h=450)
 
 
+def _db_table(x, y, title, cols, rows, color, marks=()):
+    """A database table. cols: (name, width). marks: (row, column) cells to show in the color."""
+    out = [text(x, y - 10, title, 15, C["ink"], 800)]
+    top = []  # marked cells, drawn last so that their borders stay complete
+    cx = x
+    for j, (name, w) in enumerate(cols):
+        out.append(_cell(cx, y, w, 32, name, "#E2E8F0", "#CBD5E1", C["muted"], 13, 700, 0))
+        for i, row in enumerate(rows):
+            on = (i, j) in marks
+            (top if on else out).append(
+                _cell(cx, y + 32 * (i + 1), w, 32, row[j], "#FFF7ED" if on else "white",
+                      color if on else "#CBD5E1", color if on else C["ink"], 14, 700 if on else 400, 0))
+        cx += w
+    return "\n".join(out + top)
+
+
+def normalized():
+    out = [_db_table(40, 145, "posts", (("post_id", 90), ("user_id", 90), ("text", 180)),
+                     (("901", "7", "Hello"), ("902", "7", "Good morning"), ("903", "7", "New photo")), C["read"]),
+           _db_table(660, 145, "users", (("user_id", 100), ("name", 160)), (("7", "Ani"), ("8", "Budi")),
+                     C["write"], ((0, 1),)),
+           _line(408, 193, 650, 193, "read"),
+           text(529, 178, "join on user_id", 14, C["read"], 700, "middle"),
+           text(40, 318, "Read a post with the name:", 15, C["ink"], 700),
+           text(250, 318, "two tables and a join.", 15, C["read"], 600),
+           text(40, 346, "Ani changes the name:", 15, C["ink"], 700),
+           text(250, 346, "update one row.", 15, C["good"], 700)]
+    return page("Normalized: each fact one time", "The posts store only the user ID. The name is in one place.",
+                "\n".join(out), h=376)
+
+
+def denormalized():
+    out = [_db_table(40, 145, "posts", (("post_id", 90), ("user_id", 90), ("user_name", 130), ("text", 180)),
+                     (("901", "7", "Ani", "Hello"), ("902", "7", "Ani", "Good morning"), ("903", "7", "Ani", "New photo")),
+                     C["write"], ((0, 2), (1, 2), (2, 2))),
+           text(580, 182, "The name is in each post.", 15, C["write"], 700),
+           text(580, 206, "No join is necessary.", 15, C["ink"]),
+           text(40, 318, "Read a post with the name:", 15, C["ink"], 700),
+           text(250, 318, "one table, no join.", 15, C["good"], 700),
+           text(40, 346, "Ani changes the name:", 15, C["ink"], 700),
+           text(250, 346, "update each post of Ani. 5,000 posts = 5,000 updates.", 15, C["bad"], 700)]
+    return page("Denormalized: copy data to prevent joins", "Each post holds a copy of the name. Reads are fast, but a change needs many updates.",
+                "\n".join(out), h=376)
+
+
+def partition_sort_key():
+    out = [_cell(40, 205, 220, 60, "Newest posts of user 7", "#EFF6FF", C["read"], C["ink"], 15, 700, 12)]
+    for y, user, rows, on in ((112, "7", ("Dec 25, 10:30", "Dec 24, 18:05", "Dec 20, 09:12"), True),
+                              (272, "8", ("Dec 25, 08:41", "Dec 23, 21:17", "Dec 22, 07:50"), False)):
+        color = C["read"] if on else "#CBD5E1"
+        out.append(f'<rect x="420" y="{y}" width="540" height="140" rx="14" fill="{"#EFF6FF" if on else "#F8FAFC"}" '
+                   f'stroke="{color}" stroke-width="2"/>')
+        out.append(text(440, y + 62, "Partition key", 13, C["muted"], 700))
+        out.append(text(440, y + 86, f"user_id = {user}", 17, C["ink"], 800))
+        for i, r in enumerate(rows):
+            out.append(_cell(620, y + 16 + i * 37, 320, 32, f"{r}   |   post {903 - i if on else 806 - i}", "white", color, C["ink"], 14, 500))
+    out.append(_line(266, 225, 412, 186, "read"))
+    out.append(text(40, 292, "Reads one partition: fast.", 15, C["good"], 700))
+    out.append(text(780, 440, "Sort key: time and post ID, in order", 14, C["muted"], 700, "middle"))
+    out.append(text(40, 440, "Posts with one hashtag are in many partitions:", 15, C["ink"], 600))
+    out.append(text(40, 464, "that query must scan the full table.", 15, C["bad"], 700))
+    return page("Partition key and sort key", "The partition key selects the place. The sort key keeps the items in order.",
+                "\n".join(out), h=490)
+
+
 PICTURES = {
     "learning-path.svg": learning_path,
     "delivery-framework.svg": delivery_framework,
@@ -2061,6 +2126,9 @@ PICTURES = {
     "fan-out-write.svg": fan_out_write,
     "fan-out-hybrid.svg": fan_out_hybrid,
     "order-structures.svg": order_structures,
+    "normalized.svg": normalized,
+    "denormalized.svg": denormalized,
+    "partition-sort-key.svg": partition_sort_key,
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
     "cache-stampede-lock.svg": stampede_lock,

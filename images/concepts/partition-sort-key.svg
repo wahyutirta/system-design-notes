@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" width="1000" height="490" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Partition key and sort key</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="488" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Partition key and sort key</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">The partition key selects the place. The sort key keeps the items in order.</text>
+<rect x="40" y="205" width="220" height="60" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="150.0" y="240.4" font-size="15" fill="#0F172A" font-weight="700" text-anchor="middle">Newest posts of user 7</text>
+<rect x="420" y="112" width="540" height="140" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="440.0" y="174.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">Partition key</text>
+<text x="440.0" y="198.0" font-size="17" fill="#0F172A" font-weight="800" text-anchor="start">user_id = 7</text>
+<rect x="620" y="128" width="320" height="32" rx="6" fill="white" stroke="#2563EB" stroke-width="1.6"/><text x="780.0" y="149.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 25, 10:30   |   post 903</text>
+<rect x="620" y="165" width="320" height="32" rx="6" fill="white" stroke="#2563EB" stroke-width="1.6"/><text x="780.0" y="186.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 24, 18:05   |   post 902</text>
+<rect x="620" y="202" width="320" height="32" rx="6" fill="white" stroke="#2563EB" stroke-width="1.6"/><text x="780.0" y="223.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 20, 09:12   |   post 901</text>
+<rect x="420" y="272" width="540" height="140" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="440.0" y="334.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start">Partition key</text>
+<text x="440.0" y="358.0" font-size="17" fill="#0F172A" font-weight="800" text-anchor="start">user_id = 8</text>
+<rect x="620" y="288" width="320" height="32" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="780.0" y="309.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 25, 08:41   |   post 806</text>
+<rect x="620" y="325" width="320" height="32" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="780.0" y="346.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 23, 21:17   |   post 805</text>
+<rect x="620" y="362" width="320" height="32" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1.6"/><text x="780.0" y="383.0" font-size="14" fill="#0F172A" font-weight="500" text-anchor="middle">Dec 22, 07:50   |   post 804</text>
+<line x1="266" y1="225" x2="412" y2="186" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<text x="40.0" y="292.0" font-size="15" fill="#15803D" font-weight="700" text-anchor="start">Reads one partition: fast.</text>
+<text x="780.0" y="440.0" font-size="14" fill="#475569" font-weight="700" text-anchor="middle">Sort key: time and post ID, in order</text>
+<text x="40.0" y="440.0" font-size="15" fill="#0F172A" font-weight="600" text-anchor="start">Posts with one hashtag are in many partitions:</text>
+<text x="40.0" y="464.0" font-size="15" fill="#B91C1C" font-weight="700" text-anchor="start">that query must scan the full table.</text>
+</svg>

@@ -49,6 +49,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [REST](concepts/rest.md) for the public API, [gRPC](technologies/grpc.md) between internal services. Paginate lists with a cursor. Set a deadline on each RPC call.
 - For collaborative editing: [last write wins](concepts/real-time-collaboration.md) for separate fields, OT for online text with a central server, CRDT for offline or peer-to-peer.
 - Do not put blobs in the database.
+- Start with a relational database and a [normalized model](concepts/data-modeling.md). Denormalize only the slow, frequent reads.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 
 ## Questions to ask the interviewer
@@ -67,6 +68,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Capacity estimation](concepts/capacity-estimation.md): Calculate only when the result can change the design.
 - [Core entities](concepts/core-entities.md): Name the main things of the system first. Then build the API and the database around them.
 - [API design](concepts/api-design.md): Write one endpoint for each thing that a user can do. Then design the system behind it.
+- [Data modeling](concepts/data-modeling.md): Store each fact one time. Make a copy only when a frequent read is too slow.
 - [High-level design](concepts/high-level-design.md): First make a simple design that works. Then make it better in the deep dives.
 - [Fan-out](concepts/fan-out.md): Do the work when people read, or do it when people write. Select the side that has less work.
 - [Replication](concepts/replication.md): Never keep only one copy of important data. The cost is that a copy can be behind the primary.

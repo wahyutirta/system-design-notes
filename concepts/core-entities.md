@@ -29,7 +29,7 @@ Core entities are the main things in the system, for example User and Tweet. The
 3. **Do not write all the columns yet.** You do not know all the details at this step.
 4. **Select clear names.** Good names are difficult to find, and some interviewers look at them.
 
-**The downside:** A full data model at this step uses time, and you will probably change it later.
+**The downside:** A full [data model](data-modeling.md) at this step uses time, and you will probably change it later.
 
 ## How to find the entities
 
@@ -74,6 +74,7 @@ Driver and rider are two roles of one person, not two different persons. Decide 
 - [Requirements](requirements.md): the step before.
 - [API design](api-design.md): the step after.
 - [REST](rest.md): entities become resources.
+- [Data modeling](data-modeling.md): entities become tables.
 
 ## Sources
 

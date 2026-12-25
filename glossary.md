@@ -58,6 +58,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [CRDT (conflict-free replicated data type)](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A data structure where each copy can apply changes in any order, and all copies still become the same. |
 | [Cross-shard operation](concepts/sharding.md#cross-shard-operations) | A query or a transaction that needs data from more than one shard. |
 | [Cursor pagination](concepts/rest.md#pagination) | The client asks for the items after the last item that it got (`?after=981`). Each page is fast, and new items do not move it. |
+| [Data modeling](concepts/data-modeling.md) | The decision how the database stores the entities: tables, fields and keys. |
 | [DAU (daily active users)](concepts/capacity-estimation.md) | The number of different users who use the system in one day. |
 | [Dead letter exchange (RabbitMQ)](technologies/rabbitmq.md#poison-messages-and-dead-lettering) | An exchange that gets messages that failed, expired or were rejected. |
 | [Dead-letter queue (DLQ)](concepts/message-queues.md#dead-letter-queue-dlq) | A queue that holds messages that failed too many times. |
@@ -67,7 +68,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Decoupling](concepts/message-queues.md#what-it-is) | Two services communicate without a direct dependency, so they can scale and fail separately. |
 | [Deep dive](concepts/high-level-design.md#deep-dives) | The last step of the interview: make the simple design better, until it meets the non-functional requirements. |
 | [Delivery framework](concepts/delivery-framework.md) | The sequence of steps in a system design interview, from the requirements to the deep dives. |
-| Denormalize | Store a copy of data in more than one place, so that reads need no joins. |
+| [Denormalize](concepts/data-modeling.md#denormalization) | Store a copy of data in more than one place, so that reads need no joins. |
 | [Deterministic](technologies/temporal.md#determinism) | The code gives the same result and the same commands each time for the same input. |
 | [Differential synchronization](concepts/real-time-collaboration.md#solution-3-differential-synchronization) | A loop of diff and patch between a client and a server, with a shadow copy on each side. |
 | [Directory-based sharding](concepts/sharding.md#directory-based-sharding) | A lookup table stores the shard for each key. Each request asks the table first. |
@@ -123,6 +124,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Index](concepts/database-indexes.md) | A separate data structure that tells the database where the rows with a given value are. |
 | [Inverted index](concepts/database-indexes.md#inverted-index) | An index that maps each word to the documents that contain it. Used for full-text search. |
 | [Jitter](concepts/retries.md#how-long-to-wait-between-retries) | A random part that you add to each retry wait, so that many clients do not retry at the same time. |
+| [Join](concepts/data-modeling.md#normalization) | A query that combines rows from two or more tables. |
 | [JWT (JSON Web Token)](concepts/api-design.md#session-or-jwt) | A signed token with the user ID and an expiry time. The server checks the signature, and does not need a lookup. |
 | [Keep-alive](concepts/http.md#http-versions) | The connection stays open after a response, so the next request does not need a new handshake. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
@@ -150,6 +152,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
 | [Non-functional requirement](concepts/requirements.md) | How well the system does its work, for example its speed or scale. |
 | [Non-retryable error](concepts/retries.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
+| [Normalize](concepts/data-modeling.md#normalization) | Store each fact one time. Other tables point to it with an ID. |
+| [NoSQL](concepts/data-modeling.md#relational-or-nosql) | A group of databases that do not use the relational model, for example DynamoDB and Cassandra. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
 | [Offset pagination](concepts/rest.md#pagination) | The client asks for the items after N skipped items (`?offset=40`). Deep pages are slow. |
 | [Operational transformation (OT)](concepts/real-time-collaboration.md#solution-1-operational-transformation-ot) | A central server orders concurrent operations and adjusts their positions, so that all copies become the same. |
@@ -162,6 +166,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
 | [Page split](concepts/database-indexes.md#the-cost-slower-writes) | A B-tree divides a full page into 2 pages when a new entry does not fit. This adds writes. |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
+| [Partition key (database)](concepts/data-modeling.md#nosql-know-your-queries-first) | The part of a NoSQL key that selects where an item is stored. It does the same job as a shard key. |
 | [Patching (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | A code branch that lets running workflows keep the old code path while new workflows take the new code path. |
 | [Pessimistic lock](patterns/03-contention.md#solution-in-one-database) | A lock that blocks other transactions until the first transaction is complete. Example: a row lock. |
 | [Poison message](concepts/message-queues.md#dead-letter-queue-dlq) | A message that always fails, for example because of a bad format. |
@@ -196,6 +201,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Refresh token](concepts/api-design.md#session-or-jwt) | A token with a long life that the client uses to get a new JWT. The server can cancel it. |
 | [Refresh-ahead](concepts/cache.md#patterns) | The cache refreshes hot keys before their TTL expires. |
 | [Regional deployment](patterns/01-scale-reads.md#users-far-from-your-servers) | Servers and data in many regions, so that each user is near one of them. |
+| [Relational database (SQL)](concepts/data-modeling.md#relational-or-nosql) | A database with tables, relations, joins and transactions, for example PostgreSQL. |
 | [Rendezvous hashing](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | Each server gets a score for each key. The server with the highest score owns the key. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |
 | [Replication lag](concepts/replication.md) | The time between a write on the primary and the same write on a replica. |
@@ -220,6 +226,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
+| [Sort key](concepts/data-modeling.md#nosql-know-your-queries-first) | The part of a NoSQL key that sorts the items with the same partition key. |
 | [Split brain](concepts/replication.md#prevent-split-brain) | Two nodes think that they are the primary, and both accept writes. |
 | [SSE (server-sent events)](patterns/06-real-time-updates.md#sse-server-sent-events) | The server sends events to the client on one HTTP connection, in one direction. |
 | [Stack](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that gives the newest item first (LIFO). Example: "undo" in an editor. |

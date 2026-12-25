@@ -170,7 +170,7 @@ Scatter-gather is slow. It waits for the slowest shard, and it becomes slower wi
 |---|---|---|
 | Select a better shard key | Shard by the column of the most frequent query. | Other queries can become cross-shard. |
 | Cache or precompute the result | Store the result of the cross-shard query, and refresh it regularly. | The result can be stale. See [CAP and PACELC](cap-and-pacelc.md). |
-| Denormalize | Store a copy of the data in the shard that needs it, so a query needs no join with another shard. | Each write must update many shards. |
+| [Denormalize](data-modeling.md#denormalization) | Store a copy of the data in the shard that needs it, so a query needs no join with another shard. | Each write must update many shards. |
 | A second copy with a different key (a global index) | Keep a second table, sharded by the other column, for example by tag. | Each write updates two places, and the copy can be behind. |
 
 **Rule:** If many of your queries go to many shards, the shard key is probably wrong. Change the key first. Then cache, precompute or denormalize.

@@ -13,7 +13,7 @@ Learn system design for interviews: one Twitter design that grows, one problem a
 | Stage | The problem | Read | Know first |
 |---|---|---|---|
 | **1. Method** | "Design Twitter." Where do I start? | [Delivery framework](concepts/delivery-framework.md) → [Requirements](concepts/requirements.md) → [Capacity estimation](concepts/capacity-estimation.md) → [Core entities](concepts/core-entities.md) → [API design](concepts/api-design.md) | Nothing |
-| **2. Simple design** | Make each endpoint work. | [High-level design](concepts/high-level-design.md) | [HTTP](concepts/http.md), [REST](concepts/rest.md), [Load balancing](concepts/load-balancing.md), [Database indexes](concepts/database-indexes.md) |
+| **2. Simple design** | Make each endpoint work. | [High-level design](concepts/high-level-design.md) | [HTTP](concepts/http.md), [REST](concepts/rest.md), [Load balancing](concepts/load-balancing.md), [Data modeling](concepts/data-modeling.md), [Database indexes](concepts/database-indexes.md) |
 | **3. Fast feed** | The feed must load in less than 200 ms. | [01. Scale reads](patterns/01-scale-reads.md) | [Caching](concepts/cache.md), [Replication](concepts/replication.md), [CAP and PACELC](concepts/cap-and-pacelc.md) |
 | **4. Many writes** | One tweet goes to 10 million followers. | [Fan-out](concepts/fan-out.md) → [02. Scale writes](patterns/02-scale-writes.md) | [Sharding](concepts/sharding.md), [Message queues](concepts/message-queues.md) |
 | **5. Background work** | The user sees "Posted". Who does the remaining work? | [05. Long-running tasks](patterns/05-long-running-tasks.md) | [Threads and workers](concepts/threads-and-workers.md), [Idempotency](concepts/idempotency.md), [Retries](concepts/retries.md) |
@@ -60,6 +60,7 @@ All the notes, by type. Use this list to find one topic.
 | [Capacity estimation](concepts/capacity-estimation.md) | All problems, 02 |
 | [Core entities](concepts/core-entities.md) | All problems, API design |
 | [API design](concepts/api-design.md) | All problems |
+| [Data modeling](concepts/data-modeling.md) | All problems, 01, Sharding |
 | [High-level design](concepts/high-level-design.md) | All problems |
 | [Fan-out](concepts/fan-out.md) | 01, 02, 05, Twitter |
 | [Replication](concepts/replication.md) | 01 |
@@ -186,6 +187,9 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |
 | [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Delivery framework, Requirements, Capacity estimation, Core entities, API design, High-level design |
 | [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) | Capacity estimation |
+| [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html) | Data modeling |
+| [Amazon DynamoDB developer guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) | Data modeling |
+| [Apache Cassandra: RDBMS design compared with Cassandra](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) | Data modeling |
 | [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519) | API design |
 | [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) | API design |
 | [RFC 6585: Status code 429](https://www.rfc-editor.org/rfc/rfc6585) | API design |

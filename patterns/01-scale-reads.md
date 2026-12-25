@@ -44,7 +44,7 @@ Do these steps in this sequence. Go to the next step only when the previous step
 - Store the data in the shape that the read needs.
 - Example: store `comment_count` in the `posts` table. Then a read does not count all the comments each time.
 
-**Trade-off:** Reads need no joins, but each write must update more than one place.
+**Trade-off:** Reads need no joins, but each write must update more than one place. See [Data modeling](../concepts/data-modeling.md#normalize-or-denormalize).
 
 ### Step 3. Add read replicas
 

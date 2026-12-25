@@ -3,7 +3,7 @@
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
 Last update: 2026-12-25  
-Current topic: Core concepts (networking and [API design](concepts/api-design.md)), with Twitter as the example
+Current topic: Core concepts ([data modeling](concepts/data-modeling.md)), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -22,6 +22,10 @@ Current topic: Core concepts (networking and [API design](concepts/api-design.md
   - [x] [Pagination](concepts/rest.md#pagination)
   - [x] [Session or JWT](concepts/api-design.md#session-or-jwt)
   - [x] [Rate limiting](concepts/api-design.md#rate-limiting)
+- [x] Core concepts: [data modeling](concepts/data-modeling.md)
+  - [x] [Relational or NoSQL](concepts/data-modeling.md#relational-or-nosql)
+  - [x] [Normalize or denormalize](concepts/data-modeling.md#normalize-or-denormalize)
+  - [x] [Partition key and sort key](concepts/data-modeling.md#nosql-know-your-queries-first)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 
@@ -42,6 +46,9 @@ Current topic: Core concepts (networking and [API design](concepts/api-design.md
 - Faster servers cannot remove the delay from distance. New York to London is 56 ms or more for each round trip.
 - A cursor is fast on deep pages, and new items do not cause duplicates.
 - A session is easy to cancel, but the server must store it. A JWT is difficult to cancel, so use a short expiry time and a refresh token.
+- Use a relational database as the default. Change only for a clear reason.
+- Start with a normalized model. Denormalize only the slow, frequent reads, and tell the trade-off.
+- With NoSQL, know the queries first. The partition key selects the place, and the sort key gives the order.
 
 ## Open questions
 - Is the feed a core entity, or can we build it from User, Tweet and Follow?
