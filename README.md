@@ -34,6 +34,7 @@ All notes use ASD-STE100 Simplified Technical English (STE). See [CONTRIBUTING.m
 
 | Concept | Used by |
 |---|---|
+| [Requirements](concepts/requirements.md) | All problems |
 | [Replication](concepts/replication.md) | 01 |
 | [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
 | [Caching and caching patterns](concepts/cache.md) | 01 |
@@ -144,3 +145,4 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Roy Fielding: REST (dissertation, chapter 5)](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) | REST |
 | [gRPC documentation](https://grpc.io/docs/) | RPC, gRPC |
 | [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |
+| [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Requirements |

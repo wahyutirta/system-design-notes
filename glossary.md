@@ -12,6 +12,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Async (asynchronous) | The caller does not wait for the result. It gets the result later. |
 | [At-least-once delivery](concepts/message-queues.md#delivery-guarantees) | A queue delivers each message one time or more. Duplicates can occur. |
 | [At-most-once delivery](concepts/message-queues.md#delivery-guarantees) | A message arrives one time or not at all. It can be lost, but it never arrives two times. |
+| [Authentication](concepts/requirements.md#security-and-compliance) | The system checks who the user is, for example with a login. |
+| [Authorization](concepts/requirements.md#security-and-compliance) | The system checks what the user can do. |
 | Availability | Each request gets a response that is not an error. |
 | [B-tree index](concepts/database-indexes.md#b-tree-index) | A sorted tree of pages that finds a row in O(log n) time. It also serves ranges and sorting. |
 | [Backpressure](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | A system slows down or rejects new work when it is full, so that it does not overload. |
@@ -34,6 +36,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
+| [Compliance](concepts/requirements.md#security-and-compliance) | The system obeys the laws and standards that apply to its data, for example GDPR. |
 | [Composite index](concepts/database-indexes.md#composite-index) | One index on several columns. It works only for its leftmost columns. |
 | [Compound shard key](concepts/sharding.md#choose-a-shard-key) | A shard key made from two or more columns, for example `user_id` and `month`. |
 | [Connection draining](concepts/load-balancing.md#health-checks) | Stop new requests to a server, let the current requests complete, and then stop the server. |
@@ -64,6 +67,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Distributed cache](concepts/cache.md#where-caches-are) | A cache on separate servers that all app servers share, for example Redis or Memcached. |
 | Distributed lock | A lock that many servers share, for example a Redis key with a TTL. |
 | [Dual-write problem](concepts/cache.md#the-dual-write-problem) | An app writes the same data to two systems without one transaction. If one write fails, the copies are different. |
+| [Durability](concepts/requirements.md#durability) | Saved data survives a crash or a disk failure. |
 | [Durable execution](patterns/07-multi-step-processes.md#option-2-a-workflow-engine-recommended) | A process continues from its last completed step after a crash, because each step is recorded. |
 | [Event history](technologies/temporal.md) | The record of all events of one Temporal workflow execution. |
 | [Event loop](concepts/threads-and-workers.md#process-thread-and-coroutine) | One thread that runs many coroutines. When one coroutine waits for I/O, the loop runs a different one. |
@@ -76,9 +80,11 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Failover](concepts/replication.md#failover) | A replica becomes the new primary when the primary fails. |
 | [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
 | Fan-out | One job creates many smaller jobs. |
+| [Fault tolerance](concepts/requirements.md#fault-tolerance) | The system continues to operate when one of its parts fails. |
 | [Fencing token](patterns/03-contention.md#distributed-lock) | A number from a counter that only increases, given with each new lock or each new leader. The storage rejects writes with an older number. |
 | [FIFO (first in, first out)](concepts/cache.md#eviction-policies) | An eviction policy that removes the oldest item, used or not. |
 | [Full table scan](concepts/database-indexes.md#what-it-is) | The database reads every page of a table to find the matching rows. |
+| [Functional requirement](concepts/requirements.md) | What a user can do with the system. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
 | [GraphQL](concepts/rpc.md#rpc-or-rest) | An API style where the client sends one query that names the exact fields it needs. |
 | [gRPC](technologies/grpc.md) | An RPC framework that sends Protocol Buffers on HTTP/2, and generates typed clients in many languages. |
@@ -89,6 +95,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
+| [High availability](concepts/requirements.md#consistency-or-availability) | The system operates almost all the time, for example 99.9% of the time. |
 | [Hit ratio](concepts/cache.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
 | [Hot key](concepts/cache.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
@@ -127,6 +134,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Multipart upload](patterns/04-large-blobs.md#large-files-multipart-upload) | The client divides a large file into parts and uploads the parts in parallel. |
 | [Multiplexing (HTTP/2)](concepts/http.md#http-versions) | Many requests and responses share one connection at the same time. |
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
+| [Non-functional requirement](concepts/requirements.md) | How well the system does its work, for example its speed or scale. |
 | [Non-retryable error](concepts/retries.md#which-errors-to-retry) | An error that a retry cannot fix, for example a validation error. The system fails immediately. |
 | [Offset (Kafka)](technologies/kafka.md#how-consumers-read) | The position of a message in a partition. A consumer commits its offset as the ack. |
 | [Offset pagination](concepts/rest.md#pagination) | The client asks for the items after N skipped items (`?offset=40`). Deep pages are slow. |
@@ -134,6 +142,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Optimistic concurrency](patterns/03-contention.md#solution-in-one-database) | The system writes only if the row version did not change since the read. |
 | [Origin](patterns/01-scale-reads.md#step-5-add-a-cdn) | The server that holds the original files. A CDN gets a file from the origin on a miss. |
 | [OSI model](concepts/load-balancing.md#what-l4-and-l7-mean) | A model that describes network communication in 7 layers. L4 is the transport layer and L7 is the application layer. |
+| [p99 (99th percentile)](concepts/requirements.md#write-a-requirement-that-you-can-measure) | The limit that 99% of requests are faster than. It shows slow requests that an average hides. |
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
 | [Page split](concepts/database-indexes.md#the-cost-slower-writes) | A B-tree divides a full page into 2 pages when a new entry does not fit. This adds writes. |
@@ -160,11 +169,13 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [R-tree](patterns/08-proximity-search.md#r-tree) | A tree that puts near objects into bounding rectangles. |
 | [Race condition](concepts/threads-and-workers.md#concurrency-problems) | Two threads change the same data at the same time, and the result depends on which thread is first. |
 | [Range-based sharding](concepts/sharding.md#range-based-sharding) | Each shard holds a continuous range of shard keys. |
+| [RBAC (role-based access control)](concepts/requirements.md#security-and-compliance) | A user gets permissions from a role, for example "admin". |
 | [Read replica](concepts/replication.md) | A copy of the database that serves reads. |
 | [Read-through](concepts/cache.md#patterns) | The app reads only from the cache. If the key is not there, the cache loads it from the database. |
 | [Read-your-writes](concepts/replication.md#problems-from-replication-lag) | A user always sees their own changes immediately. |
 | [Rebalancing](concepts/sharding.md#add-shards-rebalancing) | Moving data between shards, for example after you add a shard. |
 | [Redrive](concepts/message-queues.md#dead-letter-queue-dlq) | Move messages from a dead-letter queue back to the main queue after a fix. |
+| [Redundancy](concepts/requirements.md#fault-tolerance) | An extra copy of a component that does the work when the first one fails. |
 | [Refresh-ahead](concepts/cache.md#patterns) | The cache refreshes hot keys before their TTL expires. |
 | [Rendezvous hashing](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | Each server gets a score for each key. The server with the highest score owns the key. |
 | [Replay](technologies/temporal.md#determinism) | Temporal runs the workflow code again from the event history to get back to the latest state. |

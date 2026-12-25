@@ -109,3 +109,4 @@ The seat booking and the payment need consistency, because stale data can sell o
 - [01. Scale reads](../patterns/01-scale-reads.md)
 - [03. Deal with contention](../patterns/03-contention.md)
 - [Replication](replication.md)
+- [Requirements](requirements.md)

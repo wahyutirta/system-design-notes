@@ -24,6 +24,8 @@
 - Uploads of large files must be reliable and must resume after a failure.
 - View counts can be some seconds old (eventual consistency is acceptable).
 
+See [Requirements](../concepts/requirements.md) for how to select and measure them.
+
 Ask the interviewer for the scale: daily active users, uploads each day, average video size.
 
 ## Back-of-the-envelope estimate

@@ -18,6 +18,8 @@
 
 - Speed, scale, availability, consistency.
 
+Give a number to each non-functional requirement. See [Requirements](../concepts/requirements.md).
+
 Ask the interviewer for the scale.
 
 ## Patterns that this problem uses
