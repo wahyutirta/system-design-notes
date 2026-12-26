@@ -227,7 +227,7 @@ def write_through():
                 (2, "write", "The cache writes it to the database in the same operation."),
                 (3, "reply", "The database confirms."),
                 (4, "reply", "Only now does the app get OK. Both copies are written.")],
-               "The cache always has the latest data, so reads are fresh.",
+               "The cache has the latest data, if all writes go through it and both writes succeed.",
                "Each write is slower (two writes). The cache fills with data that nobody reads."),
     ])
     return page("Write-through", "A write goes to the cache and the database before the app gets an answer.", body)

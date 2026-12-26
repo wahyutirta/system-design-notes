@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Heap or clustered storage</title>
+<defs>
+<marker id="arr-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="arr-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+<marker id="arr-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="arr-reply" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="arr-delete" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="arr-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/></marker>
+<marker id="arr-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.12"/></filter>
+</defs>
+<rect x="1" y="1" width="998" height="428" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="1" y="1" width="998" height="78" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="60" width="998" height="20" fill="#F8FAFC"/>
+<line x1="1" y1="79" x2="999" y2="79" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="40.0" font-size="24" fill="#0F172A" font-weight="800" text-anchor="start">Heap or clustered storage</text>
+<text x="40.0" y="64.0" font-size="15" fill="#475569" font-weight="400" text-anchor="start">A heap keeps the rows in no order. A clustered index keeps the table itself in key order.</text>
+<line x1="500" y1="100" x2="500" y2="430" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40.0" y="116.0" font-size="14" fill="#7C3AED" font-weight="800" text-anchor="start">HEAP: ROWS HAVE NO ORDER</text>
+<text x="40.0" y="150.0" font-size="14" fill="#475569" font-weight="700" text-anchor="start">Index on email</text>
+<text x="300.0" y="150.0" font-size="14" fill="#475569" font-weight="700" text-anchor="start">Table</text>
+<rect x="40" y="164" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="130.0" y="189.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">ana@x.com  →  row 2</text>
+<line x1="224" y1="185" x2="294" y2="241" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="40" y="220" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="130.0" y="245.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">bo@x.com  →  row 1</text>
+<line x1="224" y1="241" x2="294" y2="185" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="40" y="276" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="130.0" y="301.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">cy@x.com  →  row 3</text>
+<line x1="224" y1="297" x2="294" y2="297" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="300" y="164" width="150" height="42" rx="6" fill="white" stroke="#7C3AED" stroke-width="1.6"/><text x="375.0" y="190.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 3   Bo</text>
+<rect x="300" y="220" width="150" height="42" rx="6" fill="white" stroke="#7C3AED" stroke-width="1.6"/><text x="375.0" y="246.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 7   Ana</text>
+<rect x="300" y="276" width="150" height="42" rx="6" fill="white" stroke="#7C3AED" stroke-width="1.6"/><text x="375.0" y="302.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 5   Cy</text>
+<text x="40.0" y="372.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Each index points to the place of the row.</text>
+<text x="40.0" y="396.0" font-size="14" fill="#475569" font-weight="400" text-anchor="start">A new row goes to any free place.</text>
+<text x="540.0" y="116.0" font-size="14" fill="#15803D" font-weight="800" text-anchor="start">CLUSTERED: ROWS IN KEY ORDER</text>
+<text x="540.0" y="150.0" font-size="14" fill="#475569" font-weight="700" text-anchor="start">Index on email</text>
+<text x="800.0" y="150.0" font-size="14" fill="#475569" font-weight="700" text-anchor="start">Table</text>
+<rect x="540" y="164" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="630.0" y="189.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">ana@x.com  →  id 7</text>
+<line x1="724" y1="185" x2="794" y2="297" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="540" y="220" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="630.0" y="245.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">bo@x.com  →  id 3</text>
+<line x1="724" y1="241" x2="794" y2="185" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="540" y="276" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/><text x="630.0" y="301.7" font-size="13" fill="#0F172A" font-weight="600" text-anchor="middle">cy@x.com  →  id 5</text>
+<line x1="724" y1="297" x2="794" y2="241" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-read)"/>
+<rect x="800" y="164" width="150" height="42" rx="6" fill="white" stroke="#15803D" stroke-width="1.6"/><text x="875.0" y="190.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 3   Bo</text>
+<rect x="800" y="220" width="150" height="42" rx="6" fill="white" stroke="#15803D" stroke-width="1.6"/><text x="875.0" y="246.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 5   Cy</text>
+<rect x="800" y="276" width="150" height="42" rx="6" fill="white" stroke="#15803D" stroke-width="1.6"/><text x="875.0" y="302.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="middle">id 7   Ana</text>
+<text x="540.0" y="372.0" font-size="14" fill="#0F172A" font-weight="600" text-anchor="start">Other indexes point to the key (id).</text>
+<text x="540.0" y="396.0" font-size="14" fill="#475569" font-weight="400" text-anchor="start">Only one clustered index for each table.</text>
+</svg>

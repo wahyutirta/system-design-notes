@@ -174,6 +174,7 @@ Polling: at the next poll, up to N seconds later, because the server already ans
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Hello Interview: Networking essentials](https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials)
 - [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)
 - [WHATWG HTML: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 - [MDN: EventSource (connection limit)](https://developer.mozilla.org/en-US/docs/Web/API/EventSource)

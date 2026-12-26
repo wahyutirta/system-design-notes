@@ -67,9 +67,24 @@ Copy the data to the place where the read needs it. This prevents the join.
 | Fast reads: no join. | A change needs many updates. Example: a user changes their name. |
 | | If one update fails, the copies do not agree. |
 
-**Use it when:** Reads are frequent, and the data rarely changes.
+**Use it when:** Reads are frequent, and the data rarely changes. Also count the copies that must change. See [How to decide on a copy](#how-to-decide-on-a-copy).
 
 **Another option:** Keep the normalized tables, and put the copy in a [cache](cache.md). The tables stay correct, and you can build the copy again. The cached copy can be stale for a short time.
+
+### How to decide on a copy
+
+Ask two questions: **How frequently does the data change? How many copies must change each time?**
+
+| Data | Decision | Why |
+|---|---|---|
+| Author name | Keep it in the User table, and [cache](cache.md) the user data. | Names change rarely, but one change must update all the tweets of that user. |
+| Order price | Save the price in the order. | If the product price changes later, the old order must not change. |
+| Like count | Save `like_count` in the Tweet table. | Each read gets the number, and does not count all the rows in the Like table. |
+
+**More about likes:**
+
+- The Like table is still necessary. It prevents a second like from the same user, with a [unique index](database-indexes.md#other-index-types) on `user_id` and `tweet_id`.
+- For a very popular tweet, add the likes [in batches](../patterns/02-scale-writes.md#step-4-batch-the-writes). Otherwise, all the likes change the same row.
 
 ## NoSQL: know your queries first
 
@@ -129,6 +144,7 @@ First examine the index. Then denormalize the fields that this page needs, or ke
 
 ## Sources
 
+- [Hello Interview: Data modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling)
 - [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html)
 - [Amazon DynamoDB: Core components (partition key and sort key)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
 - [Amazon DynamoDB: Transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html)

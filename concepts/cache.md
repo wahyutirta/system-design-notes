@@ -35,6 +35,12 @@ A request can pass through many cache layers. Each layer that has the data stops
 | Results that are expensive to compute (rankings, totals) | Data that users read only one time |
 | Data where a short delay of updates is acceptable | Data that changes on each read |
 
+**Example: is a cache necessary?** 10 million daily users × 20 reads = 200 million reads each day. This is approximately 2,300 reads/s on average.
+
+1. Calculate the peak. If it is 2 times the average, it is approximately 4,600 reads/s.
+2. Examine the [indexes](database-indexes.md) first. A query with a good index usually takes a few milliseconds.
+3. Add a cache only if the database cannot serve the peak, or if the reads are still too slow.
+
 ## Why?
 
 ### Why we need caching
@@ -97,6 +103,19 @@ These are the cache architectures. In each picture, compare who talks to the dat
 
 Arrow colors: blue is a read, orange is a write, purple is background work, and grey is a response.
 
+### Which patterns need an extra component?
+
+| Pattern | Who talks to the database | Extra component |
+|---|---|---|
+| Cache-aside, write-around | The app | No |
+| Read-through, write-through | The cache layer | Yes: a library or a service |
+| Write-behind, refresh-ahead | The cache layer or a background worker | Yes: a library, a service or your own worker |
+
+**Why?** A cache store, for example Redis, does not read or write your database by itself. Some other code must do it.
+
+- **A library:** Redisson runs in the app and keeps the data in Redis. It supports read-through, write-through and write-behind. You write the code that reads and writes your database.
+- **A service:** DynamoDB Accelerator (DAX) is a cache in front of DynamoDB. It supports read-through and write-through.
+
 ### Cache-aside (lazy load)
 
 ![Cache-aside (lazy load): the app reads the cache, then the database on a miss, then fills the cache](../images/caching/cache-aside.svg)
@@ -116,6 +135,8 @@ The app reads the cache first. If the key is not there, the app reads the databa
 
 The app reads only from the cache. If the key is not there, the cache loads it from the database and stores it.
 
+A [CDN](../patterns/01-scale-reads.md#step-5-add-a-cdn) operates in this way: on a miss, it gets the file from your server and keeps a copy.
+
 | Pros | Cons |
 |---|---|
 | Like cache-aside, but the cache does the loading. | You need a cache library or service that can read the database. Redis does not do this by itself. |
@@ -132,7 +153,7 @@ The cache refreshes hot keys before their TTL expires.
 | Pros | Cons |
 |---|---|
 | Hot keys are always in the cache. | The cache can refresh keys that nobody needs. |
-| This also prevents a cache stampede. |  |
+| This also prevents a cache stampede. | You need a library, a service or your own worker that reads the database. |
 
 **Use it when:** Hot keys that users read at a constant rate.
 
@@ -144,11 +165,12 @@ The app writes to the cache. The cache writes to the database in the same operat
 
 | Pros | Cons |
 |---|---|
-| The cache always has the latest data. | Writes are slower. |
+| The cache has the latest data, if all writes go through it and both writes succeed. | Writes are slower. |
 |  | The cache fills with data that nobody reads. |
 |  | The dual-write problem (see below). |
+|  | You need a library or a service that can write to the database. |
 
-**Use it when:** Reads must always get fresh data, and writes can be a little slower. Less common, and its edge cases are difficult.
+**Use it when:** Reads need fresh data, and writes can be a little slower. Less common, and its edge cases are difficult.
 
 ### Write-behind (write-back)
 
@@ -159,7 +181,7 @@ The app writes to the cache. A background worker writes to the database later, i
 | Pros | Cons |
 |---|---|
 | Writes are very fast. | If the cache fails before the worker writes to the database, the data is lost. |
-| Batches decrease the database load. |  |
+| Batches decrease the database load. | You need a library, a service or your own worker that writes to the database. |
 
 **Use it when:** The write rate is high, and some data loss is acceptable (view counts, metrics).
 
@@ -179,6 +201,7 @@ The app writes only to the database. The cache gets the data on the next read.
 
 When an app writes the same data to two systems (the cache and the database) without one transaction, one of the writes can fail. Then the copies are different.
 
+- Write-through has this problem too. Thus, it does not always give strong consistency.
 - In a distributed system, you cannot easily make the two writes atomic. Perfect consistency between the cache and the database is very difficult.
 - **Usual fix:** Write to the database first, then delete the cache key. If the delete fails, the TTL limits how long the stale value stays.
 - **Stronger fix:** Read the change log of the database (change data capture, for example with Debezium), and delete the cache keys from it. Then each committed change also invalidates the cache.
@@ -228,6 +251,7 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
   - Inside one app server: requests for the same key share one load from the database.
   - Across many app servers: the first request gets a short lock in the cache, for example `SET lock:post:42 1 NX PX 5000`. The other requests wait a short time and read the cache again, or they get the old value.
 - **Cache warming:** Refresh hot keys before they expire (refresh-ahead). Load the hot keys into the cache before a deployment or a big event.
+- **Probabilistic early expiration:** Before the TTL ends, a few random requests refresh the key. The chance increases when the end of the TTL is near. Thus, not all requests get a miss at the same time.
 - **Serve stale while you refresh:** Return the old value, and let one request refresh it in the background.
 - **TTL jitter:** Add a random part to each TTL. Then many keys do not expire at the same time.
 
@@ -257,6 +281,7 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 - **Copies of the key:** Store the value in N copies (`post:42#1` to `post:42#10`) on different nodes. Each read selects a random copy. Each update deletes all copies.
 - **Local cache:** Keep the hottest keys in the memory of each app server, with a short TTL.
 - **CDN:** For public content, let the CDN serve it.
+- **Rate limit:** If the traffic on one key is abuse, [limit the requests](api-design.md#rate-limiting) of each user or IP address.
 
 ### Cache failure
 
@@ -266,6 +291,8 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 
 - Run cache replicas, so a replica takes over.
 - Limit the requests to the database (rate limit or [circuit breaker](circuit-breakers.md)).
+- Keep a small fallback cache in the memory of each app server, for the hottest keys.
+- Use graceful degradation: show old data, or hide a part of the page. See [Circuit breakers: Fallbacks](circuit-breakers.md#fallbacks).
 - Warm the cache before you send traffic to it.
 
 ### Memory full
@@ -308,3 +335,6 @@ One key is always on one shard, so one node gets all the reads. Keep copies of t
 ## Sources
 
 - Video: [Caching in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=1NngTUYPdpI)
+- [Redisson documentation: Collections (read-through, write-through, write-behind)](https://redisson.pro/docs/data-and-services/collections/)
+- [Amazon DynamoDB Accelerator (DAX): How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html)
+- [Cloudflare: Sometimes I cache (probabilistic early refresh)](https://blog.cloudflare.com/sometimes-i-cache/)

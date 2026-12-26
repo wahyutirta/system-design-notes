@@ -42,10 +42,12 @@ Say the index when you write the [data model](data-modeling.md). For each main q
 | Query | Index type |
 |---|---|
 | `=`, `<`, `>`, `BETWEEN`, `ORDER BY`, prefix `LIKE 'abc%'` | [B-tree](#b-tree-index) (the usual default) |
+| The same queries, with very many writes | [LSM tree](#lsm-tree) |
 | `=` only, in memory | [Hash index](#hash-index) |
 | Near a point, or inside an area | [Geospatial index](#geospatial-index) |
 | Documents that contain some words | [Inverted index](#inverted-index) |
 | Any part of a text (`'%abc%'`), or a name with typos | [Trigram index](#trigram-index) |
+| Only some rows, the result of a function, analytics, logs, similar items | [Other index types](#other-index-types) |
 
 ### B-tree index
 
@@ -55,7 +57,7 @@ A balanced, sorted tree of pages. Each page holds many sorted keys, often hundre
 
 1. Read the root page. Compare the search key with the keys in the page, and follow the pointer for its range.
 2. Do the same on each level, until you reach a leaf page.
-3. The leaf holds the key and a pointer to the row. In some databases, the leaf holds the row itself.
+3. The leaf holds the key and a pointer to the row. In some databases, the leaf holds the row itself. See [Heap or clustered storage](#heap-or-clustered-storage).
 
 Each page holds many keys, so the tree is shallow. With 500 keys in each page, 3 levels hold 125 million keys. A lookup reads only 3 or 4 pages, and the top pages are usually already in memory.
 
@@ -67,6 +69,26 @@ The leaves are sorted and linked. Thus, a range query finds the first key, and t
 | The usual default in relational databases | Each write must also update the tree. See [The cost: slower writes](#the-cost-slower-writes). |
 
 **Use it when:** Almost always. It is the default index for most queries.
+
+### LSM tree
+
+![LSM tree: a write goes to a log and to a sorted table in memory; full tables become sorted files on disk; compaction merges the files; a read looks in memory first, and then in the files](../images/concepts/idx-lsm.svg)
+
+An LSM tree (log-structured merge tree) is the main alternative to a B-tree. It does not change old pages on disk. It only adds new data.
+
+1. **Write:** Add the change to a log on disk, and put it in a sorted table in memory. The log protects the data from a crash.
+2. **Flush:** When the table in memory is full, write it to disk as one sorted file. This file never changes.
+3. **Compaction:** In the background, merge the small files into larger files, and remove the old versions.
+4. **Read:** Look in memory first, and then in the files. A **Bloom filter** for each file tells that a key is definitely not there, so the read skips that file.
+
+| Pros | Cons |
+|---|---|
+| Fast writes: it adds data in large blocks, and does not change random pages. | A read can need to look in many files. |
+| Sorted files, so range queries are possible. | Compaction uses CPU and disk in the background. If it is too slow, reads become slower. |
+
+**Use it when:** The system has very many writes: messages, events, metrics, logs. Examples: Cassandra, RocksDB.
+
+**B-tree or LSM tree?** Use a B-tree for most systems, and when reads are more important. Use an LSM tree when one B-tree database cannot accept all the writes. You usually select it with the database, not for each table. See [02. Scale writes](../patterns/02-scale-writes.md).
 
 ### Hash index
 
@@ -160,6 +182,13 @@ Split each document into words. For each word, keep the list of documents that c
 
 **Use it when:** Full-text search: search posts, products or messages by words.
 
+#### External search engine
+
+Use a search engine, for example Elasticsearch or OpenSearch, for full-text search with ranking when the database is not sufficient.
+
+- **It is a second copy of the data.** The database stays the source, and the search results can be stale for a short time.
+- **Send the changes to it with [change data capture](cache.md#the-dual-write-problem).** Do not write to the two systems from the app, because one write can fail.
+
 ### Trigram index
 
 ![Trigram index: jonathan and jonatan share 6 trigrams; for '%nath%', the index finds rows 1 and 3](../images/concepts/idx-trigram.svg)
@@ -175,6 +204,33 @@ Split the text into all its pieces of 3 characters (**trigrams**). Then keep an 
 | Finds similar spellings | A search text with fewer than 3 characters gives no full trigram, so the index helps little. |
 
 **Use it when:** Search by part of a name, an email or a product code, or search with typos.
+
+### Other index types
+
+| Index | What it does | Example query | Use it when |
+|---|---|---|---|
+| Unique | Prevents duplicate values. | `INSERT INTO users (email) VALUES ('ana@x.com')` fails the second time. | A value must occur one time only: one account for each email. |
+| Partial | Indexes only some rows, so it is small and makes fewer writes. | `WHERE status = 'pending'` | The queries always need the same small part of the table, for example the open orders. |
+| Expression | Indexes the result of a function. | `WHERE lower(email) = 'ana@x.com'` | The query uses a function on the column. |
+| Bitmap | Keeps one list of bits for each value. | `WHERE region = 'west' AND channel = 'web'` | Analytics with few writes, on columns with few different values. |
+| Block range | Stores the minimum and maximum of each group of pages, and skips the groups that cannot match. | `WHERE created_at > '2026-12-01'` | Very large tables in time order, for example logs. |
+| Vector | Finds the most similar items. The result is approximate. | "The 10 products most similar to this one" | Semantic search and recommendations. |
+
+Not all databases have all these types.
+
+## Heap or clustered storage
+
+This tells how the table itself is stored.
+
+![Heap or clustered: in a heap, the rows have no order and each index points to a row; with a clustered index, the rows are in key order and other indexes point to the key](../images/concepts/idx-heap-clustered.svg)
+
+| | Heap | Clustered index |
+|---|---|---|
+| Order of the rows | No order | The order of the key |
+| How many for each table | One heap, with many indexes | Only one, because the rows can have only one order |
+| What the other indexes point to | The place of the row | The key of the clustered index |
+| Good for | Fast inserts | Reads by the key, and ranges of the key |
+| Example | PostgreSQL | SQL Server, when the table has a clustered index |
 
 ## The cost: slower writes
 
@@ -222,7 +278,7 @@ A composite index is one index on several columns, for example `(user_id, create
 |---|---|
 | Index the columns that your queries filter, join or sort on. | An index helps only the queries that use its columns. |
 | **Covering index:** add all the columns that a query reads to the index. | The database answers from the index only, without the data pages. |
-| Do not index a column with few different values, for example a `true`/`false` column. | The index still points to half of the rows, so a full table scan can be faster. |
+| Do not index a column with few different values, for example a `true`/`false` column. | The index still points to half of the rows, so a full table scan can be faster. Exceptions: a partial index on a rare value, and a bitmap index for analytics. |
 | Do not add indexes that no query uses. | Each insert, update and delete must also update each index, and each index uses storage. |
 
 ## Check yourself
@@ -283,3 +339,10 @@ Each insert also writes 1 entry in each of the 5 indexes, so the database does 6
 - [MySQL documentation: Multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)
 - [MySQL documentation: Creating spatial indexes](https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html)
 - [SQLite documentation: The R*Tree module](https://www.sqlite.org/rtree.html)
+- PostgreSQL documentation: [Unique indexes](https://www.postgresql.org/docs/current/indexes-unique.html), [Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html), [Indexes on expressions](https://www.postgresql.org/docs/current/indexes-expressional.html), [BRIN (block range)](https://www.postgresql.org/docs/current/brin.html), [Heap and index-only scans](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)
+- [Oracle documentation: Indexes (bitmap)](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html)
+- [Microsoft SQL Server documentation: Clustered and nonclustered indexes](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described)
+- [Apache Cassandra documentation: Storage engine](https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html) and [Bloom filters](https://cassandra.apache.org/doc/latest/cassandra/managing/operating/bloom_filters.html)
+- [RocksDB overview](https://github.com/facebook/rocksdb/wiki/RocksDB-Overview)
+- [pgvector: Vector search for PostgreSQL](https://github.com/pgvector/pgvector)
+- [Elastic documentation: Near real-time search](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search)

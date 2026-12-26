@@ -45,7 +45,7 @@ Core entities are the main things in the system, for example User and Tweet. The
 |---|---|
 | Users can post tweets. | **User**, **Tweet** |
 | Users can follow other users. | **Follow** |
-| Users can view tweets from the users that they follow. | Uses Tweet and Follow. Is the feed also an entity? See the [open questions](../PROGRESS.md#open-questions). |
+| Users can view tweets from the users that they follow. | Uses Tweet and Follow. The feed is not a core entity, because the system can build it again from these two. |
 
 **Follow** comes from a verb, but it is an entity. It is the relation between two users: the follower and the followee. The system must store it.
 

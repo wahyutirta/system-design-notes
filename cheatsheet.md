@@ -50,6 +50,11 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - For collaborative editing: [last write wins](concepts/real-time-collaboration.md) for separate fields, OT for online text with a central server, CRDT for offline or peer-to-peer.
 - Do not put blobs in the database.
 - Start with a relational database and a [normalized model](concepts/data-modeling.md). Denormalize only the slow, frequent reads.
+- Copy data only when it changes rarely, or when only a few copies must change. See [How to decide on a copy](concepts/data-modeling.md#how-to-decide-on-a-copy).
+- Add an [index](concepts/database-indexes.md) first. Add a [cache](concepts/cache.md) only when a number shows that it is necessary.
+- Cache-aside and write-around need no extra component. The other [caching patterns](concepts/cache.md#which-patterns-need-an-extra-component) need a library, a service or a worker.
+- A B-tree is the default. For very many writes, select a database with an [LSM tree](concepts/database-indexes.md#lsm-tree), for example Cassandra. The cost: a read can look in many files.
+- For full-text search with ranking, use a [search engine](concepts/database-indexes.md#external-search-engine). It is a second copy, so it can be stale.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 
 ## Questions to ask the interviewer

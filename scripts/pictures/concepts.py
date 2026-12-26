@@ -2118,6 +2118,63 @@ def partition_sort_key():
                 "\n".join(out), h=490)
 
 
+def lsm_tree():
+    out = [text(40, 118, "IN MEMORY", 13, C["muted"], 800), text(116, 258, "ON DISK", 13, C["muted"], 800),
+           f'<line x1="40" y1="232" x2="960" y2="232" stroke="{C["line"]}" stroke-width="2" stroke-dasharray="6 5"/>']
+    out.append(_cell(40, 142, 110, 56, "Write", "#FFF7ED", C["write"], C["write"], 16, 800, 12))
+    out.append(_cell(270, 142, 220, 56, "Sorted table", "#FFF7ED", C["write"], C["ink"], 16, 700, 12))
+    out.append(_cell(850, 142, 110, 56, "Read", "#EFF6FF", C["read"], C["read"], 16, 800, 12))
+    out.append(_cell(40, 300, 110, 56, "Log", "#FFF7ED", C["write"], C["ink"], 16, 700, 12))
+    for i in range(3):
+        out.append(_cell(270 + i * 76, 300, 68, 56, f"File {i + 1}", "#F5F3FF", C["async"], C["ink"], 14, 700, 8))
+    out.append(_cell(620, 300, 170, 56, "One larger file", "#F5F3FF", C["async"], C["ink"], 15, 700, 8))
+    out.append(_line(95, 202, 95, 292, "write"))
+    out.append(_line(154, 170, 262, 170, "write"))
+    out.append(_line(380, 202, 380, 292, "async"))
+    out.append(_line(494, 328, 612, 328, "async"))
+    out.append(_line(846, 162, 498, 162, "read"))
+    out.append(_line(905, 202, 798, 300, "read"))
+    for x, y, n, c in ((95, 218, 1, "write"), (208, 170, 1, "write"), (380, 250, 2, "async"), (553, 328, 3, "async"),
+                       (672, 162, 4, "read"), (852, 251, 4, "read")):
+        out.append(num_badge(x, y, n, C[c]))
+    out.append(text(672, 142, "first", 13, C["read"], 700, "middle"))
+    out.append(text(872, 270, "then the files", 13, C["read"], 700))
+    for i, (n, c, s) in enumerate(((1, "write", "Write to the log and to memory. The write is complete."),
+                                   (2, "async", "When memory is full, save it as one sorted file."),
+                                   (3, "async", "Compaction merges the files and removes old versions."),
+                                   (4, "read", "Read memory first, then the files. A Bloom filter skips files."))):
+        x, y = 52 + (i % 2) * 470, 408 + (i // 2) * 34
+        out.append(num_badge(x, y - 5, n, C[c], r=11))
+        out.append(text(x + 20, y, s, 14, C["ink"]))
+    return page("LSM tree: fast writes", "Do not change old pages on disk. Add new sorted files, and merge them later.",
+                "\n".join(out), h=470)
+
+
+def heap_clustered():
+    out = [f'<line x1="500" y1="100" x2="500" y2="430" stroke="{C["line"]}" stroke-width="2"/>']
+    idx = (("ana@x.com", 7), ("bo@x.com", 3), ("cy@x.com", 5))
+    for x0, title, rows, clustered in ((40, "HEAP: ROWS HAVE NO ORDER", ((3, "Bo"), (7, "Ana"), (5, "Cy")), False),
+                                       (540, "CLUSTERED: ROWS IN KEY ORDER", ((3, "Bo"), (5, "Cy"), (7, "Ana")), True)):
+        out.append(text(x0, 116, title, 14, C["good"] if clustered else C["async"], 800))
+        out.append(text(x0, 150, "Index on email", 14, C["muted"], 700))
+        out.append(text(x0 + 260, 150, "Table", 14, C["muted"], 700))
+        for i, (mail, uid) in enumerate(idx):
+            y = 164 + i * 56
+            place = next(k for k, r in enumerate(rows) if r[0] == uid)
+            label = f"{mail}  →  {'id ' + str(uid) if clustered else 'row ' + str(place + 1)}"
+            out.append(_cell(x0, y, 180, 42, label, "#EFF6FF", C["read"], C["ink"], 13, 600))
+            out.append(_line(x0 + 184, y + 21, x0 + 254, 164 + place * 56 + 21, "read", 2))
+        for i, (uid, name) in enumerate(rows):
+            out.append(_cell(x0 + 260, 164 + i * 56, 150, 42, f"id {uid}   {name}", "white",
+                             C["good"] if clustered else C["async"], C["ink"], 14, 600))
+        a, b = (("Other indexes point to the key (id).", "Only one clustered index for each table.") if clustered else
+                ("Each index points to the place of the row.", "A new row goes to any free place."))
+        out.append(text(x0, 372, a, 14, C["ink"], 600))
+        out.append(text(x0, 396, b, 14, C["muted"]))
+    return page("Heap or clustered storage", "A heap keeps the rows in no order. A clustered index keeps the table itself in key order.",
+                "\n".join(out), h=430)
+
+
 PICTURES = {
     "learning-path.svg": learning_path,
     "delivery-framework.svg": delivery_framework,
@@ -2193,6 +2250,8 @@ PICTURES = {
     "idx-quadtree-split.svg": idx_quadtree_split,
     "idx-composite.svg": idx_composite,
     "idx-write-cost.svg": idx_write_cost,
+    "idx-heap-clustered.svg": heap_clustered,
+    "idx-lsm.svg": lsm_tree,
     "http-request-response.svg": http_request_response,
     "http-realtime-overview.svg": http_realtime_overview,
     "tls-where.svg": tls_where,

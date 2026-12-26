@@ -87,7 +87,7 @@ For the picture of each method, the shard key rules, hot spots, cross-shard quer
 
 ## Also know
 
-- **Write-optimized databases:** Databases with an LSM tree (log-structured merge tree), for example Cassandra, can accept more writes than a usual relational database. An LSM tree first writes to memory and to an append-only log. Later, it writes sorted files to disk in large blocks. Sequential writes are much faster than the random writes of a B-tree. The cost: a read can need to look in many files.
+- **Write-optimized databases:** Databases with an LSM tree (log-structured merge tree), for example Cassandra, can accept more writes than a usual relational database. An LSM tree first writes to memory and to an append-only log. Later, it writes sorted files to disk in large blocks. Sequential writes are much faster than the random writes of a B-tree. The cost: a read can need to look in many files. See [LSM tree](../concepts/database-indexes.md#lsm-tree).
 - **Resharding:** When you add shards, you must move data. [Consistent hashing](../concepts/consistent-hashing.md) decreases the quantity of data that moves. See [Sharding: Add shards](../concepts/sharding.md#add-shards-rebalancing).
 
 ## Interview tip

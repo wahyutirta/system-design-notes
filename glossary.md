@@ -20,7 +20,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [B-tree index](concepts/database-indexes.md#b-tree-index) | A sorted tree of pages that finds a row in O(log n) time. It also serves ranges and sorting. |
 | [Backpressure](concepts/message-queues.md#backpressure-producers-faster-than-consumers) | A system slows down or rejects new work when it is full, so that it does not overload. |
 | Batching | The system collects many operations and sends them as one operation. |
+| [Bitmap index](concepts/database-indexes.md#other-index-types) | An index with one list of bits for each value. It is good for analytics on columns with few different values. |
 | Blob | A large binary object, for example a video or an image. |
+| [Block range index (BRIN)](concepts/database-indexes.md#other-index-types) | An index that stores the minimum and maximum of each group of pages. It is good for very large tables in time order. |
+| [Bloom filter](concepts/database-indexes.md#lsm-tree) | A small structure in memory that tells that a key is definitely not in a file, or that it is probably there. |
 | Broker | The server that holds message queues or topics. |
 | [Bulkhead](concepts/threads-and-workers.md#concurrency-problems) | A separate pool of threads or connections for each downstream service, so that one slow service cannot use all resources. |
 | Cache | Fast storage, usually in memory, that holds a copy of data that users read frequently. |
@@ -37,6 +40,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Certificate (TLS)](concepts/https.md#what-it-is) | A file that holds a domain name and a public key, signed by a certificate authority. The server shows it to prove its identity. |
 | [Change data capture (CDC)](concepts/cache.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
 | [Circuit breaker](concepts/circuit-breakers.md) | A component that stops all requests to a service that fails again and again, and tests it again after a wait time. |
+| [Clustered index](concepts/database-indexes.md#heap-or-clustered-storage) | An index that keeps the table itself in the order of the key. Each table can have only one. |
+| [Compaction (LSM tree)](concepts/database-indexes.md#lsm-tree) | Background work that merges sorted files into larger files, and removes the old versions. |
 | Compensation | A step that undoes a previous step in a saga. |
 | [Competing consumers](concepts/message-queues.md#multiple-consumers) | Many consumers read from one queue, and each message goes to one of them. |
 | [Compliance](concepts/requirements.md#security-and-compliance) | The system obeys the laws and standards that apply to its data, for example GDPR. |
@@ -85,6 +90,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Exchange (RabbitMQ)](technologies/rabbitmq.md#main-parts) | A component that gets messages from producers and routes them to queues. |
 | Expiration | The cache removes a key because its TTL is complete. |
 | [Exponential backoff](concepts/retries.md#how-long-to-wait-between-retries) | Each wait before a retry is longer than the previous wait, for example 1 s, 2 s, 4 s. |
+| [Expression index](concepts/database-indexes.md#other-index-types) | An index on the result of a function, for example `lower(email)`. |
 | [Failover](concepts/replication.md#failover) | A replica becomes the new primary when the primary fails. |
 | [Fallback](concepts/circuit-breakers.md#fallbacks) | What the caller does when a call fails or the circuit breaker is open, for example it shows cached data. |
 | [Fan-out](concepts/fan-out.md) | One action or job causes many smaller operations or jobs. |
@@ -96,6 +102,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Full table scan](concepts/database-indexes.md#what-it-is) | The database reads every page of a table to find the matching rows. |
 | [Functional requirement](concepts/requirements.md) | What a user can do with the system. |
 | [Geohash](patterns/08-proximity-search.md#geospatial-index-types) | A string that encodes a latitude and a longitude. Near points usually have the same prefix. |
+| [Graceful degradation](concepts/cache.md#cache-failure) | When a part fails, the system still works with less: it shows old data, or hides a part of the page. |
 | [GraphQL](concepts/rpc.md#rpc-or-rest) | An API style where the client sends one query that names the exact fields it needs. |
 | [gRPC](technologies/grpc.md) | An RPC framework that sends Protocol Buffers on HTTP/2, and generates typed clients in many languages. |
 | [Hash index](concepts/database-indexes.md#hash-index) | An index that maps hash(key) to the row. Equality only: no ranges and no sorting. |
@@ -104,6 +111,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Hash-based sharding](concepts/sharding.md#hash-based-sharding) | A hash of the shard key selects the shard, for example `hash(key) mod N`. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
+| [Heap (table storage)](concepts/database-indexes.md#heap-or-clustered-storage) | Table storage where the rows have no order. Each index points to the place of the row. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
 | [High availability](concepts/requirements.md#consistency-or-availability) | The system operates almost all the time, for example 99.9% of the time. |
 | [High-level design](concepts/high-level-design.md) | A simple drawing of the components and the data flow that makes each API endpoint work. |
@@ -141,7 +149,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Long polling](patterns/06-real-time-updates.md#long-polling) | The server holds a request open until new data comes or a timeout occurs. |
 | [LRM (least recently modified)](concepts/redis-eviction.md) | An eviction method that removes the key that users wrote longest ago. |
 | [LRU (least recently used)](concepts/cache.md#eviction-policies) | An eviction method that removes the key that users read or wrote longest ago. |
-| [LSM tree (log-structured merge tree)](patterns/02-scale-writes.md#also-know) | A storage structure that writes to memory and a log first, and later writes sorted files to disk. Fast writes. |
+| [LSM tree (log-structured merge tree)](concepts/database-indexes.md#lsm-tree) | A storage structure that writes to memory and a log first, and later writes sorted files to disk. Fast writes. |
 | [Message group (SQS FIFO)](technologies/sqs.md#standard-and-fifo-queues) | Messages with the same MessageGroupId. SQS keeps them in sequence. |
 | [Message queue](concepts/message-queues.md) | A component that holds messages between producers and consumers. |
 | [Min-heap](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that always gives the smallest item first. Use it to keep the top N items. |
@@ -165,6 +173,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [PACELC](concepts/cap-and-pacelc.md#pacelc-a-better-model-for-replication-lag) | An extension of CAP. When the network is good, a system must select latency or consistency. |
 | [Page](concepts/database-indexes.md#what-it-is) | A fixed-size block of a database file, for example 8 KB. The database reads and writes whole pages. |
 | [Page split](concepts/database-indexes.md#the-cost-slower-writes) | A B-tree divides a full page into 2 pages when a new entry does not fit. This adds writes. |
+| [Partial index](concepts/database-indexes.md#other-index-types) | An index on only some rows, for example only the orders with the status "pending". |
 | [Partition key](concepts/message-queues.md#partitions-and-ordering) | The value that selects the topic partition for a message. Messages with the same key stay in sequence. |
 | [Partition key (database)](concepts/data-modeling.md#nosql-know-your-queries-first) | The part of a NoSQL key that selects where an item is stored. It does the same job as a shard key. |
 | [Patching (Temporal)](technologies/temporal.md#old-rule-or-new-rule) | A code branch that lets running workflows keep the old code path while new workflows take the new code path. |
@@ -177,6 +186,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Presence](concepts/real-time-collaboration.md#in-an-interview-design-google-docs) | Live information about other users, for example their cursors. Usually not stored. |
 | [Presigned URL](patterns/04-large-blobs.md) | A URL that gives permission for one type of operation on one object in object storage, until it expires. Anyone who has it can use it. |
 | Primary | The database node that accepts writes. |
+| [Probabilistic early expiration](concepts/cache.md#cache-stampede) | A few random requests refresh a key before its TTL ends, so that not all requests get a miss at the same time. |
 | [Process](concepts/threads-and-workers.md#process-thread-and-coroutine) | A running program with its own memory. |
 | Producer | A process that sends messages to a queue or a topic. |
 | [Protocol Buffers (protobuf)](technologies/grpc.md) | A binary message format with a schema. gRPC uses it by default. Each field has a number that must never change. |
@@ -219,6 +229,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [RPC (remote procedure call)](concepts/rpc.md) | Call a function on a different server as if it was local. |
 | [Saga](patterns/03-contention.md#saga) | A sequence of local transactions. Compensation steps undo the previous steps if a step fails. |
 | [Scatter-gather](concepts/sharding.md#cross-shard-operations) | The system sends a query to all shards and merges the results. |
+| [Search engine](concepts/database-indexes.md#external-search-engine) | A separate system for full-text search with ranking, for example Elasticsearch. It holds a second copy of the data. |
 | [Session](concepts/api-design.md#session-or-jwt) | Data about a login that the server stores. The client sends only the session ID. |
 | [Shard](concepts/sharding.md) | A part of the data that one server holds. |
 | [Shard key](concepts/sharding.md#choose-a-shard-key) | The column that decides which shard holds a row. |
@@ -252,6 +263,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |
 | [UDP](concepts/load-balancing.md#what-l4-and-l7-mean) | A transport protocol with less delay than TCP, but data can be lost. |
 | [Under-fetching](concepts/api-design.md#select-a-protocol) | A response has too little data, so the client must send more requests. |
+| [Unique index](concepts/database-indexes.md#other-index-types) | An index that prevents duplicate values. |
+| [Vector index](concepts/database-indexes.md#other-index-types) | An index that finds the most similar items. The result is approximate. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
 | [Virtual node](concepts/consistent-hashing.md#virtual-nodes) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |

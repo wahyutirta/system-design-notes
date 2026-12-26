@@ -172,6 +172,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Amazon Dynamo paper (SOSP 2007)](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) | Consistent hashing |
 | [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | Consistent hashing |
 | [PostgreSQL documentation: Index types](https://www.postgresql.org/docs/current/indexes-types.html) | Database indexes |
+| [PostgreSQL documentation: Indexes](https://www.postgresql.org/docs/current/indexes.html) (unique, partial, expression, block range, index-only scans) | Database indexes |
 | [PostgreSQL documentation: pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) | Database indexes |
 | [MySQL documentation: Multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) | Database indexes |
 | [MySQL documentation: Creating spatial indexes](https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html) | Database indexes |
@@ -190,6 +191,17 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html) | Data modeling |
 | [Amazon DynamoDB developer guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) | Data modeling |
 | [Apache Cassandra: RDBMS design compared with Cassandra](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) | Data modeling |
+| [Hello Interview: Data modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling) | Data modeling |
+| [Hello Interview: Networking essentials](https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials) | Load balancing, 06 |
+| [Redisson documentation](https://redisson.pro/docs/data-and-services/collections/) | Caching |
+| [Amazon DynamoDB Accelerator (DAX)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html) | Caching |
+| [Cloudflare: Sometimes I cache](https://blog.cloudflare.com/sometimes-i-cache/) | Caching |
+| [Oracle documentation: Indexes](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html) | Database indexes |
+| [Microsoft SQL Server documentation: Clustered and nonclustered indexes](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described) | Database indexes |
+| [Apache Cassandra documentation: Storage engine](https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html) | Database indexes |
+| [RocksDB overview](https://github.com/facebook/rocksdb/wiki/RocksDB-Overview) | Database indexes |
+| [pgvector](https://github.com/pgvector/pgvector) | Database indexes |
+| [Elastic documentation: Near real-time search](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search) | Database indexes |
 | [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519) | API design |
 | [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) | API design |
 | [RFC 6585: Status code 429](https://www.rfc-editor.org/rfc/rfc6585) | API design |

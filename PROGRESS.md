@@ -2,8 +2,8 @@
 
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
-Last update: 2026-12-25  
-Current topic: Core concepts ([data modeling](concepts/data-modeling.md)), with Twitter as the example
+Last update: 2026-12-26  
+Current topic: Core concepts ([database indexes](concepts/database-indexes.md) and [caching](concepts/cache.md)), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -26,6 +26,13 @@ Current topic: Core concepts ([data modeling](concepts/data-modeling.md)), with 
   - [x] [Relational or NoSQL](concepts/data-modeling.md#relational-or-nosql)
   - [x] [Normalize or denormalize](concepts/data-modeling.md#normalize-or-denormalize)
   - [x] [Partition key and sort key](concepts/data-modeling.md#nosql-know-your-queries-first)
+- [x] Core concepts: [database indexes](concepts/database-indexes.md)
+  - [x] [Index types](concepts/database-indexes.md#index-types), and [other index types](concepts/database-indexes.md#other-index-types)
+  - [ ] [LSM tree](concepts/database-indexes.md#lsm-tree)
+  - [x] [Heap or clustered storage](concepts/database-indexes.md#heap-or-clustered-storage)
+- [x] Core concepts: [caching](concepts/cache.md)
+  - [x] [Caching patterns](concepts/cache.md#patterns), and [which ones need an extra component](concepts/cache.md#which-patterns-need-an-extra-component)
+  - [x] [Problems and fixes](concepts/cache.md#problems-and-fixes)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 
@@ -49,8 +56,10 @@ Current topic: Core concepts ([data modeling](concepts/data-modeling.md)), with 
 - Use a relational database as the default. Change only for a clear reason.
 - Start with a normalized model. Denormalize only the slow, frequent reads, and tell the trade-off.
 - With NoSQL, know the queries first. The partition key selects the place, and the sort key gives the order.
+- The feed is not a core entity. We can build it again from Tweet and Follow.
+- After the user sees "Posted", a queue and workers change the feeds.
+- Add an index first. Add a cache only when a number shows that it is necessary.
+- Copy data only when it changes rarely, or when only a few copies must change.
 
 ## Open questions
-- Is the feed a core entity, or can we build it from User, Tweet and Follow?
 - Do we add a Video entity, or put a video_url in Tweet?
-- With fan-out on write, which component changes the feeds after the user sees "Posted"?
