@@ -59,7 +59,7 @@ Current topic: Core concepts ([database indexes](concepts/database-indexes.md) a
 - The feed is not a core entity. We can build it again from Tweet and Follow.
 - After the user sees "Posted", a queue and workers change the feeds.
 - Add an index first. Add a cache only when a number shows that it is necessary.
-- Copy data only when it changes rarely, or when only a few copies must change.
+- Copy data only when the total update work is small: how often it changes × how many copies.
 
 ## Open questions
 - Do we add a Video entity, or put a video_url in Tweet?
