@@ -2118,6 +2118,26 @@ def partition_sort_key():
                 "\n".join(out), h=490)
 
 
+def partitioning_or_sharding():
+    def server(x, y, w, h, name):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>'
+                + text(x + 16, y + 24, name, 13, C["muted"], 800))
+    order = (("order", 80), ("date", 130))
+    out = [text(40, 118, "Horizontal partitioning", 17, C["ink"], 800), text(40, 140, "Split the rows", 14, C["muted"]),
+           server(40, 156, 280, 300, "ONE SERVER"),
+           _db_table(75, 216, "Part 2025", order, (("1", "2025-03-14"), ("2", "2025-11-02")), C["read"]),
+           _db_table(75, 346, "Part 2026", order, (("3", "2026-01-20"), ("4", "2026-08-09")), C["read"]),
+           text(360, 118, "Vertical partitioning", 17, C["ink"], 800), text(360, 140, "Split the columns", 14, C["muted"]),
+           server(360, 156, 280, 300, "ONE SERVER"),
+           _db_table(395, 216, "Part 1: short columns", (("user", 80), ("name", 130)), (("7", "Ani"), ("8", "Budi")), C["read"]),
+           _db_table(395, 346, "Part 2: long column", (("user", 80), ("biography", 130)), (("7", "Long text"), ("8", "Long text")), C["read"]),
+           text(680, 118, "Sharding", 17, C["ink"], 800), text(680, 140, "Split the rows across servers", 14, C["muted"]),
+           server(680, 156, 280, 142, "SERVER A"), server(680, 314, 280, 142, "SERVER B"),
+           _db_table(715, 190, "", (("user", 80), ("name", 130)), (("7", "Ani"), ("8", "Budi")), C["read"]),
+           _db_table(715, 348, "", (("user", 80), ("name", 130)), (("1000001", "Citra"), ("1000002", "Dewi")), C["read"])]
+    return page("Partitioning or sharding?", "Is the data on one server, or on many servers?", "\n".join(out), h=480)
+
+
 def lsm_tree():
     out = [text(40, 118, "IN MEMORY", 13, C["muted"], 800), text(116, 258, "ON DISK", 13, C["muted"], 800),
            f'<line x1="40" y1="232" x2="960" y2="232" stroke="{C["line"]}" stroke-width="2" stroke-dasharray="6 5"/>']
@@ -2186,6 +2206,7 @@ PICTURES = {
     "normalized.svg": normalized,
     "denormalized.svg": denormalized,
     "partition-sort-key.svg": partition_sort_key,
+    "partitioning-or-sharding.svg": partitioning_or_sharding,
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
     "cache-stampede-lock.svg": stampede_lock,

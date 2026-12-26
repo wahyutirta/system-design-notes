@@ -88,9 +88,11 @@ Different answers give different trade-offs between fast reads, fast writes, fre
 
 1. **Identify the bottleneck.** Use numbers: reads per second, database CPU, latency. "The database gets 50,000 reads each second for the same posts."
 2. **Decide what to cache.** Name the key and the value, for example key `post:{id}` and value "the post as JSON". Estimate the memory: number of items × size of each item. Set the TTL from how old the data can be.
-3. **Choose the cache architecture.** Say where (Redis, a local cache or a CDN) and which pattern. Cache-aside is the default.
+3. **Choose the cache architecture.** Say where (Redis, a local cache or a CDN) and which pattern. Cache-aside is the default. Start with the external cache. Mention the in-process cache only after it, for very hot data.
 4. **Set the eviction policy.** See [Eviction policies](#eviction-policies). LRU is the default. Use LFU when a small set of items is always popular.
-5. **Address the downsides.** Tell how you handle stale data, a cache stampede, hot keys and a cache failure. See [Problems and fixes](#problems-and-fixes).
+5. **Address the downsides.** Tell only the 1 or 2 problems that are important for this design, and how you handle them. Examples: stale data, a cache stampede, hot keys or a cache failure. See [Problems and fixes](#problems-and-fixes).
+
+**At staff level:** Skip the basic problems. Discuss the ones that are not easy to see, for example the [dual-write problem](#the-dual-write-problem).
 
 **Example answer:** "Reads are 100 times more than writes, so I add Redis with cache-aside. The key is `post:{id}`, with a TTL of 5 minutes. On each update, I delete the key. The eviction policy is LRU. For hot posts, I use request coalescing."
 
@@ -243,11 +245,13 @@ For the Redis policies and settings, see [Redis expiration and eviction](redis-e
 
 ### Cache stampede
 
+Another name is **thundering herd**.
+
 **Problem:** A hot key expires. Many requests get a cache miss at the same time, and all of them go to the database. The database can become overloaded.
 
 **Fixes:**
 
-- **Request coalescing:** Only one request rebuilds the key. The other requests wait for that result.
+- **Request coalescing** (another name is **single flight**): Only one request rebuilds the key. The other requests wait for that result.
   - Inside one app server: requests for the same key share one load from the database.
   - Across many app servers: the first request gets a short lock in the cache, for example `SET lock:post:42 1 NX PX 5000`. The other requests wait a short time and read the cache again, or they get the old value.
 - **Cache warming:** Refresh hot keys before they expire (refresh-ahead). Load the hot keys into the cache before a deployment or a big event.

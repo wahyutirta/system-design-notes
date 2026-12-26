@@ -12,6 +12,21 @@ Sharding splits one large database into many smaller databases. Each small datab
 
 **Sharding is not replication.** [Replication](replication.md) copies all the data to more servers. Sharding divides the data. Most systems use both: each shard has its own replicas.
 
+### Partitioning or sharding?
+
+![Partitioning or sharding: horizontal partitioning splits the rows in one server, vertical partitioning splits the columns in one server, and sharding splits the rows across servers](../images/concepts/partitioning-or-sharding.svg)
+
+Partitioning splits a table inside one database server. Sharding splits the data across many servers.
+
+| Term | What it splits | Example |
+|---|---|---|
+| Horizontal partitioning | The rows, in one server | One part for each year of orders |
+| Vertical partitioning | The columns, in one server | A long biography in a separate part, away from the name and the email |
+| Sharding | The rows, across many servers | Users 1 to 1,000,000 on server A, and the next users on server B |
+
+- Vertical partitioning is not vertical scaling. Vertical scaling means a larger server.
+- Many engineers use "partitioning" and "sharding" for the same thing. In an interview, say if the data is on one server or on many.
+
 ## Why?
 
 - **Without it:** One server holds all the data. At some point, a bigger server is too expensive or not available. Queries become slow, backups take hours, and the disk I/O or the CPU is always full.
@@ -37,6 +52,16 @@ Bring it up in the deep dive about scale. Justify it with a number. Do not shard
 | Symptoms on one server | Queries are slow even with good [indexes](database-indexes.md). Backups and restores take too long. The disk I/O or the CPU is saturated. |
 
 ![When to shard: try indexes and a bigger server first; shard for storage or writes; for reads, use replicas and a cache first](../images/concepts/when-to-shard.svg)
+
+**Do not shard too early.** Say the number first, and then decide. These limits are approximate. They depend on the server, the row size and the queries.
+
+| Example | Decision |
+|---|---|
+| 10,000 writes/s and 100 GB | Usually one good server is sufficient. |
+| 500 million users × 5 KB = 2.5 TB on disk | One server can hold it. With 10 times more data (25 TB), plan for shards. |
+| 50,000 writes/s | One primary will probably have problems, so consider shards. |
+
+These sizes are on disk. Data that must stay in memory needs shards much earlier. See [Capacity estimation](capacity-estimation.md).
 
 ## How to introduce it?
 
@@ -85,6 +110,8 @@ Each shard holds a range of keys, for example user IDs 1 to 1,000,000.
 | Simple to understand and to split: divide one range into two. | The ranges can become unequal, so you must split and move them. |
 
 **Use it when:** Range queries are frequent, and the key does not always increase. Example: MongoDB ranged sharding.
+
+**Example: a multi-tenant system.** Many companies use the same system, and each company has its own range of keys. The users of a company read only that range, so their queries go to one shard. The risk: one very large company can overload its shard.
 
 ### Hash-based sharding
 
@@ -152,8 +179,9 @@ The data grows, so you add shards. Then some data must move.
 | Fix | How it works | Cost |
 |---|---|---|
 | Compound shard key | Add a second column to the key, for example `user_id` and `month`. | A read of all the data of that user asks many shards. |
-| Key suffix | Add a suffix to the hot key: `user7_0` to `user7_9`. The data spreads across 10 shards. | A read must get all 10 parts and merge them. |
+| Key suffix (key salting) | Add a suffix to the hot key: `user7_0` to `user7_9`. The data spreads across 10 shards. | A read must get all 10 parts and merge them. |
 | Dedicated shard | Give the hot key its own shard on a bigger server. Use a small directory for the hot keys, and [consistent hashing](consistent-hashing.md) for all other keys. | You must find the hot keys, and keep the directory up to date. |
+| Shard splitting | Split one hot shard into two. Some databases do this automatically, for example DynamoDB. | It helps when many busy keys share a shard. It does not help when one row gets all the traffic. |
 | Cache | For hot reads, put a [cache](cache.md#hot-keys) in front of the shard. | Stale data. It does not help hot writes. |
 
 ![Hot keys: the router looks up the hot-key directory first and sends user 7 to the celebrity shard; all other keys use consistent hashing](../images/concepts/hot-key-hybrid.svg)
@@ -164,7 +192,11 @@ The data grows, so you add shards. Then some data must move.
 
 ![Cross-shard query: a query with the shard key goes to one shard; a query without it goes to all shards, and the router merges the results](../images/concepts/scatter-gather.svg)
 
-Scatter-gather is slow. It waits for the slowest shard, and it becomes slower with each new shard.
+Scatter-gather is slow, because it waits for the slowest shard. With 64 shards:
+
+- One query makes 64 times the requests, so all the shards have more work.
+- The requests run at the same time. Thus, the latency is that of the slowest shard, not 64 times the latency.
+- With more shards, the chance that one of them is slow is higher.
 
 | Fix | How it works | Trade-off |
 |---|---|---|
@@ -202,8 +234,9 @@ For more on sagas and compensation, see [07. Multi-step processes](../patterns/0
 
 | Method | Examples |
 |---|---|
-| Range | MongoDB ranged sharding |
-| Hash | MongoDB hashed sharding |
+| Range | MongoDB ranged sharding. Google Spanner: it splits the key range automatically, by size and by load. |
+| Hash | MongoDB hashed sharding. Citus, an extension for PostgreSQL: each shard has a range of hash values. |
+| Range of a calculated ID | Vitess, for MySQL: it calculates an ID from the shard key, with a method that you select. Each shard has a range of these IDs. |
 | Consistent hashing | Cassandra (a token ring, with virtual nodes) |
 | Directory | A lookup table that you build yourself, in a small replicated database |
 
@@ -254,3 +287,8 @@ Use a saga: deduct $5 from Bob, then add $5 to Alice. If the second step fails, 
 - Video: [Sharding in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=L521gizea4s)
 - [MongoDB documentation: Sharding](https://www.mongodb.com/docs/manual/sharding/)
 - [Apache Cassandra documentation: Dynamo (consistent hashing and virtual nodes)](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)
+- [Vitess documentation: Sharding](https://vitess.io/docs/24.0/reference/features/sharding/)
+- [Citus documentation: Concepts](https://docs.citusdata.com/en/stable/get_started/concepts.html)
+- [Google Spanner documentation: Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model)
+- [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali): a hot shard splits automatically.
+- [Hello Interview: Sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding)

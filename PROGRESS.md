@@ -3,7 +3,7 @@
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
 Last update: 2026-12-26  
-Current topic: Core concepts ([database indexes](concepts/database-indexes.md) and [caching](concepts/cache.md)), with Twitter as the example
+Current topic: Core concepts ([sharding](concepts/sharding.md), [consistent hashing](concepts/consistent-hashing.md) and the [CAP theorem](concepts/cap-and-pacelc.md)), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -33,6 +33,13 @@ Current topic: Core concepts ([database indexes](concepts/database-indexes.md) a
 - [x] Core concepts: [caching](concepts/cache.md)
   - [x] [Caching patterns](concepts/cache.md#patterns), and [which ones need an extra component](concepts/cache.md#which-patterns-need-an-extra-component)
   - [x] [Problems and fixes](concepts/cache.md#problems-and-fixes)
+- [x] Core concepts: [sharding](concepts/sharding.md)
+  - [x] [Choose a shard key](concepts/sharding.md#choose-a-shard-key)
+  - [x] [Distribution methods](concepts/sharding.md#distribution-methods)
+  - [x] [Hot spots](concepts/sharding.md#hot-spots)
+- [x] Core concepts: [consistent hashing](concepts/consistent-hashing.md)
+- [x] Core concepts: [CAP theorem](concepts/cap-and-pacelc.md)
+  - [x] [Consistency levels](concepts/cap-and-pacelc.md#consistency-levels)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 
@@ -60,6 +67,11 @@ Current topic: Core concepts ([database indexes](concepts/database-indexes.md) a
 - After the user sees "Posted", a queue and workers change the feeds.
 - Add an index first. Add a cache only when a number shows that it is necessary.
 - Copy data only when the total update work is small: how often it changes × how many copies.
+- Shard only when a number shows that one server is not sufficient.
+- A good shard key has high cardinality, an equal distribution, and agrees with the main query.
+- From 4 to 5 shards, modulo moves approximately 80% of the data. Consistent hashing moves approximately 20%.
+- Consistent hashing makes the data equal, not the traffic. A hot key needs salting, copies or a dedicated shard.
+- During a network partition, select an error (consistency) or old data (availability).
 
 ## Open questions
 - Do we add a Video entity, or put a video_url in Tweet?

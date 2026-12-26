@@ -162,7 +162,7 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Google SRE book: Handling overload](https://sre.google/sre-book/handling-overload/) | Retries |
 | [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) | Circuit breakers |
 | [Envoy: Circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) | Circuit breakers |
-| [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication, Consistent hashing |
+| [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali) | Replication, Consistent hashing, Sharding |
 | [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) | Replication, 03 |
 | [Amazon S3: Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) | 04 |
 | Video: [Sharding in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=L521gizea4s) | Sharding |
@@ -170,7 +170,15 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [Apache Cassandra documentation: Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) | Sharding, Consistent hashing |
 | Video: [Consistent Hashing: Easy Explanation for System Design Interviews](https://www.youtube.com/watch?v=vccwdhfqIrI) | Consistent hashing |
 | [Amazon Dynamo paper (SOSP 2007)](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) | Consistent hashing |
-| [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | Consistent hashing |
+| [Redis Cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | Consistent hashing, CAP and PACELC |
+| [Vitess documentation: Sharding](https://vitess.io/docs/24.0/reference/features/sharding/) | Sharding |
+| [Citus documentation: Concepts](https://docs.citusdata.com/en/stable/get_started/concepts.html) | Sharding |
+| [Google Spanner documentation: Schema and data model](https://docs.cloud.google.com/spanner/docs/schema-and-data-model) | Sharding |
+| [Hello Interview: Sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding) | Sharding |
+| [Hello Interview: Consistent hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing) | Consistent hashing |
+| [Hello Interview: CAP theorem](https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem) | CAP and PACELC |
+| [Amazon DynamoDB documentation: Read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) | CAP and PACELC |
+| [Werner Vogels: Eventually consistent](https://www.allthingsdistributed.com/2008/12/eventually_consistent.html) | CAP and PACELC |
 | [PostgreSQL documentation: Index types](https://www.postgresql.org/docs/current/indexes-types.html) | Database indexes |
 | [PostgreSQL documentation: Indexes](https://www.postgresql.org/docs/current/indexes.html) (unique, partial, expression, block range, index-only scans) | Database indexes |
 | [PostgreSQL documentation: pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) | Database indexes |

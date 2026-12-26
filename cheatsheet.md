@@ -37,13 +37,15 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Get the current user from the auth token, not from the request body. See [API design](concepts/api-design.md#security-who-is-the-current-user).
 - A [session](concepts/api-design.md#session-or-jwt) is easy to cancel, but the server must store it. A JWT needs no lookup, but use a short expiry time and a refresh token.
 - [Distance adds delay](patterns/01-scale-reads.md#users-far-from-your-servers): New York to London is 60 to 80 ms for each round trip. Use a CDN or a region near the users.
-- Select consistency or availability for each feature, not for the full system.
+- Select consistency or availability for each feature, not for the full system. A safe answer is eventual consistency. Select strong consistency for money, inventory and limited bookings.
+- A strong read alone does not prevent a double booking. [Check and change](patterns/03-contention.md#conditional-write) the seat in one step.
 - Each retry needs an [idempotent](concepts/idempotency.md) operation, with a key that stays the same for each retry.
 - Retry only temporary errors. Fail immediately on permanent errors.
 - With a queue, say: at-least-once delivery, an idempotent consumer, a partition key for order, and a [DLQ](concepts/message-queues.md#dead-letter-queue-dlq) for poison messages.
 - A queue absorbs short peaks. It cannot fix a consumer that is too slow for the average load.
 - Keep contended data on one shard.
 - Shard only when a number shows it: storage, or writes more than one primary can take. Select a [shard key](concepts/sharding.md#choose-a-shard-key) with many values, an equal spread, and the main query in it. Use consistent hashing by default.
+- [Consistent hashing](concepts/consistent-hashing.md) makes the data equal, not the traffic. A [hot key](concepts/sharding.md#hot-spots) needs salting, copies or a dedicated shard.
 - A [load balancer](concepts/load-balancing.md) scales the app tier, not the database. For the database, use replicas, a cache or shards.
 - Use an L7 load balancer for HTTP APIs (routing by path, balance for each request). Use L4 for non-HTTP traffic, TLS passthrough or extreme throughput.
 - [REST](concepts/rest.md) for the public API, [gRPC](technologies/grpc.md) between internal services. Paginate lists with a cursor. Set a deadline on each RPC call.

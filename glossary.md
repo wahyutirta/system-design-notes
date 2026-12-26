@@ -36,6 +36,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Capacity estimation](concepts/capacity-estimation.md) | Quick, approximate math about the load and the size of the data, to make a design decision. |
 | [Cardinality](concepts/sharding.md#choose-a-shard-key) | The number of distinct values in a column. A good shard key has a high cardinality. |
 | [Cascading failure](concepts/circuit-breakers.md#why) | A failure in one service makes its callers fail too, and the failure spreads up the call chain. |
+| [Causal consistency](concepts/cap-and-pacelc.md#consistency-levels) | Related events have the correct order for all users. Example: a reply never shows before its post. |
 | CDN (content delivery network) | Servers in many locations that serve static content from a location near the user. |
 | [Certificate (TLS)](concepts/https.md#what-it-is) | A file that holds a domain name and a public key, signed by a certificate authority. The server shows it to prove its identity. |
 | [Change data capture (CDC)](concepts/cache.md#the-dual-write-problem) | Read the change log of a database to react to each committed change, for example to delete cache keys. |
@@ -116,6 +117,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [High availability](concepts/requirements.md#consistency-or-availability) | The system operates almost all the time, for example 99.9% of the time. |
 | [High-level design](concepts/high-level-design.md) | A simple drawing of the components and the data flow that makes each API endpoint work. |
 | [Hit ratio](concepts/cache.md#what-it-is) | The number of cache hits divided by all reads. A higher hit ratio means fewer requests to the source. |
+| [Horizontal partitioning](concepts/sharding.md#partitioning-or-sharding) | Split the rows of a table into parts, inside one database server. |
 | Horizontal scaling | Add more servers, not a larger server. |
 | [Hot key](concepts/cache.md#hot-keys) | One key that gets many more requests than other keys. |
 | [Hot partition](concepts/message-queues.md#partitions-and-ordering) | One topic partition that gets much more traffic than the others, usually because of one popular key. |
@@ -135,6 +137,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Join](concepts/data-modeling.md#normalization) | A query that combines rows from two or more tables. |
 | [JWT (JSON Web Token)](concepts/api-design.md#session-or-jwt) | A signed token with the user ID and an expiry time. The server checks the signature, and does not need a lookup. |
 | [Keep-alive](concepts/http.md#http-versions) | The connection stays open after a response, so the next request does not need a new handshake. |
+| [Key salting](concepts/sharding.md#hot-spots) | Add a suffix to a hot key, so that its data spreads across many shards. Also called a key suffix. |
 | [L4 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that routes by IP address and port. It does not read the request content. |
 | [L7 load balancer](concepts/load-balancing.md#l4-and-l7-load-balancers) | A load balancer that reads the HTTP request, and can route by path, header or cookie. |
 | [Last write wins (LWW)](concepts/real-time-collaboration.md#last-write-wins) | When two writes conflict, the system keeps the last one and drops the other. |
@@ -155,6 +158,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Min-heap](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that always gives the smallest item first. Use it to keep the top N items. |
 | [Monotonic reads](concepts/replication.md#problems-from-replication-lag) | A user never sees older data after newer data. |
 | [mTLS (mutual TLS)](concepts/https.md#where-tls-ends) | TLS where the client also shows a certificate. Services use it to know which service calls them. |
+| [Multi-tenant](concepts/sharding.md#range-based-sharding) | Many customers (tenants), for example companies, use the same system. Each one sees only its own data. |
 | [Multipart upload](patterns/04-large-blobs.md#large-files-multipart-upload) | The client divides a large file into parts and uploads the parts in parallel. |
 | [Multiplexing (HTTP/2)](concepts/http.md#http-versions) | Many requests and responses share one connection at the same time. |
 | Network partition | A network failure that stops some nodes from communicating with other nodes. |
@@ -233,8 +237,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Session](concepts/api-design.md#session-or-jwt) | Data about a login that the server stores. The client sends only the session ID. |
 | [Shard](concepts/sharding.md) | A part of the data that one server holds. |
 | [Shard key](concepts/sharding.md#choose-a-shard-key) | The column that decides which shard holds a row. |
+| [Shard splitting](concepts/sharding.md#hot-spots) | Split one hot or large shard into two shards. Some databases do this automatically. |
 | [Sharding](concepts/sharding.md) | Splitting one database into many smaller databases (shards), each on its own server. |
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
+| [Single flight](concepts/cache.md#cache-stampede) | Another name for request coalescing. |
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
 | [Sort key](concepts/data-modeling.md#nosql-know-your-queries-first) | The part of a NoSQL key that sorts the items with the same partition key. |
@@ -252,6 +258,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Thread](concepts/threads-and-workers.md#process-thread-and-coroutine) | A unit of execution inside a process. Threads of one process share its memory. |
 | [Thread pool](concepts/threads-and-workers.md#thread-pool) | A fixed set of threads that a program uses again and again for many jobs. |
 | Throughput | The number of operations that a system does each second. |
+| [Thundering herd](concepts/cache.md#cache-stampede) | Another name for a cache stampede. |
 | [TLS (Transport Layer Security)](concepts/https.md) | The protocol that encrypts a connection and proves the server identity. HTTPS uses it. |
 | [TLS passthrough](concepts/https.md#where-tls-ends) | A load balancer sends the encrypted traffic to the server without decrypting it. |
 | [TLS termination](concepts/https.md#where-tls-ends) | A load balancer decrypts the TLS traffic, so that it can read the requests. |
@@ -267,6 +274,8 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Vector index](concepts/database-indexes.md#other-index-types) | An index that finds the most similar items. The result is approximate. |
 | [Versioned key](concepts/cache.md#stale-data-cache-consistency) | A cache key that includes a version number. A write increases the version, so nobody reads the old key again. |
 | [Versioned URL](patterns/01-scale-reads.md#step-5-add-a-cdn) | A file URL that includes a version or a hash, for example `app.3f9a1c.js`. A new version gets a new URL. |
+| [Vertical partitioning](concepts/sharding.md#partitioning-or-sharding) | Split the columns of a table into parts, inside one database server. Not the same as vertical scaling. |
+| Vertical scaling | Use a larger server, not more servers. |
 | [Virtual node](concepts/consistent-hashing.md#virtual-nodes) | One of many positions of a server on a consistent hashing ring. It spreads the keys more equally. |
 | [Visibility timeout (SQS)](technologies/sqs.md#visibility-timeout-the-ack) | The time that SQS hides a received message from other consumers. |
 | [WebSocket](patterns/06-real-time-updates.md#websocket) | A persistent, two-way connection between a client and a server. |

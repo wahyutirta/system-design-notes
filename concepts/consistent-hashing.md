@@ -50,6 +50,11 @@ Bring it up when you design one component that scales across many nodes, and the
 
 You do not need a deep explanation for a simple design with one database. Mention it only when the number of nodes can change.
 
+**How much detail?**
+
+- **In most interviews:** Only say that the database does it: it spreads the keys, and moves them when a node joins or leaves. Example: "Cassandra uses consistent hashing, so a new node moves only a small part of the data."
+- **If you must design a distributed database, cache or [message broker](message-queues.md) from scratch:** Explain the details: the ring, a new node, a failed node and virtual nodes.
+
 ## How to introduce it?
 
 1. **Start with `hash(key) mod N`,** and say its problem: a change of N moves almost all keys.
@@ -102,6 +107,8 @@ Put each server on the ring many times, for example 100 positions for each serve
 To keep copies, store each key on the next R different servers clockwise, not only on the first one. Example: with R = 3, the key goes to its owner and to the next 2 different servers. If the owner fails, the next server already has the key. With virtual nodes, skip positions of a server that already has a copy.
 
 ## Limits
+
+Virtual nodes make the data approximately equal on each server, but not the traffic.
 
 | Limit | What to do |
 |---|---|
@@ -177,4 +184,5 @@ No. One key always goes to one server. Use copies of the key, a key suffix, a de
 - [Amazon Dynamo paper (SOSP 2007)](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
 - [Apache Cassandra documentation: Dynamo (consistent hashing and virtual nodes)](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)
 - [Redis Cluster specification: hash slots](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+- [Hello Interview: Consistent hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing)
 - [Amazon DynamoDB paper (USENIX ATC 2022)](https://www.usenix.org/conference/atc22/presentation/elhemali)
