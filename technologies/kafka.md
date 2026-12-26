@@ -122,6 +122,13 @@ Share groups are a new group type (KIP-932) for queue-style work.
 - A consumer can reset its offset and read old messages again (replay).
 - **Log compaction:** For some topics, Kafka can keep only the latest message for each key.
 
+## Partition limits
+
+- **Older guideline (2018, with ZooKeeper):** up to 4,000 partitions for each broker, and 200,000 for each cluster.
+- **New versions use KRaft, not ZooKeeper,** and can have more. Confluent tested a cluster with 2 million partitions.
+
+For the approximate limits of other components, see [Numbers to know](../concepts/numbers-to-know.md).
+
 ## Failed messages
 
 Consumer groups do not have a built-in [DLQ](../concepts/message-queues.md#dead-letter-queue-dlq). A consumer cannot skip a message without committing past it. Thus, one poison message can block its partition.
@@ -183,3 +190,5 @@ Add partitions (some keys move to a different partition), or use share groups. S
 - [Queues for Kafka: preview release notes (Kafka 4.1)](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/364349960/Queues+for+Kafka+KIP-932+-+Preview+Release+Notes)
 - [Thoughtworks Technology Radar: Kafka share groups](https://www.thoughtworks.com/en-ca/radar/platforms/kafka-share-groups)
 - [Confluent: Queues for Apache Kafka is here](https://confluent.io/blog/kafka-queue-semantics-share-consumer-ga/)
+- [Apache Kafka blog: More partitions in one cluster (2018)](https://blogsarchive.apache.org/kafka/entry/apache-kafka-supports-more-partitions)
+- [Confluent documentation: KRaft overview](https://docs.confluent.io/platform/current/kafka-metadata/kraft.html)

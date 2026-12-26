@@ -27,7 +27,7 @@ Capacity estimation is quick, approximate math about the load and the size of th
 1. **Skip the estimates at the start, and say so.** "I will calculate during the design, if a number can change a decision."
 2. **Ask the design question first.** "Does this data fit in the memory of one server?"
 3. **Say your assumptions,** and round the numbers.
-4. **End with a decision.** "It is 1 GB, so one server is sufficient."
+4. **End with a decision.** "It is 1 GB, so one server is sufficient." For the limits of one server, see [Numbers to know](numbers-to-know.md).
 
 **The downside:** Math uses interview time. Storage, daily active users (DAU) and queries per second (QPS) with no decision show only that you are good at math.
 
@@ -107,6 +107,7 @@ The heap holds the current top 10. You must quickly find the smallest of them, b
 ## Related
 
 - [Requirements](requirements.md): the load of the tweet app, in tweets each second.
+- [Numbers to know](numbers-to-know.md): the limits of one server.
 - [Sharding](sharding.md), [Message queues](message-queues.md)
 - [02. Scale writes](../patterns/02-scale-writes.md): an estimate for a ride app.
 - [Sample problem: design YouTube](../problems/youtube.md): an estimate that selects a CDN.

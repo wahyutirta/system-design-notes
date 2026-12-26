@@ -2118,6 +2118,26 @@ def partition_sort_key():
                 "\n".join(out), h=490)
 
 
+def latency_numbers():
+    rows = (("Read from memory", "100 ns", 2, C["good"]), ("Read from an SSD", "100 µs", 5, C["read"]),
+            ("Network in one data center", "0.5 to 2 ms", 6, C["read"]), ("Call to a service or a database", "1 to 10 ms", 6.6, C["read"]),
+            ("Network between regions", "50 to 150 ms", 8, C["bad"]))
+    x0, step = 330, 70  # each step is 10 times slower
+    out = []
+    for d, label in ((2, "100 ns"), (3, "1 µs"), (4, "10 µs"), (5, "100 µs"), (6, "1 ms"), (7, "10 ms"), (8, "100 ms")):
+        x = x0 + (d - 1) * step
+        out.append(f'<line x1="{x}" y1="128" x2="{x}" y2="372" stroke="{C["line"]}" stroke-width="1.5"/>')
+        out.append(text(x, 118, label, 13, C["muted"], 700, "middle"))
+    for i, (name, value, d, color) in enumerate(rows):
+        y = 140 + i * 46
+        end = x0 + (d - 1) * step
+        out.append(text(40, y + 21, name, 15, C["ink"], 700))
+        out.append(f'<rect x="{x0}" y="{y}" width="{end - x0:g}" height="32" rx="6" fill="{color}"/>')
+        out.append(text(end + 12, y + 21, value, 15, color, 800, halo=True))
+    return page("Latency: from memory to a different region", "Each vertical line is 10 times slower than the line before it. All values are approximate.",
+                "\n".join(out), h=396)
+
+
 def partitioning_or_sharding():
     def server(x, y, w, h, name):
         return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>'
@@ -2207,6 +2227,7 @@ PICTURES = {
     "denormalized.svg": denormalized,
     "partition-sort-key.svg": partition_sort_key,
     "partitioning-or-sharding.svg": partitioning_or_sharding,
+    "latency-numbers.svg": latency_numbers,
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
     "cache-stampede-lock.svg": stampede_lock,

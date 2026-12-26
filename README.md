@@ -58,6 +58,7 @@ All the notes, by type. Use this list to find one topic.
 | [Delivery framework](concepts/delivery-framework.md) | All problems |
 | [Requirements](concepts/requirements.md) | All problems |
 | [Capacity estimation](concepts/capacity-estimation.md) | All problems, 02 |
+| [Numbers to know](concepts/numbers-to-know.md) | All problems, Capacity estimation, Sharding, Caching, Message queues |
 | [Core entities](concepts/core-entities.md) | All problems, API design |
 | [API design](concepts/api-design.md) | All problems |
 | [Data modeling](concepts/data-modeling.md) | All problems, 01, Sharding |
@@ -195,6 +196,14 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [gRPC documentation](https://grpc.io/docs/) | RPC, gRPC |
 | [Protocol Buffers: proto3 language guide](https://protobuf.dev/programming-guides/proto3/) | gRPC |
 | [Hello Interview: Delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) | Delivery framework, Requirements, Capacity estimation, Core entities, API design, High-level design |
+| [Hello Interview: Numbers to know](https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know) | Numbers to know |
+| [Latency numbers every programmer should know](https://gist.github.com/jboner/2841832) | Numbers to know |
+| [Redis documentation: Benchmarks](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/) | Numbers to know |
+| [EDB: pgbench benchmark of PostgreSQL 12](https://www.enterprisedb.com/blog/pgbench-performance-benchmark-postgresql-12-and-edb-advanced-server-12) | Numbers to know |
+| [Amazon RDS documentation: Storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html) | Numbers to know |
+| [LinkedIn: Kafka benchmark](https://engineering.linkedin.com/kafka/benchmarking-apache-kafka-2-million-writes-second-three-cheap-machines) | Numbers to know |
+| [Apache Kafka blog: More partitions in one cluster](https://blogsarchive.apache.org/kafka/entry/apache-kafka-supports-more-partitions) | Kafka |
+| [Confluent documentation: KRaft overview](https://docs.confluent.io/platform/current/kafka-metadata/kraft.html) | Kafka |
 | [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) | Capacity estimation |
 | [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html) | Data modeling |
 | [Amazon DynamoDB developer guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) | Data modeling |

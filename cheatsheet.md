@@ -59,6 +59,20 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - For full-text search with ranking, use a [search engine](concepts/database-indexes.md#external-search-engine). It is a second copy, so it can be stale.
 - If a task is complete in less than approximately 1 second, keep it synchronous.
 
+## Numbers to know
+
+These are rough limits for one good server. A number near a limit is a sign to examine the problem, not an order to shard. See [Numbers to know](concepts/numbers-to-know.md).
+
+| What | Approximate number |
+|---|---|
+| Read from memory, and from an SSD | 100 ns, and 100 µs (1,000 times slower) |
+| Network in one data center, and between regions | 0.5 to 2 ms, and 50 to 150 ms |
+| Cache | 100,000 operations/s |
+| Database | 50,000 TPS, and 64 TiB. Examine it at 10,000 writes/s. |
+| App server | 100,000 connections. Examine it at 70% CPU. |
+| Message queue | 1 million small messages/s for each broker |
+| Number of servers | requests/s ÷ maximum of one server ÷ 0.7 |
+
 ## Questions to ask the interviewer
 
 - How many users, and how many requests each second?
@@ -73,6 +87,7 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - [Delivery framework](concepts/delivery-framework.md): Agree on the problem, make a simple design that works, and then make it better.
 - [Requirements](concepts/requirements.md): First agree on what the system does and how well it must do it. Then design only that.
 - [Capacity estimation](concepts/capacity-estimation.md): Calculate only when the result can change the design.
+- [Numbers to know](concepts/numbers-to-know.md): One modern server can do much more than you think. Add a component only when a number is near its limit.
 - [Core entities](concepts/core-entities.md): Name the main things of the system first. Then build the API and the database around them.
 - [API design](concepts/api-design.md): Write one endpoint for each thing that a user can do. Then design the system behind it.
 - [Data modeling](concepts/data-modeling.md): Store each fact one time. Make a copy only when a frequent read is too slow.

@@ -303,6 +303,8 @@ Another name is **thundering herd**.
 
 The cache has no more space. Set a memory limit and an eviction policy. See [Eviction policies](#eviction-policies).
 
+If the hit ratio also falls, the cache is too small (cache churn). See [Numbers to know: Cache](numbers-to-know.md#cache).
+
 ## Check yourself
 
 <details>

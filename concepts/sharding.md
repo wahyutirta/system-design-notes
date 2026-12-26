@@ -61,7 +61,7 @@ Bring it up in the deep dive about scale. Justify it with a number. Do not shard
 | 500 million users × 5 KB = 2.5 TB on disk | One server can hold it. With 10 times more data (25 TB), plan for shards. |
 | 50,000 writes/s | One primary will probably have problems, so consider shards. |
 
-These sizes are on disk. Data that must stay in memory needs shards much earlier. See [Capacity estimation](capacity-estimation.md).
+These sizes are on disk. Data that must stay in memory needs shards much earlier. See [Capacity estimation](capacity-estimation.md). For the limits of other components, see [Numbers to know](numbers-to-know.md).
 
 ## How to introduce it?
 

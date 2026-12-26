@@ -27,6 +27,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | Broker | The server that holds message queues or topics. |
 | [Bulkhead](concepts/threads-and-workers.md#concurrency-problems) | A separate pool of threads or connections for each downstream service, so that one slow service cannot use all resources. |
 | Cache | Fast storage, usually in memory, that holds a copy of data that users read frequently. |
+| [Cache churn (thrashing)](concepts/numbers-to-know.md#cache) | The cache is too small, so it removes items that users need again soon. The hit ratio falls. |
 | [Cache hit](concepts/cache.md#what-it-is) | The data is in the cache, so the app does not read the slow source. |
 | [Cache miss](concepts/cache.md#what-it-is) | The data is not in the cache. The app reads the slow source, and usually puts a copy in the cache. |
 | [Cache stampede](concepts/cache.md#cache-stampede) | A hot key expires, and many requests go to the database at the same time. |
@@ -111,6 +112,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Hash slot](concepts/consistent-hashing.md#other-methods-with-the-same-goal) | One of a fixed number of slots, for example `hash(key) mod 16384`. A table maps each slot to a server. |
 | [Hash-based sharding](concepts/sharding.md#hash-based-sharding) | A hash of the shard key selects the shard, for example `hash(key) mod N`. |
 | [Head-of-line blocking](concepts/message-queues.md#dead-letter-queue-dlq) | One message that cannot be processed stops all the messages behind it. |
+| [Headroom](concepts/numbers-to-know.md#example-how-many-servers) | Another name for spare capacity. |
 | [Health check](concepts/load-balancing.md#health-checks) | A test that a load balancer uses to find servers that cannot serve requests. |
 | [Heap (table storage)](concepts/database-indexes.md#heap-or-clustered-storage) | Table storage where the rows have no order. Each index points to the place of the row. |
 | Heartbeat | A message that a long activity or job sends regularly to show that it continues to operate. |
@@ -242,8 +244,10 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Share group (Kafka)](technologies/kafka.md#share-groups-queues-for-kafka) | A group type where many consumers can read from the same partition. It does not keep order. |
 | [Single flight](concepts/cache.md#cache-stampede) | Another name for request coalescing. |
 | [Single point of failure](concepts/load-balancing.md#the-load-balancer-must-not-be-a-single-point-of-failure) | One component that stops the full system when it fails. |
+| [SLA (service level agreement)](concepts/numbers-to-know.md#app-server) | The level of service that you promise, for example a maximum response time. |
 | [Slot](technologies/temporal.md#workers-and-threads) | The capacity of a worker to run one task at a time. |
 | [Sort key](concepts/data-modeling.md#nosql-know-your-queries-first) | The part of a NoSQL key that sorts the items with the same partition key. |
+| [Spare capacity](concepts/numbers-to-know.md#example-how-many-servers) | The part of a server that you do not use in normal operation, so that it can absorb a peak. |
 | [Split brain](concepts/replication.md#prevent-split-brain) | Two nodes think that they are the primary, and both accept writes. |
 | [SSE (server-sent events)](patterns/06-real-time-updates.md#sse-server-sent-events) | The server sends events to the client on one HTTP connection, in one direction. |
 | [Stack](concepts/capacity-estimation.md#the-order-selects-the-data-structure) | A data structure that gives the newest item first (LIFO). Example: "undo" in an editor. |
@@ -265,6 +269,7 @@ The meaning of each technical name in these notes. The list is in alphabetical s
 | [Tombstone](concepts/real-time-collaboration.md#solution-2-crdt-conflict-free-replicated-data-type) | A marker that shows that an item is deleted. The item stays in the structure, because other copies can still refer to it. |
 | Topic | A named stream of messages that producers write to and consumers read from. |
 | [Topic partition](concepts/message-queues.md#partitions-and-ordering) | A part of a topic. Each partition is an ordered log. Not the same as a shard or a network partition. |
+| [TPS (transactions per second)](concepts/numbers-to-know.md#what-one-component-can-do) | The number of database transactions that are complete each second. One transaction can hold many reads and writes. |
 | [Trigram](concepts/database-indexes.md#trigram-index) | A piece of 3 characters of a text. A trigram index finds any part of a text, and similar spellings. |
 | TTL (time to live) | The time after which a key or a lock expires. |
 | [Two-phase commit (2PC)](patterns/03-contention.md#two-phase-commit-2pc) | A protocol where a coordinator makes all participants commit, or makes all participants abort. |

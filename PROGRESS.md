@@ -3,7 +3,7 @@
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
 Last update: 2026-12-26  
-Current topic: Core concepts ([sharding](concepts/sharding.md), [consistent hashing](concepts/consistent-hashing.md) and the [CAP theorem](concepts/cap-and-pacelc.md)), with Twitter as the example
+Current topic: Core concepts ([numbers to know](concepts/numbers-to-know.md)), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -40,6 +40,7 @@ Current topic: Core concepts ([sharding](concepts/sharding.md), [consistent hash
 - [x] Core concepts: [consistent hashing](concepts/consistent-hashing.md)
 - [x] Core concepts: [CAP theorem](concepts/cap-and-pacelc.md)
   - [x] [Consistency levels](concepts/cap-and-pacelc.md#consistency-levels)
+- [x] Core concepts: [numbers to know](concepts/numbers-to-know.md)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 
@@ -72,6 +73,8 @@ Current topic: Core concepts ([sharding](concepts/sharding.md), [consistent hash
 - From 4 to 5 shards, modulo moves approximately 80% of the data. Consistent hashing moves approximately 20%.
 - Consistent hashing makes the data equal, not the traffic. A hot key needs salting, copies or a dedicated shard.
 - During a network partition, select an error (consistency) or old data (availability).
+- Calculate the number of servers with spare capacity: requests / capacity of one server / 0.7.
+- A scale trigger is a sign to examine the problem, not an order to shard.
 
 ## Open questions
 - Do we add a Video entity, or put a video_url in Tweet?

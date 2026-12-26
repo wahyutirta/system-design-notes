@@ -150,7 +150,7 @@ You can combine the two. Each service is one subscriber group, and inside each g
 
 ## Partitions and ordering
 
-**Scale:** One queue on one server has a throughput limit. To scale horizontally, divide a topic into partitions on different brokers. In this note, "partition" means a part of a topic, not a network partition.
+**Scale:** One queue on one server has a throughput limit (see [Numbers to know](numbers-to-know.md#what-one-component-can-do)). To scale horizontally, divide a topic into partitions on different brokers. In this note, "partition" means a part of a topic, not a network partition.
 
 **Ordering:**
 
