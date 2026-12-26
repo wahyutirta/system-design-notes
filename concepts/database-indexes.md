@@ -188,6 +188,7 @@ Use a search engine, for example Elasticsearch or OpenSearch, for full-text sear
 
 - **It is a second copy of the data.** The database stays the source, and the search results can be stale for a short time.
 - **Send the changes to it with [change data capture](cache.md#the-dual-write-problem).** Do not write to the two systems from the app, because one write can fail.
+- **More:** For typos, word forms and scale, see [Search](search.md).
 
 ### Trigram index
 

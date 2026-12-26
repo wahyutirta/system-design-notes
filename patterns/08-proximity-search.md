@@ -20,6 +20,14 @@ A usual [B-tree index](../concepts/database-indexes.md#b-tree-index) can filter 
 
 If the dataset is small, a simple query with a latitude/longitude bounding box can be sufficient. Tell this first, and then scale up.
 
+| Number of items | What to do |
+|---|---|
+| Approximately 1,000 | Compare the location with all of them. No special index is necessary. |
+| Some thousands | A bounding box query |
+| Hundreds of thousands or more | A geospatial index |
+
+**Decrease the search area first.** Most users search only near their location. Thus, filter by city or region before you compare distances.
+
 ## Geospatial index types
 
 ### Geohash
@@ -117,6 +125,7 @@ The writes: 200,000 updates each second. Use an in-memory store, for example Red
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns)
 
 ---
 

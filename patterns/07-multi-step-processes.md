@@ -54,9 +54,29 @@ A workflow engine gives "durable execution". It records the state of each workfl
 
 **Tool deep dive:** [Temporal](../technologies/temporal.md).
 
+**A step can run two times.** A worker can complete a step, and then crash before it reports the result. The engine can then run the step again. Thus, make each step [idempotent](../concepts/idempotency.md#the-crash-window).
+
+- **Temporal:** can run an activity more than one time, so its documentation tells you to make activities idempotent.
+- **AWS Step Functions:** a Standard workflow runs each step one time, unless you add a retry. An Express workflow can run more than one time.
+
+## Option 3: event sourcing
+
+![Event sourcing: the order, payment and inventory services do not call each other; each service writes an event to the log, and that event starts the next step](../images/patterns/event-sourcing.svg)
+
+Each step writes an event to a log that only grows, for example "payment completed". The event starts the next step in a different service.
+
+| Pros | Cons |
+|---|---|
+| The services are separate. They know the events, but not each other. | The full process is difficult to see and to debug, because no single service controls it. |
+| The log is an audit trail: a full history of what occurred. | An event can arrive two times, so each step must be idempotent. |
+
+**Use it when:** Many services must react to the same events, or you need a full history. For one process with a clear sequence of steps, option 2 is easier to follow.
+
+**Two ideas in this option:** Event sourcing means that the log is the source of truth, and you can build the current state again from it. See [Streams: Event sourcing](../concepts/streams.md#event-sourcing). When services react to events with no central controller, this is also called **choreography**.
+
 ## Decide these points for each step
 
-These questions apply to option 1 and option 2, and to all workflow engines.
+These questions apply to all the options, and to all workflow engines.
 
 | Question | Generic answer | More information |
 |---|---|---|
@@ -128,6 +148,10 @@ Usually the rule from their start, because the customer agreed to it. Read the r
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns)
+- [Temporal documentation: Activity definition (idempotency)](https://docs.temporal.io/activity-definition)
+- [AWS Step Functions documentation: Standard and Express workflows](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)
+- [Microsoft Azure Architecture Center: Event sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
 - Video: [Temporal In System Design Interviews](https://www.youtube.com/watch?v=xKgx4XykUp0)
 
 ---

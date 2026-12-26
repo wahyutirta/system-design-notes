@@ -100,7 +100,7 @@ After the login, each request must show who the user is. There are two usual met
 
 ## Rate limiting
 
-Limit the requests of each user or IP address, to prevent abuse. When a client sends too many, return [`429 Too Many Requests`](http.md#status-codes). One sentence is sufficient in most interviews.
+Limit the requests of each user or IP address, to prevent abuse. When a client sends too many, return [`429 Too Many Requests`](http.md#status-codes). One sentence is sufficient in most interviews. The [API gateway](api-gateway.md) usually does this.
 
 ## Check yourself
 

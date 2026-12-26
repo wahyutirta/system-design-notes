@@ -43,6 +43,8 @@ A load balancer is a component that receives all incoming requests and divides t
 4. **Tell how health checks remove failed servers,** and how the load balancer itself is not a single point of failure.
 5. **Say clearly:** "The load balancer scales the app tier. For the database, I use replicas, a cache or shards."
 
+**Hint:** Do not draw a load balancer in front of each service. Draw the first one, and say: "The services are stateless, and they scale horizontally." For the box that selects the service, see [API gateway](api-gateway.md).
+
 ## Where load balancers are
 
 A request can pass through many levels of load balancing.

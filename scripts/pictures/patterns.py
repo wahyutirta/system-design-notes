@@ -240,7 +240,45 @@ def pubsub():
                 "Pub/sub carries the change to the server that holds the user's connection.", c.svg(), h=470)
 
 
+def queue_serialization():
+    c = Canvas()
+    for i, (name, bid) in enumerate((("User A", "bid $50"), ("User B", "bid $55"), ("User C", "bid $52"))):
+        c.add(f"u{i}", 110, 150 + i * 110, "user", name, bid, w=130)
+    c.add("q", 390, 260, "queue", "Queue", "auction 42", w=170)
+    c.add("w", 640, 260, "worker", "One worker", "one bid at a time", w=170)
+    c.add("db", 885, 260, "db", "Database", "highest bid", w=150)
+    for i in range(3):
+        c.arrow(f"u{i}", "q", "write")
+    c.arrow("q", "w", "async", label="in order")
+    c.arrow("w", "db", "write", label="save")
+    c.extra.append(text(40, 455, "The worker accepts $50 and $55. It rejects $52, because $55 is higher. No two bids run at the same time.", 14))
+    return page("Queue-based serialization", "All requests for one item go into one queue. One worker processes them one at a time.",
+                c.svg(), h=485)
+
+
 # ---------- 07 multi-step processes ----------
+
+def event_sourcing():
+    c = Canvas()
+    for k, x, name in (("o", 170, "Order service"), ("p", 500, "Payment service"), ("i", 830, "Inventory service")):
+        c.add(k, x, 160, "app", name, w=180)
+    log = []
+    for x, n, label in ((170, 1, "Order created"), (500, 2, "Payment completed"), (830, 3, "Stock reserved")):
+        log.append(f'<rect x="{x-105}" y="325" width="210" height="56" rx="10" fill="#F5F3FF" stroke="{C["async"]}" stroke-width="2"/>')
+        log.append(text(x, 359, f"{n}. {label}", 15, C["ink"], 700, "middle"))
+    c.extra.append(f'<rect x="40" y="300" width="920" height="122" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>')
+    c.extra.extend(log)
+    c.extra.append(text(500, 409, "Event log: it only grows, so it is also the audit trail", 14, C["muted"], 700, "middle"))
+    for x in (170, 500, 830):
+        c.extra.append(connect(Box(x, 160, 180, 86), Box(x, 353, 210, 56), "write"))
+    for a, b in ((170, 500), (500, 830)):
+        c.extra.append(f'<path d="M{a+80},321 L{b-70},212" fill="none" stroke="{C["async"]}" stroke-width="3" '
+                       f'stroke-linecap="round" marker-end="url(#arr-async)"/>')
+    c.extra.append(text(290, 232, "starts the next step", 13, C["async"], 700, "middle", halo=True))
+    c.extra.append(text(620, 232, "starts the next step", 13, C["async"], 700, "middle", halo=True))
+    return page("Event sourcing", "Each service writes an event. The event starts the next step. No service controls the full process.",
+                c.svg(), h=446)
+
 
 def saga():
     steps = [("Create the order", "done"), ("Charge the card", "done"), ("Reserve the inventory", "failed"),
@@ -557,6 +595,8 @@ PICTURES = {
     "websocket.svg": websocket,
     "pubsub.svg": pubsub,
     "saga.svg": saga,
+    "queue-serialization.svg": queue_serialization,
+    "event-sourcing.svg": event_sourcing,
     "quadtree.svg": quadtree,
     "geohash.svg": geohash,
     "r-tree.svg": rtree,

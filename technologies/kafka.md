@@ -6,7 +6,7 @@
 
 Apache Kafka is a distributed log. Producers append messages to topics. Consumers read the messages, and Kafka keeps them for a retention time, also after the consumers read them.
 
-> **Scope:** This file explains how Kafka operates. The general ideas are in [Message queues](../concepts/message-queues.md). Read the generic note first, and then the Kafka section.
+> **Scope:** This file explains how Kafka operates. The general ideas are in [Message queues](../concepts/message-queues.md) and [Streams](../concepts/streams.md). Read the generic note first, and then the Kafka section.
 
 ## Why?
 

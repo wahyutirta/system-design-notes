@@ -18,6 +18,16 @@ Large files (video, images, backups) that go through your app servers use bandwi
 
 Let the client send the file directly to object storage (for example, S3). The app server sends only a URL and stores only metadata.
 
+### Why object storage?
+
+| Reason | What it means |
+|---|---|
+| Durability | The storage keeps copies on many disks (**replication**). It also uses **erasure coding**: it divides an object into pieces and adds extra pieces. If some pieces are lost, it builds the object again. |
+| Scale | You do not plan servers or disks. |
+| Cost | Much cheaper than a database. Example in AWS (us-east-1): S3 is approximately $0.023 for each GB each month, and DynamoDB is $0.25. |
+
+**Do not use it as the primary database.** It has no transactions across objects, and no fast queries by field. Keep the metadata in a database, and only the files in object storage.
+
 ### Upload flow
 
 1. The client asks the API for an upload URL.
@@ -99,6 +109,9 @@ The client retries only the parts that failed, not the full file. After a restar
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
 - [Amazon S3: Download and upload objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+- [Amazon S3: Data durability](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html)
+- [Andy Warfield: Building and operating a pretty big storage system called S3](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html): replication and erasure coding
+- Prices: [Amazon S3](https://aws.amazon.com/s3/pricing/) and [Amazon DynamoDB](https://aws.amazon.com/dynamodb/pricing/)
 
 ---
 

@@ -25,6 +25,7 @@ Partitioning splits a table inside one database server. Sharding splits the data
 | Sharding | The rows, across many servers | Users 1 to 1,000,000 on server A, and the next users on server B |
 
 - Vertical partitioning is not vertical scaling. Vertical scaling means a larger server.
+- You can also move a vertical part to a separate database, for example the view counts. See [02. Scale writes](../patterns/02-scale-writes.md#vertical-partitioning-separate-different-types-of-data).
 - Many engineers use "partitioning" and "sharding" for the same thing. In an interview, say if the data is on one server or on many.
 
 ## Why?

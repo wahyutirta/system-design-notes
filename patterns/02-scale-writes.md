@@ -33,6 +33,20 @@ One database server has a maximum write rate. Read replicas do not help, because
 
 Say the numbers aloud in the interview. The result tells you which steps you need.
 
+### Vertical partitioning: separate different types of data
+
+Put data with different write rates in separate tables or databases. Example: posts and view counts.
+
+| Data | How it changes | Where to put it |
+|---|---|---|
+| Posts | Written one time, and rarely changed. No post can be lost. | A relational database |
+| View counts | Changed on each view. A small loss is acceptable. | A separate table, or a separate fast store |
+
+- **A separate table** stops the many updates of the counts from slowing down the posts table. But the server still does all the writes.
+- **A separate database** on its own server divides the write load.
+
+**Trade-off:** A read of a post with its view count needs two queries. For the difference from sharding, see [Partitioning or sharding?](../concepts/sharding.md#partitioning-or-sharding)
+
 ## A load balancer does not scale database writes
 
 - A [load balancer](../concepts/load-balancing.md) spreads write requests across many stateless app servers. This scales the app tier.
@@ -139,6 +153,7 @@ Batch or drop writes where a small loss is acceptable: view counts, likes, locat
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns)
 
 ---
 

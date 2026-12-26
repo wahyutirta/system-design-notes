@@ -3,7 +3,7 @@
 [Home](README.md) · [Cheatsheet](cheatsheet.md) · [Glossary](glossary.md)
 
 Last update: 2026-12-26  
-Current topic: Core concepts ([numbers to know](concepts/numbers-to-know.md)), with Twitter as the example
+Current topic: [Key technologies](concepts/key-technologies.md) and [common patterns](README.md#patterns), with Twitter as the example
 
 ## Steps
 - [x] [Functional requirements](concepts/requirements.md#functional-or-non-functional)
@@ -41,6 +41,8 @@ Current topic: Core concepts ([numbers to know](concepts/numbers-to-know.md)), w
 - [x] Core concepts: [CAP theorem](concepts/cap-and-pacelc.md)
   - [x] [Consistency levels](concepts/cap-and-pacelc.md#consistency-levels)
 - [x] Core concepts: [numbers to know](concepts/numbers-to-know.md)
+- [ ] [Key technologies](concepts/key-technologies.md) (in progress)
+- [ ] [Common patterns](README.md#patterns) (in progress)
 - [ ] [Draw the full Twitter design](problems/twitter.md#high-level-design) (next)
 - [ ] [Do the Twitter deep dives](problems/twitter.md#deep-dives)
 

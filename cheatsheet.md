@@ -30,6 +30,19 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 | [07. Multi-step processes](patterns/07-multi-step-processes.md) | Record the progress of each step, so a crash never leaves a process half complete. |
 | [08. Proximity search](patterns/08-proximity-search.md) | Divide the map into cells, and search only the cells near the user. |
 
+## How patterns work together
+
+One system usually needs many patterns. Example: a video platform.
+
+| Part of the system | Pattern |
+|---|---|
+| Upload the video | [04. Large blobs](patterns/04-large-blobs.md) |
+| Transcode the video | [05. Long-running tasks](patterns/05-long-running-tasks.md) |
+| Show the progress to the user | [06. Real-time updates](patterns/06-real-time-updates.md) |
+| Control the full workflow | [07. Multi-step processes](patterns/07-multi-step-processes.md) |
+
+Start with the simple option for each part. Add complexity only for a clear requirement. For the full design, see [YouTube](problems/youtube.md).
+
 ## Rules to remember
 
 - Start with the simplest solution. Add complexity only when a number shows that you need it.
@@ -53,6 +66,11 @@ All 8 patterns on one page. Use this page for a quick revision before an intervi
 - Do not put blobs in the database.
 - Start with a relational database and a [normalized model](concepts/data-modeling.md). Denormalize only the slow, frequent reads.
 - Copy data only when the total update work is small: how often it changes × how many copies. See [How to decide on a copy](concepts/data-modeling.md#how-to-decide-on-a-copy).
+- Know one tool in each [category](concepts/key-technologies.md). Give one reason from this problem, not a general comparison.
+- An [API gateway](concepts/api-gateway.md) selects the service. A load balancer selects one server of that service.
+- If the response must be faster than 500 ms, do not put a [queue](concepts/message-queues.md) in the request path.
+- Use a [stream](concepts/streams.md) for many consumers or replay. Use a queue for a list of jobs. A stream keeps the order only inside one partition.
+- Release a [distributed lock](patterns/03-contention.md#distributed-lock) only if you still own it. For a ticket hold, a row with an expiry time is usually simpler.
 - Add an [index](concepts/database-indexes.md) first. Add a [cache](concepts/cache.md) only when a number shows that it is necessary.
 - Cache-aside and write-around need no extra component. The other [caching patterns](concepts/cache.md#which-patterns-need-an-extra-component) need a library, a service or a worker.
 - A B-tree is the default. For very many writes, select a database with an [LSM tree](concepts/database-indexes.md#lsm-tree), for example Cassandra. The cost: a read can look in many files.
@@ -92,6 +110,8 @@ These are rough limits for one good server. A number near a limit is a sign to e
 - [API design](concepts/api-design.md): Write one endpoint for each thing that a user can do. Then design the system behind it.
 - [Data modeling](concepts/data-modeling.md): Store each fact one time. Make a copy only when a frequent read is too slow.
 - [High-level design](concepts/high-level-design.md): First make a simple design that works. Then make it better in the deep dives.
+- [Key technologies](concepts/key-technologies.md): Know one tool in each category. Learn all the categories first, and then learn the details.
+- [API gateway](concepts/api-gateway.md): Put one reception desk in front of all your services. It checks each visitor, and sends them to the correct room.
 - [Fan-out](concepts/fan-out.md): Do the work when people read, or do it when people write. Select the side that has less work.
 - [Replication](concepts/replication.md): Never keep only one copy of important data. The cost is that a copy can be behind the primary.
 - [CAP and PACELC](concepts/cap-and-pacelc.md): When copies cannot agree, you must select correct data or a fast answer. You cannot always get both.
@@ -105,6 +125,8 @@ These are rough limits for one good server. A number near a limit is a sign to e
 - [Message queues](concepts/message-queues.md): Put a buffer between the service that makes the work and the service that does the work.
 - [Sharding](concepts/sharding.md): Split the data by a key, so each server holds and serves only its part.
 - [Database indexes](concepts/database-indexes.md): An index is a map from a value to the place of its row, so the database does not read the whole table. The cost: each index makes writes slower.
+- [Search](concepts/search.md): Prepare a list of words in advance. Each word points to the documents that contain it.
+- [Streams](concepts/streams.md): Keep the events after you read them, so that others can read them too, or you can read them again.
 - [Consistent hashing](concepts/consistent-hashing.md): Put the servers and the keys on a circle. Each key goes to the next server clockwise, so a change moves only the keys near that server.
 - [Real-time collaboration](concepts/real-time-collaboration.md): Send small changes, not the full document. Then use a rule that makes all copies end in the same state.
 - [HTTP](concepts/http.md): The client asks, and the server answers. Each request carries all the data that the server needs.

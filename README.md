@@ -63,6 +63,8 @@ All the notes, by type. Use this list to find one topic.
 | [API design](concepts/api-design.md) | All problems |
 | [Data modeling](concepts/data-modeling.md) | All problems, 01, Sharding |
 | [High-level design](concepts/high-level-design.md) | All problems |
+| [Key technologies](concepts/key-technologies.md) | All problems, High-level design |
+| [API gateway](concepts/api-gateway.md) | All API designs, Load balancing |
 | [Fan-out](concepts/fan-out.md) | 01, 02, 05, Twitter |
 | [Replication](concepts/replication.md) | 01 |
 | [CAP and PACELC](concepts/cap-and-pacelc.md) | 01, 03 |
@@ -73,10 +75,12 @@ All the notes, by type. Use this list to find one topic.
 | [Circuit breakers](concepts/circuit-breakers.md) | 07 |
 | [Threads and workers](concepts/threads-and-workers.md) | 05, 07 |
 | [Message queues](concepts/message-queues.md) | 02, 05, YouTube |
+| [Streams](concepts/streams.md) | 07, Message queues, Kafka |
 | [Load balancing](concepts/load-balancing.md) | 01, 02, 06, YouTube |
 | [Sharding](concepts/sharding.md) | 02, 03, YouTube |
 | [Consistent hashing](concepts/consistent-hashing.md) | 02, Sharding, Load balancing, Caching |
 | [Database indexes](concepts/database-indexes.md) | 01, 08, Sharding |
+| [Search](concepts/search.md) | Database indexes |
 | [Real-time collaboration](concepts/real-time-collaboration.md) | 06 |
 | [HTTP](concepts/http.md) | 05, 06, REST, RPC |
 | [HTTPS](concepts/https.md) | Load balancing |
@@ -204,6 +208,24 @@ If you use Claude Code, give it your rough notes. It follows [CLAUDE.md](CLAUDE.
 | [LinkedIn: Kafka benchmark](https://engineering.linkedin.com/kafka/benchmarking-apache-kafka-2-million-writes-second-three-cheap-machines) | Numbers to know |
 | [Apache Kafka blog: More partitions in one cluster](https://blogsarchive.apache.org/kafka/entry/apache-kafka-supports-more-partitions) | Kafka |
 | [Confluent documentation: KRaft overview](https://docs.confluent.io/platform/current/kafka-metadata/kraft.html) | Kafka |
+| [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns) | 02, 03, 06, 07, 08 |
+| [Temporal documentation: Activity definition](https://docs.temporal.io/activity-definition) | 07 |
+| [AWS Step Functions documentation: Standard and Express workflows](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html) | 07 |
+| [Microsoft Azure Architecture Center: Event sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) | 07, Streams |
+| [Hello Interview: Key technologies](https://www.hellointerview.com/learn/system-design/in-a-hurry/key-technologies) | Key technologies, API gateway, Search, Streams, Data modeling |
+| [Microsoft Azure Architecture Center: API gateways](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) | API gateway |
+| [Amazon API Gateway documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) | API gateway |
+| [Elastic documentation: Text analysis](https://www.elastic.co/docs/manage-data/data-store/text-analysis) (also stemming, fuzzy query, shards) | Search |
+| [PostgreSQL documentation: Index types for text search](https://www.postgresql.org/docs/current/textsearch-indexes.html) | Search |
+| [PostgreSQL documentation: JSON types](https://www.postgresql.org/docs/current/datatype-json.html) | Data modeling |
+| [Apache Flink documentation: Windows](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/) | Streams |
+| [Amazon Kinesis Data Streams: Key concepts](https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html) | Streams |
+| [Redis documentation: Distributed locks](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) | 03 |
+| [Salvatore Sanfilippo: Is Redlock safe?](https://antirez.com/news/101) | 03 |
+| [Redis documentation: Sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) | Caching |
+| [Amazon S3: Data durability](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html) | 04 |
+| [Andy Warfield: Building and operating S3](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html) | 04 |
+| Prices: [Amazon S3](https://aws.amazon.com/s3/pricing/) and [Amazon DynamoDB](https://aws.amazon.com/dynamodb/pricing/) | 04 |
 | [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) | Capacity estimation |
 | [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html) | Data modeling |
 | [Amazon DynamoDB developer guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html) | Data modeling |

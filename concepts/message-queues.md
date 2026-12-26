@@ -35,7 +35,7 @@ The API server stays small and fast. It only writes a message to the queue. The 
 
 ### Do not use a queue when
 
-- **The user waits for the answer, and latency is strict.** A queue adds delay and more parts that can fail. Use a direct call.
+- **The user waits for the answer, and latency is strict.** A queue adds delay and more parts that can fail. Use a direct call. Example: if the response must be faster than 500 ms, do not put a queue in the request path.
 - **The task is fast.** If it is complete in less than approximately 1 second, keep it synchronous. See [05. Long-running tasks](../patterns/05-long-running-tasks.md).
 - **The consumer is too slow for the average load.** A queue absorbs short peaks only. If producers are faster than consumers all the time, the backlog increases without a limit.
 - **The system is small.** A queue is one more system to operate and monitor.
@@ -236,6 +236,8 @@ This is the same problem as a hot key in a shard. See [Sharding: Hot spots](shar
 |---|---|---|---|
 | Queue | The broker removes the message. | Not possible | [RabbitMQ](../technologies/rabbitmq.md) quorum queues, [Amazon SQS](../technologies/sqs.md) |
 | Log | The message stays until its retention time ends. | Possible. A consumer can read old messages again, and a new consumer can read the history. | [Kafka](../technologies/kafka.md), RabbitMQ streams |
+
+**More about logs:** For analytics, windowing and event sourcing, see [Streams](streams.md).
 
 ## How tools do this
 

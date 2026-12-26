@@ -41,6 +41,18 @@ Data modeling decides how the database stores the [core entities](core-entities.
 
 **Do not say "SQL cannot scale".** Replicas, a cache and [shards](sharding.md) scale a relational database too. Some NoSQL databases also have transactions.
 
+### The 4 NoSQL types
+
+| Type | How it stores data | Use it for | Examples |
+|---|---|---|---|
+| Key-value | One value for each key | Very fast reads and writes by key: sessions, carts | DynamoDB, Redis |
+| Document | JSON documents with a flexible structure | Data that has different fields in each item: product catalogs | MongoDB |
+| Column-family (wide-column) | Rows in partitions, sorted inside each partition | Very many writes: messages, events, metrics. See [LSM tree](database-indexes.md#lsm-tree). | Cassandra |
+| Graph | Nodes, and the relations between them | Queries across many relations: friends of friends of friends | Neo4j |
+
+- **A graph database is rarely necessary.** A Follow table in a relational database is usually sufficient, also for a social app.
+- **A flexible structure is not always a reason for NoSQL.** PostgreSQL also has JSON columns (`jsonb`), and you can index them.
+
 ## Normalize or denormalize?
 
 ### Normalization
@@ -148,4 +160,6 @@ First examine the index. Then denormalize the fields that this page needs, or ke
 - [PostgreSQL documentation: Joins between tables](https://www.postgresql.org/docs/current/tutorial-join.html)
 - [Amazon DynamoDB: Core components (partition key and sort key)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
 - [Amazon DynamoDB: Transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html)
+- [Hello Interview: Key technologies](https://www.hellointerview.com/learn/system-design/in-a-hurry/key-technologies)
+- [PostgreSQL documentation: JSON types](https://www.postgresql.org/docs/current/datatype-json.html)
 - [Apache Cassandra: RDBMS design compared with Cassandra](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html)

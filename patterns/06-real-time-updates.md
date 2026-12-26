@@ -122,6 +122,12 @@ The server that holds the user's connection is frequently not the server that ge
 
 This pattern moves the changes to the users. If many users edit the same document at the same time, you also need a rule to merge their changes: last write wins, OT, CRDT or differential synchronization. See [Real-time collaboration](../concepts/real-time-collaboration.md).
 
+**Send all users of one document to the same server.** Do this when the server does much work for each update, for example when it merges edits. Use [consistent hashing](../concepts/consistent-hashing.md) on the document ID.
+
+- **Good:** The server keeps the document in memory, and does the work one time for all its users.
+- **Bad:** One very popular document can overload its server. If a server stops, a different server must load its documents again.
+- For small messages with little work, pub/sub is simpler.
+
 ## Interview tip
 
 1. **Start with polling.** Tell which requirement makes it not sufficient: the delay, or the load of empty requests. Do not select WebSocket only because the problem says "real-time".
@@ -174,6 +180,7 @@ Polling: at the next poll, up to N seconds later, because the server already ans
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
+- [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns)
 - [Hello Interview: Networking essentials](https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials)
 - [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)
 - [WHATWG HTML: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)

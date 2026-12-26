@@ -2118,6 +2118,52 @@ def partition_sort_key():
                 "\n".join(out), h=490)
 
 
+def api_gateway():
+    c = Canvas()
+    c.add("u", 95, 250, "user", "Clients", "web and mobile", w=130)
+    c.add("gw", 320, 250, "app", "API gateway", "selects the service", w=170)
+    for i, (path, name) in enumerate((("/users", "User service"), ("/orders", "Order service"), ("/payments", "Payment service"))):
+        y = 140 + i * 110
+        on = i == 1
+        c.add(f"s{i}", 600, y, "lb" if on else "app", "Load balancer" if on else name, "of the order service" if on else None, w=170)
+        c.arrow("gw", f"s{i}", "read", label=path, label_at=0.62 if i != 2 else 0.3, label_dy=-12 if i != 2 else 32)
+    for i in range(3):
+        c.extra.append(_cell(810, 199 + i * 38, 150, 32, f"Order server {i + 1}", "#EFF6FF", C["read"], C["ink"], 14, 700, 8))
+        c.extra.append(_line(690, 250, 802, 215 + i * 38, "read", 2))
+    c.arrow("u", "gw", "read")
+    c.extra.append(text(320, 330, "Authentication", 14, C["muted"], 600, "middle"))
+    c.extra.append(text(320, 352, "Rate limiting", 14, C["muted"], 600, "middle"))
+    c.extra.append(text(320, 374, "Logging", 14, C["muted"], 600, "middle"))
+    return page("API gateway", "The gateway selects the service. The load balancer selects one server of that service.",
+                c.svg(), h=440)
+
+
+def windowing():
+    x0, per = 200, 180  # one hour is 180 pixels
+    counts = ((9.15, 9.4, 9.8), (10.1, 10.35, 10.6, 10.7, 10.9), (11.2, 11.6), (12.3, 12.45, 12.7, 12.85))
+    pos = lambda h: x0 + (h - 9) * per
+    out = [text(40, 146, "Events", 15, C["ink"], 700),
+           f'<line x1="{x0}" y1="141" x2="{x0 + 4 * per + 20}" y2="141" stroke="#94A3B8" stroke-width="2"/>']
+    for h in range(9, 14):
+        out.append(text(pos(h), 114, f"{h}:00", 13, C["muted"], 700, "middle"))
+        out.append(f'<line x1="{pos(h)}" y1="122" x2="{pos(h)}" y2="380" stroke="{C["line"]}" stroke-width="1.5"/>')
+    ev = [e for g in counts for e in g]
+    for e in ev:
+        out.append(f'<circle cx="{pos(e):g}" cy="141" r="6" fill="{C["async"]}"/>')
+    out.append(text(40, 206, "Tumbling", 15, C["ink"], 700))
+    out.append(text(40, 226, "no overlap", 13, C["muted"]))
+    for i, g in enumerate(counts):
+        out.append(_cell(pos(9 + i) + 4, 186, per - 8, 44, f"{len(g)} events", "#EFF6FF", C["read"], C["read"], 15, 700, 8))
+    out.append(text(40, 296, "Sliding", 15, C["ink"], 700))
+    out.append(text(40, 316, "overlap", 13, C["muted"]))
+    for i in range(5):
+        a = 9 + i * 0.5
+        n = sum(a <= e < a + 1 for e in ev)
+        out.append(_cell(pos(a) + 4, 256 + (i % 3) * 40, per - 8, 32, f"{n} events", "#F5F3FF", C["async"], C["async"], 14, 700, 8))
+    return page("Windowing: group the events by time", "Tumbling: one result for each hour. Sliding: the last hour, calculated again every 30 minutes.",
+                "\n".join(out), h=400)
+
+
 def latency_numbers():
     rows = (("Read from memory", "100 ns", 2, C["good"]), ("Read from an SSD", "100 µs", 5, C["read"]),
             ("Network in one data center", "0.5 to 2 ms", 6, C["read"]), ("Call to a service or a database", "1 to 10 ms", 6.6, C["read"]),
@@ -2228,6 +2274,8 @@ PICTURES = {
     "partition-sort-key.svg": partition_sort_key,
     "partitioning-or-sharding.svg": partitioning_or_sharding,
     "latency-numbers.svg": latency_numbers,
+    "api-gateway.svg": api_gateway,
+    "windowing.svg": windowing,
     "cache-hit-miss.svg": cache_hit_miss,
     "cache-layers.svg": cache_layers,
     "cache-stampede-lock.svg": stampede_lock,

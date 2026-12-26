@@ -71,6 +71,7 @@ This is not a different lock. It is a way to keep a lock short when the user nee
 - Hold the item for a short time while the user completes the purchase. Example: hold a ticket for 10 minutes while the user pays.
 - If the user does not pay, the hold expires and the ticket becomes available again.
 - This prevents a long lock, and it gives the user a good experience.
+- **Keep the hold in the seat row:** `held_by` and `hold_expires_at`. A conditional write takes the seat only if it is free, or if the old hold expired. For a 10-minute hold, this is usually simpler than a distributed lock.
 
 ## Solution across many databases or services
 
@@ -81,6 +82,14 @@ A lock that many servers share, in a separate lock service.
 - Example: Redis `SET lock:seat42 owner1 NX PX 30000`.
 - `NX` sets the key only if it does not exist. `PX 30000` gives the lock a TTL of 30 seconds.
 - The TTL releases the lock if its holder fails.
+- **Release the lock:** Delete the key, but only if its value is still yours. Thus, use a unique random value for each lock, not a fixed name. Do the check and the delete in one atomic step. Otherwise, you can delete the lock of a different client.
+
+**Hints:**
+
+- **Granularity:** Lock one item (one seat) or a group (all the seats of an event). A lock on one item lets other users continue. A lock on a group is simpler, but more users wait.
+- **Prevent deadlocks:** If you need many locks, always take them in the same order, for example by seat number.
+- **Scheduled jobs:** All servers try to get the lock. Only the server that gets it runs the job. Put the scheduled time in the key, for example `lock:report:2026-12-26`, so that a late server does not run the job again.
+- **Redlock** is a lock algorithm that uses many Redis servers. Experts do not agree about its safety. If two holders can cause wrong data, also use a fencing token or a conditional write.
 
 **Problem:** A slow holder can lose the lock and still write. Example: client 1 gets the lock, and then stops for 40 seconds (a long garbage-collection pause). The TTL expires, and client 2 gets the lock. Then client 1 continues, and writes. Now two clients write at the same time.
 
@@ -115,6 +124,21 @@ Two conditions:
 
 **Trade-off:** The result is eventually consistent, not atomic. Other users can see the middle state for a short time.
 
+### Queue-based serialization
+
+![Queue-based serialization: three bids for auction 42 go into one queue, and one worker processes them one at a time](../images/patterns/queue-serialization.svg)
+
+Put all requests for one item in one [queue](../concepts/message-queues.md#partitions-and-ordering), and process them one at a time. Use the item ID as the partition key, for example `auction_id`.
+
+| Pros | Cons |
+|---|---|
+| No conflicts: two requests for one item never run at the same time. | The user waits for the result. |
+| The queue absorbs a peak of requests. | One very popular item is slow, because only one worker processes it. |
+
+**Use it when:** Many requests change one item at the same time, and the user can wait for a short time. Example: the bids for one auction item.
+
+**Remember:** A queue can deliver a message two times, so make the change [idempotent](../concepts/idempotency.md).
+
 ## Plan to prevent the split write
 
 The best fix is a design where each contended write stays on one [shard](../concepts/sharding.md).
@@ -130,6 +154,8 @@ The best fix is a design where each contended write stays on one [shard](../conc
 2. Is all the data in one database? Use a row lock or optimistic concurrency.
 3. Can you change the design so that the data is on one shard? Do that.
 4. Must the data stay on different nodes? Use a saga. Use 2PC only if you must have atomic results.
+
+**One item gets too many requests at the same time?** If the users can wait, add [queue-based serialization](#queue-based-serialization) in front of the database.
 
 ## Interview tip
 
@@ -177,7 +203,10 @@ It is slow, and it holds locks during two round trips. If the coordinator fails,
 ## Sources
 
 - Video: [8 Patterns to Pass Your System Design Interview](https://www.youtube.com/watch?v=Rd_2oviGqnA)
-- [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
+- [Hello Interview: Common patterns](https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns)
+- [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html): why Redlock is not safe
+- [Salvatore Sanfilippo: Is Redlock safe?](https://antirez.com/news/101): the opposite opinion, from the author of Redis
+- [Redis documentation: Distributed locks](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
 
 ---
 

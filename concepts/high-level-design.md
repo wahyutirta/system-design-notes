@@ -36,6 +36,8 @@ The **deep dives** come after it. They make the simple design better, until it m
 
 **The downside:** A simple design is slow in some cases. Say so, and correct it in the deep dives.
 
+**Which tool for each box?** See [Key technologies](key-technologies.md).
+
 **Before the interview:** Ask the recruiter which drawing tool the interview uses, for example Excalidraw. Practice with it.
 
 ## Keep it simple

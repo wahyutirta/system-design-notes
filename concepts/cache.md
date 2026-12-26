@@ -87,7 +87,7 @@ Different answers give different trade-offs between fast reads, fast writes, fre
 ## How to introduce it?
 
 1. **Identify the bottleneck.** Use numbers: reads per second, database CPU, latency. "The database gets 50,000 reads each second for the same posts."
-2. **Decide what to cache.** Name the key and the value, for example key `post:{id}` and value "the post as JSON". Estimate the memory: number of items × size of each item. Set the TTL from how old the data can be.
+2. **Decide what to cache.** Name the key and the value, for example key `post:{id}` and value "the post as JSON". Also name the data structure, for example a Redis sorted set for the most popular events. Estimate the memory: number of items × size of each item. Set the TTL from how old the data can be.
 3. **Choose the cache architecture.** Say where (Redis, a local cache or a CDN) and which pattern. Cache-aside is the default. Start with the external cache. Mention the in-process cache only after it, for very hot data.
 4. **Set the eviction policy.** See [Eviction policies](#eviction-policies). LRU is the default. Use LFU when a small set of items is always popular.
 5. **Address the downsides.** Tell only the 1 or 2 problems that are important for this design, and how you handle them. Examples: stale data, a cache stampede, hot keys or a cache failure. See [Problems and fixes](#problems-and-fixes).
@@ -343,4 +343,5 @@ One key is always on one shard, so one node gets all the reads. Keep copies of t
 - Video: [Caching in System Design Interviews w/ Meta Staff Engineer](https://www.youtube.com/watch?v=1NngTUYPdpI)
 - [Redisson documentation: Collections (read-through, write-through, write-behind)](https://redisson.pro/docs/data-and-services/collections/)
 - [Amazon DynamoDB Accelerator (DAX): How it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html)
+- [Redis documentation: Sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
 - [Cloudflare: Sometimes I cache (probabilistic early refresh)](https://blog.cloudflare.com/sometimes-i-cache/)
