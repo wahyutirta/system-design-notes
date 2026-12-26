@@ -17,7 +17,7 @@ One database server has a maximum write rate. Read replicas do not help, because
 ## Before you start
 
 - [Calculate](../concepts/capacity-estimation.md) the writes per second first.
-- One database server can usually do thousands of simple writes each second.
+- Compare the result with one good database server. Examine the problem at more than 10,000 writes/s. Near 50,000 writes/s, one primary is probably not sufficient. See [Numbers to know](../concepts/numbers-to-know.md#storage-and-sharding).
 - First, try a larger server (vertical scaling). Shard only when your estimate is more than one server can do.
 - Remove the [indexes](../concepts/database-indexes.md#the-cost-slower-writes) that no main query uses. Each index adds a write to each insert, update and delete.
 
@@ -28,8 +28,8 @@ One database server has a maximum write rate. Read replicas do not help, because
 | Active drivers at the peak | 500,000 (assumption) |
 | Location update from each driver | One each 5 seconds (assumption) |
 | Writes each second | 500,000 / 5 = 100,000 writes/s |
-| One database server | Some thousands of simple writes/s |
-| Result | Approximately 20 to 50 times more than one server. You need shards, or an in-memory store, and load shedding. |
+| One database server | Approximately 10,000 to 50,000 simple writes/s |
+| Result | Approximately 2 to 10 times more than one server. You need shards, or an in-memory store, and load shedding. |
 
 Say the numbers aloud in the interview. The result tells you which steps you need.
 
